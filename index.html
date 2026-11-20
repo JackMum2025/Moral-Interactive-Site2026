@@ -3,56 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi Pembelajaran Simpulan Bahasa Tahun 5</title>
+    <title>Cabaran Penulisan Catatan BM Tahun 5</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
         }
         .title-font {
             font-family: 'Fredoka', cursive;
-        }
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #certificate-modal, #certificate-modal * {
-                visibility: visible;
-            }
-            #certificate-modal {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                height: 100%;
-                background: white;
-            }
-            .no-print {
-                display: none !important;
-            }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between text-slate-800">
 
-    <!-- Web Audio Synthesizer Engine -->
+    <!-- Web Audio Sound Effects -->
     <script>
-        class SoundEngine {
-            constructor() {
-                this.ctx = null;
-            }
-            init() {
-                if (!this.ctx) {
-                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-            }
-            playSuccess() {
+        class SoundEffects {
+            constructor() { this.ctx = null; }
+            init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+            playWin() {
                 this.init();
                 const now = this.ctx.currentTime;
                 const osc = this.ctx.createOscillator();
@@ -64,807 +39,831 @@
                 osc.frequency.setValueAtTime(1046.50, now + 0.3);
                 gain.gain.setValueAtTime(0.15, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.55);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(now); osc.stop(now + 0.55);
             }
-            playPop() {
+            playClick() {
                 this.init();
                 const now = this.ctx.currentTime;
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(600, now);
-                osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.1);
+                osc.frequency.setValueAtTime(500, now);
+                osc.frequency.exponentialRampToValueAtTime(250, now + 0.07);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(now); osc.stop(now + 0.09);
             }
-            playError() {
+            playWrong() {
                 this.init();
                 const now = this.ctx.currentTime;
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
                 osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(280, now);
-                osc.frequency.linearRampToValueAtTime(150, now + 0.25);
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.3);
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(now); osc.stop(now + 0.3);
             }
         }
-        const sfx = new SoundEngine();
-
-        function speakMalay(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'ms-MY';
-                utterance.rate = 0.9;
-                window.speechSynthesis.speak(utterance);
-            }
-        }
+        const sfx = new SoundEffects();
     </script>
 
-    <!-- Navigation Header -->
-    <header class="bg-emerald-800 text-white shadow-lg sticky top-0 z-40">
+    <!-- Header -->
+    <header class="bg-sky-800 text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-3">
-                <div class="bg-amber-400 text-emerald-950 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-md">
-                    📚
+                <div class="bg-amber-400 text-sky-950 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md">
+                    📝
                 </div>
                 <div>
-                    <h1 class="title-font text-xl md:text-2xl font-bold tracking-wide">Simpulan Bahasa BM Tahun 5</h1>
-                    <p class="text-xs text-emerald-200 font-semibold">Cabaran 3 Level • 华文对比与句子应用</p>
+                    <h1 class="title-font text-xl md:text-2xl font-bold tracking-wide">Misi Penulisan Catatan (Tahun 5)</h1>
+                    <p class="text-xs text-sky-200 font-semibold">Tema: Gotong-royong di Pantai Morib • 日记体格式与写作挑战</p>
                 </div>
             </div>
 
-            <!-- Student Profile & Score Tracker -->
             <div class="flex items-center gap-3">
-                <button onclick="promptStudentLogin()" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 px-3 py-1.5 rounded-2xl flex items-center gap-2 shadow-inner transition text-xs">
-                    <span class="text-base">👤</span>
-                    <span id="student-display-name" class="font-bold text-amber-300 truncate max-w-[130px]">Murid: Sila Log Masuk</span>
-                    <i class="fa-solid fa-pen text-[10px] text-emerald-300"></i>
+                <button onclick="openLoginModal()" class="bg-sky-700 hover:bg-sky-600 border border-sky-500 px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition">
+                    <span>👤</span>
+                    <span id="nav-student-name" class="text-amber-300 truncate max-w-[130px]">Murid: Log Masuk</span>
                 </button>
-                <div class="bg-emerald-900 border border-emerald-600 px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-inner">
-                    <span class="text-xl">⭐</span>
-                    <span class="text-xs text-emerald-200 font-bold uppercase">Markah:</span>
-                    <span id="score-count" class="font-extrabold text-xl text-amber-300">0</span>
+                <div class="bg-sky-900 border border-sky-600 px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-inner">
+                    <span class="text-lg">⭐</span>
+                    <span class="text-xs text-sky-200 font-bold uppercase">Markah:</span>
+                    <span id="total-score" class="font-extrabold text-xl text-amber-300">0</span>
                 </div>
             </div>
         </div>
 
-        <!-- Level Indicator Bar -->
-        <div class="bg-emerald-900 border-t border-emerald-700/60">
-            <div class="max-w-5xl mx-auto flex justify-around text-xs md:text-sm font-semibold text-emerald-100 py-2.5 px-4">
-                <div id="badge-level1" class="flex items-center gap-1.5 text-amber-300 font-bold">
-                    <span class="w-6 h-6 rounded-full bg-amber-400 text-emerald-950 flex items-center justify-center text-xs">1</span>
-                    <span>Level 1: Pilihan Maksud</span>
-                </div>
-                <div id="badge-level2" class="flex items-center gap-1.5 text-emerald-300 opacity-60">
-                    <span class="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs">2</span>
-                    <span>Level 2: Taip Jawapan</span>
-                </div>
-                <div id="badge-level3" class="flex items-center gap-1.5 text-emerald-300 opacity-60">
-                    <span class="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs">3</span>
-                    <span>Level 3: Isi Tempat Kosong</span>
-                </div>
+        <!-- Step Progress Bar -->
+        <div class="bg-sky-900 border-t border-sky-700/60">
+            <div class="max-w-5xl mx-auto flex justify-around text-xs md:text-sm font-semibold text-sky-100 py-2.5 px-4">
+                <button type="button" onclick="switchLevel(1)" id="tab-1" class="flex items-center gap-1.5 text-amber-300 font-bold cursor-pointer hover:opacity-100 transition">
+                    <span class="w-6 h-6 rounded-full bg-amber-400 text-sky-950 flex items-center justify-center text-xs">1</span>
+                    <span>Susun Masa (时间排序)</span>
+                </button>
+                <button type="button" onclick="switchLevel(2)" id="tab-2" class="flex items-center gap-1.5 text-sky-300 opacity-75 cursor-pointer hover:opacity-100 transition">
+                    <span class="w-6 h-6 rounded-full bg-sky-700 text-white flex items-center justify-center text-xs">2</span>
+                    <span>Detektif Format (格式纠错)</span>
+                </button>
+                <button type="button" onclick="switchLevel(3)" id="tab-3" class="flex items-center gap-1.5 text-sky-300 opacity-75 cursor-pointer hover:opacity-100 transition">
+                    <span class="w-6 h-6 rounded-full bg-sky-700 text-white flex items-center justify-center text-xs">3</span>
+                    <span>Lengkapkan Catatan (日记填空)</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Container -->
+    <!-- Main Content -->
     <main class="max-w-4xl mx-auto w-full p-4 md:p-6 flex-grow">
 
-        <!-- LEVEL 1: Pilihan Simpulan Bahasa berdasarkan Maksud (MCQ) -->
-        <section id="section-level1" class="block">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-emerald-100">
-                <div class="mb-6 border-b border-slate-100 pb-4 flex justify-between items-center">
-                    <div>
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Level 1 • 第一关</span>
-                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Pilih Simpulan Bahasa yang Betul (选择正确的成语)</h2>
-                        <p class="text-slate-500 text-sm mt-1">Baca maksud Bahasa Cina berikut dan pilih Simpulan Bahasa yang tepat.</p>
-                    </div>
-                    <span id="l1-progress" class="text-sm font-black text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">Soalan 1 / 5</span>
+        <!-- LEVEL 1: Susun Kronologi Masa Catatan -->
+        <section id="level-1" class="block">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-sky-100">
+                <div class="mb-5 border-b border-slate-100 pb-4">
+                    <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 1 • 第一关：时间与活动配对排序</span>
+                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Padankan Masa dan Aktiviti Mengikut Urutan (把时间与对应活动分开选入正确顺序)</h2>
+                    <p class="text-slate-500 text-sm mt-1">Pilih <strong>Masa (时间)</strong> dan <strong>Aktiviti (活动句子)</strong> secara berasingan bagi setiap langkah mengikut format Catatan!</p>
                 </div>
 
-                <!-- Question Card -->
-                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-3xl p-6 md:p-8 mb-6 text-center relative shadow-sm">
-                    <span class="text-xs font-extrabold text-amber-800 uppercase tracking-widest block mb-2">Maksud dalam Bahasa Cina (华文意思):</span>
-                    <h3 id="l1-question-text" class="text-xl md:text-2xl font-black text-slate-800 leading-snug">
-                        --
-                    </h3>
-                </div>
-
-                <!-- MCQ Options -->
-                <div id="l1-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6">
-                    <!-- Populated by JS -->
-                </div>
-
-                <!-- Instant Result Toast / Banner -->
-                <div id="l1-toast" class="hidden rounded-2xl p-4 font-bold text-sm mb-4 text-center"></div>
-            </div>
-        </section>
-
-        <!-- LEVEL 2: Taip Simpulan Bahasa Tanpa Petunjuk -->
-        <section id="section-level2" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-emerald-100">
-                <div class="mb-6 border-b border-slate-100 pb-4 flex justify-between items-center">
-                    <div>
-                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Level 2 • 第二关</span>
-                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Taip Simpulan Bahasa (看华文写国语句子)</h2>
-                        <p class="text-slate-500 text-sm mt-1">Taip Simpulan Bahasa yang betul berdasarkan maksud tanpa sebarang petunjuk!</p>
-                    </div>
-                    <span id="l2-progress" class="text-sm font-black text-purple-700 bg-purple-50 px-3 py-1.5 rounded-xl border border-purple-200">Soalan 1 / 5</span>
-                </div>
-
-                <!-- Question Card -->
-                <div class="bg-purple-50/70 border-2 border-purple-200 rounded-3xl p-6 md:p-8 mb-6 text-center relative shadow-sm">
-                    <span class="text-xs font-extrabold text-purple-800 uppercase tracking-widest block mb-2">Maksud dalam Bahasa Cina (华文意思):</span>
-                    <h3 id="l2-question-text" class="text-xl md:text-2xl font-black text-slate-800 leading-snug mb-4">
-                        --
-                    </h3>
-
-                    <!-- Input Box -->
-                    <div class="max-w-md mx-auto">
-                        <input type="text" id="l2-user-input" placeholder="Taip jawapan di sini... (例: mandi kerbau)" class="w-full bg-white border-2 border-purple-300 focus:border-purple-600 rounded-2xl px-5 py-3.5 text-center text-lg font-bold text-purple-950 outline-none transition shadow-inner">
+                <!-- Target Slots -->
+                <div class="bg-sky-50/80 border-2 border-dashed border-sky-300 rounded-2xl p-4 mb-6">
+                    <h3 class="text-xs font-extrabold text-sky-800 uppercase tracking-wider mb-3">Draf Format Catatan Anda (你的日记时间轴格式):</h3>
+                    <div id="l1-selected-slots" class="space-y-3">
+                        <!-- Rendered dynamically -->
                     </div>
                 </div>
 
-                <div class="flex justify-center mb-4">
-                    <button onclick="submitL2Answer()" class="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-base px-8 py-3 rounded-2xl shadow-lg transition transform hover:scale-105 flex items-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i> Hantar Jawapan (提交答案)
+                <!-- Shuffled Pools: Masa & Aktiviti Separated -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <!-- Column 1: Masa Pool -->
+                    <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4">
+                        <h3 class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-3">1. Pilih Masa (点击选择时间):</h3>
+                        <div id="l1-time-pool" class="flex flex-col gap-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Aktiviti Pool -->
+                    <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <h3 class="text-xs font-extrabold text-slate-600 uppercase tracking-wider mb-3">2. Pilih Ayat Aktiviti (点击选择对应句子):</h3>
+                        <div id="l1-text-pool" class="flex flex-col gap-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="resetLevel1()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm px-5 py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-rotate-left"></i> Set Semula (重置)
+                    </button>
+                    <button onclick="checkLevel1()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm px-8 py-3 rounded-xl shadow-lg transition transform hover:scale-105">
+                        Semak Urutan (检查顺序) <i class="fa-solid fa-arrow-right ml-1"></i>
                     </button>
                 </div>
 
-                <div id="l2-toast" class="hidden rounded-2xl p-4 font-bold text-sm mb-4 text-center"></div>
+                <div id="l1-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
             </div>
         </section>
 
-        <!-- LEVEL 3: Melengkapkan 6 Ayat Bahasa Melayu -->
-        <section id="section-level3" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-emerald-100">
-                <div class="mb-6 border-b border-slate-100 pb-4">
-                    <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Level 3 • 第三关</span>
-                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Aplikasi Simpulan Bahasa dalam Ayat (句子填充)</h2>
-                    <p class="text-slate-500 text-sm mt-1">Pilih Simpulan Bahasa yang paling sesuai untuk melengkapkan 6 ayat di bawah. (共 6 个国语句子，无华文意思标注)</p>
-                </div>
-
-                <!-- Word Bank Sticky List -->
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 mb-6">
-                    <span class="text-xs font-extrabold text-sky-800 uppercase tracking-widest block mb-2">Pilihan Simpulan Bahasa (答案选项词库):</span>
-                    <div class="flex flex-wrap gap-2 text-xs font-bold text-sky-900">
-                        <span class="bg-white border border-sky-300 px-3 py-1.5 rounded-xl shadow-xs">mandi kerbau</span>
-                        <span class="bg-white border border-sky-300 px-3 py-1.5 rounded-xl shadow-xs">ringan tulang</span>
-                        <span class="bg-white border border-sky-300 px-3 py-1.5 rounded-xl shadow-xs">lipas kudung</span>
-                        <span class="bg-white border border-sky-300 px-3 py-1.5 rounded-xl shadow-xs">ambil berat</span>
-                        <span class="bg-white border border-sky-300 px-3 py-1.5 rounded-xl shadow-xs">buah tangan</span>
-                        <span class="bg-white border border-sky-300 px-3 py-1.5 rounded-xl shadow-xs">kaki ayam</span>
+        <!-- LEVEL 2: Detektif Format Catatan -->
+        <section id="level-2" class="hidden">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-sky-100">
+                <div class="mb-5 border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 2 • 第二关：格式小侦探</span>
+                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Pilih Format Catatan yang Betul! (选出正确的格式)</h2>
+                        <p class="text-slate-500 text-sm mt-1">Perhatikan cara penulisan masa, tanda baca, dan kata ganti nama diri dalam Catatan.</p>
                     </div>
+                    <span id="l2-counter" class="text-xs font-black bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl">Soalan 1 / 4</span>
                 </div>
 
-                <!-- 6 Sentence Questions List -->
-                <div id="l3-questions-container" class="space-y-4 mb-6">
-                    <!-- Populated by JS -->
+                <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-6 mb-6 text-center">
+                    <p id="l2-prompt" class="text-lg font-bold text-slate-800 leading-relaxed">--</p>
                 </div>
 
-                <div class="flex justify-center">
-                    <button onclick="submitL3Answers()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base px-10 py-3.5 rounded-2xl shadow-xl transition transform hover:scale-105 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check"></i> Semak Semua 6 Jawapan (检查所有答案)
+                <div id="l2-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div id="l2-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
+            </div>
+        </section>
+
+        <!-- LEVEL 3: Lengkapkan Karangan Catatan Pantai Morib -->
+        <section id="level-3" class="hidden">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-sky-100">
+                <div class="mb-5 border-b border-slate-100 pb-4">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 3 • 第三关：完整日记填空</span>
+                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Lengkapkan Catatan Gotong-royong di Pantai Morib</h2>
+                    <p class="text-slate-500 text-sm mt-1">Pilih kosa kata yang paling tepat untuk melengkapkan setiap catatan waktu di bawah.</p>
+                </div>
+
+                <!-- Catatan Paper Sheet -->
+                <div class="bg-amber-50/40 border-2 border-amber-200 rounded-3xl p-5 md:p-7 space-y-5 text-sm md:text-base leading-loose text-slate-800 shadow-inner">
+                    
+                    <!-- 8:00 pagi -->
+                    <div>
+                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">8:00 pagi</div>
+                        <p>
+                            Saya sampai di Pantai Morib bersama keluarga dan rakan-rakan. Ramai murid dan ibu bapa berkumpul untuk aktiviti 
+                            <select id="c-blank-1" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="gotong-royong membersihkan pantai">gotong-royong membersihkan pantai</option>
+                                <option value="berkelah dan mandi-manda">berkelah dan mandi-manda</option>
+                                <option value="pertandingan melukis poster">pertandingan melukis poster</option>
+                            </select>.
+                        </p>
+                    </div>
+
+                    <!-- 8:15 pagi -->
+                    <div>
+                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">8:15 pagi</div>
+                        <p>
+                            Cikgu memberi 
+                            <select id="c-blank-2" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="hadiah dan sijil">hadiah dan sijil</option>
+                                <option value="taklimat keselamatan">taklimat keselamatan</option>
+                                <option value="makanan ringan">makanan ringan</option>
+                            </select>
+                            sebelum kami dibahagikan kepada kumpulan. Kami memakai 
+                            <select id="c-blank-3" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="topi keledar">topi keledar</option>
+                                <option value="sarung tangan">sarung tangan</option>
+                                <option value="baju hujan">baju hujan</option>
+                            </select>
+                            dan mula mengutip sampah.
+                        </p>
+                    </div>
+
+                    <!-- 8:30 pagi - 9:30 pagi -->
+                    <div>
+                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">8:30 pagi - 9:30 pagi</div>
+                        <p>
+                            Kami mengutip 
+                            <select id="c-blank-4" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="botol plastik, puntung rokok dan sisa makanan">botol plastik, puntung rokok dan sisa makanan</option>
+                                <option value="kerang dan kulit siput yang cantik">kerang dan kulit siput yang cantik</option>
+                                <option value="buku cerita dan alat tulis">buku cerita dan alat tulis</option>
+                            </select>.
+                            Ada pelancong yang memuji usaha kami dan turut membantu.
+                        </p>
+                    </div>
+
+                    <!-- 10:30 pagi -->
+                    <div>
+                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">10:30 pagi</div>
+                        <p>
+                            Saya rasa bangga dan seronok. Saya belajar pentingnya 
+                            <select id="c-blank-5" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="menjaga kebersihan alam sekitar">menjaga kebersihan alam sekitar</option>
+                                <option value="menonton televisyen di rumah">menonton televisyen di rumah</option>
+                                <option value="membeli barang mainan baharu">membeli barang mainan baharu</option>
+                            </select>.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="mt-6 flex justify-center">
+                    <button onclick="checkLevel3()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base px-10 py-3.5 rounded-2xl shadow-xl transition transform hover:scale-105 flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Semak Catatan Lengkap (提交整篇日记)
                     </button>
                 </div>
 
-                <div id="l3-toast" class="hidden rounded-2xl p-4 font-bold text-sm mt-4 text-center"></div>
+                <div id="l3-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
             </div>
         </section>
 
     </main>
 
-    <!-- Student Login Modal -->
+    <!-- Login Modal -->
     <div id="login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-emerald-100">
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-sm">
-                    🎓
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-sky-100">
+            <div class="text-center mb-5">
+                <div class="w-16 h-16 bg-sky-100 text-sky-800 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-sm">
+                    🏖️
                 </div>
-                <h3 class="text-2xl font-bold text-slate-800 title-font">Selamat Datang! (欢迎登录)</h3>
-                <p class="text-xs text-slate-500 mt-1">Sila masukkan nama dan kelas anda untuk memulakan cabaran Simpulan Bahasa Tahun 5.</p>
+                <h3 class="text-2xl font-bold text-slate-800 title-font">Misi Catatan Tahun 5</h3>
+                <p class="text-xs text-slate-500 mt-1">Masukkan nama anda untuk memulakan permainan penulisan Catatan.</p>
             </div>
-            
-            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <form onsubmit="submitLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Nama Murid (学生姓名):</label>
-                    <input type="text" id="input-student-name" required placeholder="Contoh: Zhe Hao / 陈哲豪" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none transition">
+                    <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Murid (学生姓名):</label>
+                    <input type="text" id="student-name-input" required placeholder="Contoh: Jia En / 陈嘉恩" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-sky-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Nama Kelas (班级):</label>
-                    <input type="text" id="input-student-class" placeholder="Contoh: Tahun 5 Mawar" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none transition">
+                    <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Kelas (班级):</label>
+                    <input type="text" id="student-class-input" placeholder="Contoh: Tahun 5V" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-sky-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
                 </div>
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg text-base mt-2 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-play"></i> Mula Latihan Sekarang (开始答题)
+                <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg text-base">
+                    Mula Bermain (开始游戏)
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Custom Modal Replacement for alert() -->
-    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-emerald-100">
-            <span id="modal-icon" class="text-5xl block mb-3">🎉</span>
-            <h3 id="modal-title" class="text-xl font-bold text-slate-800 mb-2">Maklumat</h3>
-            <p id="modal-message" class="text-sm text-slate-600 mb-6 leading-relaxed">Pesej mesej di sini.</p>
-            <button onclick="closeModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl transition shadow">
-                Faham (明白)
+    <!-- Custom Alert Modal -->
+    <div id="info-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-sky-100">
+            <span id="info-icon" class="text-5xl block mb-3">🎉</span>
+            <h3 id="info-title" class="text-xl font-bold text-slate-800 mb-2">Tahniah!</h3>
+            <p id="info-msg" class="text-sm text-slate-600 mb-6 leading-relaxed">--</p>
+            <button onclick="closeInfoModal()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3 rounded-xl transition shadow">
+                Teruskan (继续)
             </button>
         </div>
     </div>
 
-    <!-- Automatic Printable Certificate Modal -->
-    <div id="certificate-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 md:p-12 shadow-2xl relative border-8 border-amber-400 m-auto text-center font-sans">
-            <div class="no-print absolute top-4 right-4 flex gap-2">
-                <button onclick="copyAchievementText()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-copy"></i> Salin Ringkasan (复制)
+    <!-- Certificate Modal -->
+    <div id="cert-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 md:p-10 shadow-2xl relative border-8 border-amber-400 m-auto text-center">
+            <div class="flex justify-end gap-2 mb-4">
+                <button onclick="copyResultText()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-copy"></i> Salin Keputusan (复制成绩)
                 </button>
-                <button onclick="downloadOrPrintCertificate()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-download"></i> Muat Turun Sijil (下载/打印)
+                <button onclick="downloadCertPNG()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-download"></i> Muat Turun Sijil (下载奖状)
                 </button>
-                <button onclick="closeCertificate()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs transition">
+                <button onclick="document.getElementById('cert-modal').classList.add('hidden')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs">
                     ✕
                 </button>
             </div>
 
-            <div class="inline-block bg-emerald-800 text-amber-300 px-6 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-4 shadow">
-                Sijil Pencapaian Bahasa Melayu Tahun 5
+            <div class="inline-block bg-sky-800 text-amber-300 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-3">
+                Sijil Pencapaian Penulisan Catatan
             </div>
-
-            <h2 class="title-font text-3xl md:text-4xl font-extrabold text-slate-800 mb-1 tracking-tight">SIJIL PENGUASAAN SIMPULAN BAHASA</h2>
-            <p class="text-slate-500 text-xs uppercase tracking-widest font-bold border-b border-amber-200 pb-4 mb-6">
-                Peringkat Sekolah Rendah • 表达与成语运用
+            <h2 class="title-font text-3xl font-extrabold text-slate-800 mb-1">PAKARKAN PENULISAN CATATAN</h2>
+            <p class="text-slate-500 text-xs uppercase tracking-widest font-bold border-b border-amber-200 pb-4 mb-5">
+                Bahasa Melayu Tahun 5 • Gotong-royong di Pantai Morib
             </p>
 
-            <p class="text-slate-600 text-sm italic">Dengan ini diperakui bahawa (兹证明):</p>
-            
-            <h3 id="cert-student-name" class="text-2xl md:text-3xl font-extrabold text-emerald-800 my-2 underline decoration-amber-400 decoration-4 underline-offset-4">
+            <p class="text-slate-600 text-sm italic">Dianugerahkan kepada:</p>
+            <h3 id="cert-name" class="text-3xl font-extrabold text-sky-800 my-2 underline decoration-amber-400 decoration-4 underline-offset-4">
                 [ Nama Murid ]
             </h3>
-            
-            <p id="cert-student-class" class="text-xs font-bold text-slate-500 mb-6">Kelas: Tahun 5</p>
+            <p id="cert-class" class="text-xs font-bold text-slate-500 mb-5">Kelas: Tahun 5</p>
 
-            <p class="text-slate-700 text-sm max-w-lg mx-auto leading-relaxed">
-                Telah berjaya menyempurnakan ketiga-tiga Aras Penguasaan Simpulan Bahasa (Pilihan Maksud, Taip Bebas, dan Aplikasi dalam 6 Ayat Bahasa Melayu).
-            </p>
-
-            <div class="my-6 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex justify-around items-center max-w-md mx-auto">
-                <div class="text-center">
+            <div class="my-5 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex justify-around items-center max-w-md mx-auto">
+                <div>
                     <span class="text-xs font-bold text-amber-800 uppercase block">Jumlah Markah</span>
-                    <span id="cert-score" class="text-2xl font-black text-amber-600">⭐ 0 / 100</span>
+                    <span id="cert-score" class="text-2xl font-black text-amber-600">⭐ 0 / 140</span>
                 </div>
                 <div class="h-10 border-r border-amber-200"></div>
-                <div class="text-center">
-                    <span class="text-xs font-bold text-emerald-800 uppercase block">Tahap Penguasaan</span>
-                    <span id="cert-grade" class="text-lg font-black text-emerald-700">⭐ Cemerlang</span>
+                <div>
+                    <span class="text-xs font-bold text-sky-800 uppercase block">Tahap</span>
+                    <span id="cert-level" class="text-lg font-black text-sky-700">🏆 Cemerlang</span>
                 </div>
-            </div>
-
-            <div class="no-print mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
-                <p class="text-xs text-slate-600 font-semibold mb-2">📋 Salin ringkasan keputusan untuk dihantar kepada guru (复制成绩以发给老师/家长):</p>
-                <button onclick="copyAchievementText()" class="bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs py-2 px-5 rounded-xl shadow transition inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-paste"></i> Salin Ringkasan Keputusan
-                </button>
             </div>
 
             <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between items-end text-xs text-slate-500 font-semibold px-4">
                 <div class="text-left">
-                    <span>Tarikh Tamat: <strong id="cert-date" class="text-slate-800">30/10/2026</strong></span><br>
-                    <span>Status Pengesahan: Lulus Cemerlang</span>
+                    <span>Tarikh: <strong id="cert-date" class="text-slate-800">--</strong></span><br>
+                    <span>Format: Karangan Catatan</span>
                 </div>
-                <div class="text-center">
-                    <div class="w-24 border-b border-slate-400 mb-1 mx-auto"></div>
+                <div class="text-right">
+                    <div class="w-24 border-b border-slate-400 mb-1 ml-auto"></div>
                     <span class="font-bold text-slate-700">Guru Bahasa Melayu</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Data Logic -->
     <script>
-        // Data Set of Simpulan Bahasa
-        const vocabularyList = [
-            { id: "mandi kerbau", term: "mandi kerbau", meaning: "形容洗澡不干净，速度极快" },
-            { id: "ringan tulang", term: "ringan tulang", meaning: "形容一个人非常勤劳，乐于助人" },
-            { id: "lipas kudung", term: "lipas kudung", meaning: "形容做事手脚利索，非常迅速" },
-            { id: "ambil berat", term: "ambil berat", meaning: "指对某人/某件事表示关心，给予注意" },
-            { id: "buah tangan", term: "buah tangan", meaning: "去拜访亲友时顺手带去的礼物（手信）" }
-        ];
-
-        // Level 3 Sentence Questions (6 Questions including kaki ayam)
-        const level3Questions = [
-            {
-                id: 1,
-                sentenceBefore: "Adik tidak memakai kasut semasa bermain di luar rumah, ibunya menasihatinya supaya tidak berkaki ayam atau menjadi ",
-                sentenceAfter: " kerana kotor.",
-                answer: "kaki ayam",
-                hintOptions: ["mandi kerbau", "ringan tulang", "lipas kudung", "ambil berat", "buah tangan", "kaki ayam"]
-            },
-            {
-                id: 2,
-                sentenceBefore: "Ahmad hanya mandi sebentar sahaja kerana tergesa-gesa. Sikapnya itu seperti ",
-                sentenceAfter: " .",
-                answer: "mandi kerbau",
-                hintOptions: ["mandi kerbau", "ringan tulang", "lipas kudung", "ambil berat", "buah tangan", "kaki ayam"]
-            },
-            {
-                id: 3,
-                sentenceBefore: "Siti seorang yang sangat ",
-                sentenceAfter: " kerana dia suka membantu ibunya mengemas rumah setiap hari.",
-                answer: "ringan tulang",
-                hintOptions: ["mandi kerbau", "ringan tulang", "lipas kudung", "ambil berat", "buah tangan", "kaki ayam"]
-            },
-            {
-                id: 4,
-                sentenceBefore: "Pekerja di restoran itu membuat kerja seperti ",
-                sentenceAfter: " supaya pelanggan tidak menunggu lama.",
-                answer: "lipas kudung",
-                hintOptions: ["mandi kerbau", "ringan tulang", "lipas kudung", "ambil berat", "buah tangan", "kaki ayam"]
-            },
-            {
-                id: 5,
-                sentenceBefore: "Guru kelas sentiasa ",
-                sentenceAfter: " terhadap kebajikan dan pelajaran murid-muridnya.",
-                answer: "ambil berat",
-                hintOptions: ["mandi kerbau", "ringan tulang", "lipas kudung", "ambil berat", "buah tangan", "kaki ayam"]
-            },
-            {
-                id: 6,
-                sentenceBefore: "Ayah membawa ",
-                sentenceAfter: " sewaktu melawat jiran di hospital.",
-                answer: "buah tangan",
-                hintOptions: ["mandi kerbau", "ringan tulang", "lipas kudung", "ambil berat", "buah tangan", "kaki ayam"]
-            }
-        ];
-
-        // Global State
         let studentName = "";
         let studentClass = "";
-        let totalScore = 0;
+        let score = 0;
 
-        let currentL1Index = 0;
-        let currentL2Index = 0;
-
-        function promptStudentLogin() {
+        function openLoginModal() {
             document.getElementById('login-modal').classList.remove('hidden');
         }
 
-        function handleLoginSubmit(e) {
+        function submitLogin(e) {
             e.preventDefault();
-            const nameInput = document.getElementById('input-student-name').value.trim();
-            const classInput = document.getElementById('input-student-class').value.trim();
-
-            if (nameInput) {
-                studentName = nameInput;
-                studentClass = classInput || "Tahun 5";
-                document.getElementById('student-display-name').innerText = `Murid: ${studentName}`;
+            const nameVal = document.getElementById('student-name-input').value.trim();
+            const classVal = document.getElementById('student-class-input').value.trim();
+            if (nameVal) {
+                studentName = nameVal;
+                studentClass = classVal || "Tahun 5";
+                document.getElementById('nav-student-name').innerText = `Murid: ${studentName}`;
                 document.getElementById('login-modal').classList.add('hidden');
-                sfx.playSuccess();
+                sfx.playWin();
                 initLevel1();
             }
         }
 
-        function addScore(pts) {
-            totalScore += pts;
-            document.getElementById('score-count').innerText = totalScore;
+        function updateScore(pts) {
+            score += pts;
+            document.getElementById('total-score').innerText = score;
         }
 
-        // --- LEVEL 1 LOGIC ---
-        function initLevel1() {
-            currentL1Index = 0;
-            renderL1Question();
-        }
-
-        function renderL1Question() {
-            if (currentL1Index >= vocabularyList.length) {
-                // Completed Level 1 -> Move to Level 2
-                document.getElementById('section-level1').classList.add('hidden');
-                document.getElementById('section-level2').classList.remove('hidden');
-                
-                // Update badge UI
-                document.getElementById('badge-level1').className = "flex items-center gap-1.5 text-emerald-300 opacity-60";
-                document.getElementById('badge-level2').className = "flex items-center gap-1.5 text-amber-300 font-bold";
-
-                initLevel2();
-                return;
-            }
-
-            const item = vocabularyList[currentL1Index];
-            document.getElementById('l1-progress').innerText = `Soalan ${currentL1Index + 1} / ${vocabularyList.length}`;
-            document.getElementById('l1-question-text').innerText = item.meaning;
-            document.getElementById('l1-toast').classList.add('hidden');
-
-            // Generate options (Correct answer + 3 random options)
-            const options = [...vocabularyList].map(v => v.term);
-            // Add 'kaki ayam' into option pool for variety
-            if (!options.includes('kaki ayam')) options.push('kaki ayam');
-
-            // Shuffle options
-            const shuffledOptions = options.sort(() => Math.random() - 0.5).slice(0, 4);
-            if (!shuffledOptions.includes(item.term)) {
-                shuffledOptions[0] = item.term;
-            }
-            shuffledOptions.sort(() => Math.random() - 0.5);
-
-            const grid = document.getElementById('l1-options-grid');
-            grid.innerHTML = '';
-
-            shuffledOptions.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = "bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-500 text-slate-800 font-black text-lg py-4 px-6 rounded-2xl transition shadow-xs flex items-center justify-between group";
-                btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-chevron-right text-xs text-slate-300 group-hover:text-emerald-600"></i>`;
-                btn.onclick = () => selectL1Option(opt, item.term);
-                grid.appendChild(btn);
-            });
-        }
-
-        function selectL1Option(selected, correct) {
-            const toast = document.getElementById('l1-toast');
-            toast.classList.remove('hidden');
-
-            if (selected === correct) {
-                sfx.playSuccess();
-                addScore(10);
-                toast.className = "rounded-2xl p-4 font-bold text-sm mb-4 text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-                toast.innerHTML = `🎉 Betul! "${selected}" ialah jawapan yang tepat! (+10 ⭐)`;
-            } else {
-                sfx.playError();
-                toast.className = "rounded-2xl p-4 font-bold text-sm mb-4 text-center bg-rose-100 text-rose-900 border border-rose-300";
-                toast.innerHTML = `❌ Kurang tepat. Jawapan yang betul ialah "${correct}".`;
-            }
-
-            // Progress directly to next question
-            setTimeout(() => {
-                currentL1Index++;
-                renderL1Question();
-            }, 1200);
-        }
-
-        // --- LEVEL 2 LOGIC ---
-        function initLevel2() {
-            currentL2Index = 0;
-            renderL2Question();
-        }
-
-        function renderL2Question() {
-            if (currentL2Index >= vocabularyList.length) {
-                // Completed Level 2 -> Move to Level 3
-                document.getElementById('section-level2').classList.add('hidden');
-                document.getElementById('section-level3').classList.remove('hidden');
-
-                // Update badge UI
-                document.getElementById('badge-level2').className = "flex items-center gap-1.5 text-emerald-300 opacity-60";
-                document.getElementById('badge-level3').className = "flex items-center gap-1.5 text-amber-300 font-bold";
-
-                initLevel3();
-                return;
-            }
-
-            const item = vocabularyList[currentL2Index];
-            document.getElementById('l2-progress').innerText = `Soalan ${currentL2Index + 1} / ${vocabularyList.length}`;
-            document.getElementById('l2-question-text').innerText = item.meaning;
-            document.getElementById('l2-user-input').value = '';
-            document.getElementById('l2-toast').classList.add('hidden');
-            document.getElementById('l2-user-input').focus();
-        }
-
-        function submitL2Answer() {
-            const userInput = document.getElementById('l2-user-input').value.trim().toLowerCase();
-            const correct = vocabularyList[currentL2Index].term.toLowerCase();
-            const toast = document.getElementById('l2-toast');
-            toast.classList.remove('hidden');
-
-            if (!userInput) {
-                sfx.playError();
-                toast.className = "rounded-2xl p-3 font-bold text-sm mb-4 text-center bg-amber-100 text-amber-900 border border-amber-300";
-                toast.innerHTML = `⚠️ Sila taip jawapan anda terlebih dahulu!`;
-                return;
-            }
-
-            if (userInput === correct) {
-                sfx.playSuccess();
-                addScore(10);
-                toast.className = "rounded-2xl p-4 font-bold text-sm mb-4 text-center bg-purple-100 text-purple-900 border border-purple-300";
-                toast.innerHTML = `🎉 Syabas! Taipan jawapan "${correct}" anda sangat tepat! (+10 ⭐)`;
-            } else {
-                sfx.playError();
-                toast.className = "rounded-2xl p-4 font-bold text-sm mb-4 text-center bg-rose-100 text-rose-900 border border-rose-300";
-                toast.innerHTML = `❌ Kurang tepat. Jawapan yang betul ialah "${correct}".`;
-            }
-
-            setTimeout(() => {
-                currentL2Index++;
-                renderL2Question();
-            }, 1300);
-        }
-
-        // Enable Enter key submission for Level 2
-        document.addEventListener('DOMContentLoaded', () => {
-            const l2Input = document.getElementById('l2-user-input');
-            if (l2Input) {
-                l2Input.addEventListener('keypress', (e) => {
-                    if (e.key === 'Enter') submitL2Answer();
-                });
-            }
-        });
-
-        // --- LEVEL 3 LOGIC ---
-        function initLevel3() {
-            const container = document.getElementById('l3-questions-container');
-            container.innerHTML = '';
-
-            level3Questions.forEach((q, idx) => {
-                const qCard = document.createElement('div');
-                qCard.className = "bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 text-sm md:text-base font-semibold leading-relaxed text-slate-800";
-
-                let optionsHTML = `<option value="">-- [ Sila Pilih Simpulan Bahasa ] --</option>`;
-                q.hintOptions.forEach(opt => {
-                    optionsHTML += `<option value="${opt}">${opt}</option>`;
-                });
-
-                qCard.innerHTML = `
-                    <div class="flex items-start gap-2.5">
-                        <span class="bg-sky-600 text-white w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-1">${idx + 1}</span>
-                        <div class="w-full">
-                            <span>${q.sentenceBefore}</span>
-                            <select id="l3-select-${q.id}" class="bg-white border-2 border-sky-300 rounded-xl px-3 py-1.5 font-bold text-sky-900 focus:outline-none focus:border-sky-600 mx-1 my-1">
-                                ${optionsHTML}
-                            </select>
-                            <span>${q.sentenceAfter}</span>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(qCard);
-            });
-        }
-
-        function submitL3Answers() {
-            let correctCount = 0;
-            let unselectedCount = 0;
-
-            level3Questions.forEach(q => {
-                const selectEl = document.getElementById(`l3-select-${q.id}`);
-                const val = selectEl.value;
-
-                if (!val) {
-                    unselectedCount++;
-                } else if (val === q.answer) {
-                    correctCount++;
-                    selectEl.className = "bg-emerald-100 border-2 border-emerald-500 rounded-xl px-3 py-1.5 font-bold text-emerald-950 mx-1 my-1";
+        function switchLevel(lvl) {
+            sfx.playClick();
+            [1, 2, 3].forEach(n => {
+                const sec = document.getElementById(`level-${n}`);
+                const tab = document.getElementById(`tab-${n}`);
+                const badge = tab.querySelector('span:first-child');
+                if (n === lvl) {
+                    sec.classList.remove('hidden');
+                    tab.className = "flex items-center gap-1.5 text-amber-300 font-bold cursor-pointer transition";
+                    badge.className = "w-6 h-6 rounded-full bg-amber-400 text-sky-950 flex items-center justify-center text-xs";
                 } else {
-                    selectEl.className = "bg-rose-100 border-2 border-rose-500 rounded-xl px-3 py-1.5 font-bold text-rose-950 mx-1 my-1";
+                    sec.classList.add('hidden');
+                    tab.className = "flex items-center gap-1.5 text-sky-300 opacity-75 cursor-pointer hover:opacity-100 transition";
+                    badge.className = "w-6 h-6 rounded-full bg-sky-700 text-white flex items-center justify-center text-xs";
+                }
+            });
+            if (lvl === 1 && l1Slots.every(s => !s.time && !s.text)) initLevel1();
+            if (lvl === 2) initLevel2();
+        }
+        // --- LEVEL 1: KRONOLOGI MASA (MASA & AYAT TERPISAH) ---
+        const l1Data = [
+            { order: 1, time: "8:00 pagi", text: "Saya sampai di Pantai Morib bersama keluarga dan rakan-rakan." },
+            { order: 2, time: "8:15 pagi", text: "Cikgu memberi taklimat keselamatan dan membahagikan kumpulan." },
+            { order: 3, time: "8:30 pagi", text: "Kami memakai sarung tangan lalu mengutip botol plastik dan sisa makanan." },
+            { order: 4, time: "10:00 pagi", text: "Aktiviti tamat. Kami diberi makanan ringan dan pantai kelihatan bersih." },
+            { order: 5, time: "10:30 pagi", text: "Saya rasa bangga dan belajar pentingnya menjaga kebersihan alam sekitar." }
+        ];
+        let l1Slots = [
+            { time: null, text: null },
+            { time: null, text: null },
+            { time: null, text: null },
+            { time: null, text: null },
+            { time: null, text: null }
+        ];
+
+        function initLevel1() {
+            l1Slots = Array.from({ length: 5 }, () => ({ time: null, text: null }));
+            renderLevel1();
+        }
+
+        function renderLevel1() {
+            const slotsContainer = document.getElementById('l1-selected-slots');
+            const timePool = document.getElementById('l1-time-pool');
+            const textPool = document.getElementById('l1-text-pool');
+            slotsContainer.innerHTML = '';
+            timePool.innerHTML = '';
+            textPool.innerHTML = '';
+
+            // Render 5 Catatan Format Slots (Time on top line, Sentence on second line)
+            for (let i = 0; i < 5; i++) {
+                const slot = document.createElement('div');
+                const current = l1Slots[i];
+                slot.className = "bg-white border-2 border-sky-200 rounded-xl p-3.5 shadow-xs";
+
+                const timeHTML = current.time
+                    ? `<button type="button" onclick="removeL1Time(${i})" class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-rose-100 text-amber-900 hover:text-rose-700 font-extrabold text-xs px-3 py-1 rounded-lg border border-amber-300 transition">
+                         <span>${current.time}</span> <i class="fa-solid fa-xmark text-[10px]"></i>
+                       </button>`
+                    : `<span class="inline-block border border-dashed border-amber-300 text-amber-500 text-xs font-bold px-3 py-1 rounded-lg bg-amber-50/40">[ Pilih Masa ${i + 1} ]</span>`;
+
+                const textHTML = current.text
+                    ? `<button type="button" onclick="removeL1Text(${i})" class="mt-1.5 w-full text-left flex items-center justify-between gap-2 bg-sky-50 hover:bg-rose-50 text-slate-800 hover:text-rose-700 font-semibold text-sm px-3 py-1.5 rounded-lg border border-sky-200 transition">
+                         <span>${current.text}</span> <i class="fa-solid fa-xmark text-xs shrink-0"></i>
+                       </button>`
+                    : `<div class="mt-1.5 border border-dashed border-sky-200 text-sky-400 text-xs font-semibold px-3 py-1.5 rounded-lg">[ Pilih Ayat Aktiviti ${i + 1} ]</div>`;
+
+                slot.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-black text-sky-700 uppercase">Perenggan ${i + 1}</span>
+                    </div>
+                    <div>${timeHTML}</div>
+                    <div>${textHTML}</div>
+                `;
+                slotsContainer.appendChild(slot);
+            }
+
+            // Render remaining Times (shuffled deterministically)
+            const usedTimes = l1Slots.map(s => s.time).filter(Boolean);
+            const remainingTimes = l1Data
+                .map(d => d.time)
+                .filter(t => !usedTimes.includes(t))
+                .sort((a, b) => a.length - b.length || b.localeCompare(a));
+
+            remainingTimes.forEach(t => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "bg-white hover:bg-amber-100 border-2 border-amber-300 text-amber-900 font-extrabold text-xs px-3.5 py-2.5 rounded-xl text-left transition shadow-xs cursor-pointer";
+                btn.innerText = t;
+                btn.onclick = () => {
+                    const emptyIdx = l1Slots.findIndex(s => !s.time);
+                    if (emptyIdx !== -1) {
+                        sfx.playClick();
+                        l1Slots[emptyIdx].time = t;
+                        renderLevel1();
+                    }
+                };
+                timePool.appendChild(btn);
+            });
+
+            // Render remaining Sentences (shuffled deterministically)
+            const usedTexts = l1Slots.map(s => s.text).filter(Boolean);
+            const remainingTexts = l1Data
+                .map(d => d.text)
+                .filter(txt => !usedTexts.includes(txt))
+                .sort((a, b) => (a.charCodeAt(2) % 7) - (b.charCodeAt(2) % 7));
+
+            remainingTexts.forEach(txt => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 text-slate-700 font-semibold text-sm px-3.5 py-2.5 rounded-xl text-left transition shadow-xs cursor-pointer";
+                btn.innerText = txt;
+                btn.onclick = () => {
+                    const emptyIdx = l1Slots.findIndex(s => !s.text);
+                    if (emptyIdx !== -1) {
+                        sfx.playClick();
+                        l1Slots[emptyIdx].text = txt;
+                        renderLevel1();
+                    }
+                };
+                textPool.appendChild(btn);
+            });
+        }
+
+        function removeL1Time(idx) {
+            sfx.playClick();
+            l1Slots[idx].time = null;
+            renderLevel1();
+        }
+
+        function removeL1Text(idx) {
+            sfx.playClick();
+            l1Slots[idx].text = null;
+            renderLevel1();
+        }
+
+        function resetLevel1() {
+            sfx.playClick();
+            l1Slots = Array.from({ length: 5 }, () => ({ time: null, text: null }));
+            document.getElementById('l1-feedback').classList.add('hidden');
+            renderLevel1();
+        }
+
+        function checkLevel1() {
+            const fb = document.getElementById('l1-feedback');
+            fb.classList.remove('hidden');
+
+            const incomplete = l1Slots.some(s => !s.time || !s.text);
+            if (incomplete) {
+                sfx.playWrong();
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
+                fb.innerText = "⚠️ Sila lengkapkan kedua-dua Masa dan Ayat Aktiviti untuk kesemua 5 perenggan!";
+                return;
+            }
+
+            const isCorrect = l1Slots.every((slot, idx) => {
+                return slot.time === l1Data[idx].time && slot.text === l1Data[idx].text;
+            });
+
+            if (isCorrect) {
+                sfx.playWin();
+                updateScore(50);
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
+                fb.innerText = "🎉 Tahniah! Padanan masa dan ayat aktiviti dalam format Catatan sangat tepat! (+50 ⭐)";
+                setTimeout(() => {
+                    switchLevel(2);
+                }, 1400);
+            } else {
+                sfx.playWrong();
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-rose-100 text-rose-900 border border-rose-300";
+                fb.innerText = "❌ Padanan atau urutan kurang tepat. Semak semula waktu (8:00 -> 8:15 -> 8:30 -> 10:00 -> 10:30) dan aktiviti yang sepadan.";
+            }
+        }
+
+        // --- LEVEL 2: DETEKTIF FORMAT CATATAN ---
+        const l2Questions = [
+            {
+                prompt: "Manakah cara menulis MASA yang BETUL dalam Karangan Catatan?",
+                options: [
+                    { text: "8:00 pagi\nSaya sampai di Pantai Morib.", correct: true },
+                    { text: "8:00 pagi : Saya sampai di Pantai Morib.", correct: false }
+                ],
+                explain: "Dalam Catatan, masa ditulis pada baris sendiri (顶格写) tanpa tanda titik bertindih (:)."
+            },
+            {
+                prompt: "Jika aktiviti berlaku pada hari yang sama, perlukah kita menulis tarikh pada setiap perenggan?",
+                options: [
+                    { text: "Tidak perlu. Tulis waktu (masa) sahaja sudah memadai.", correct: true },
+                    { text: "Perlu tulis hari dan tarikh pada setiap masa.", correct: false }
+                ],
+                explain: "Catatan sehari hanya memerlukan catatan masa yang berurutan (8:00 pagi, 8:15 pagi, dll)."
+            },
+            {
+                prompt: "Kata ganti nama diri manakah yang paling sesuai digunakan dalam Catatan pengalaman sendiri?",
+                options: [
+                    { text: "Saya / Kami (第一人称)", correct: true },
+                    { text: "Beliau / Mereka (第三人称)", correct: false }
+                ],
+                explain: "Catatan ialah diari pengalaman sendiri, jadi mesti guna 'Saya' atau 'Kami'."
+            },
+            {
+                prompt: "Apakah penutup yang paling sesuai pada akhir Catatan (10:30 pagi)?",
+                options: [
+                    { text: "Menyatakan perasaan dan pengajaran (rasa bangga dan seronok).", correct: true },
+                    { text: "Menulis 'Sekian, terima kasih.' seperti ucapan.", correct: false }
+                ],
+                explain: "'Sekian, terima kasih' adalah format Syarahan/Ucapan, bukan Catatan!"
+            }
+        ];
+        let l2Index = 0;
+        let l2Locked = false;
+
+        function initLevel2() {
+            l2Index = 0;
+            l2Locked = false;
+            renderLevel2();
+        }
+
+        function renderLevel2() {
+            if (l2Index >= l2Questions.length) {
+                switchLevel(3);
+                return;
+            }
+
+            l2Locked = false;
+            const q = l2Questions[l2Index];
+            document.getElementById('l2-counter').innerText = `Soalan ${l2Index + 1} / ${l2Questions.length}`;
+            document.getElementById('l2-prompt').innerText = q.prompt;
+            document.getElementById('l2-feedback').classList.add('hidden');
+
+            const optContainer = document.getElementById('l2-options');
+            optContainer.innerHTML = '';
+
+            const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+            shuffled.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 rounded-2xl p-5 text-left font-bold text-slate-800 whitespace-pre-line transition shadow-xs cursor-pointer";
+                btn.innerText = opt.text;
+                btn.onclick = () => selectLevel2(opt.correct, q.explain, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function selectLevel2(isCorrect, explain, clickedBtn) {
+            if (l2Locked) return;
+            l2Locked = true;
+
+            const fb = document.getElementById('l2-feedback');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                sfx.playWin();
+                updateScore(10);
+                clickedBtn.classList.add('border-emerald-500', 'bg-emerald-50');
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
+                fb.innerText = `✅ Tepat sekali! (+10 ⭐) ${explain}`;
+            } else {
+                sfx.playWrong();
+                clickedBtn.classList.add('border-rose-500', 'bg-rose-50');
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-rose-100 text-rose-900 border border-rose-300";
+                fb.innerText = `❌ Kurang tepat! Ingat: ${explain}`;
+            }
+
+            setTimeout(() => {
+                l2Index++;
+                renderLevel2();
+            }, 1600);
+        }
+
+        // --- LEVEL 3: LENGKAPKAN CATATAN ---
+        const l3Answers = {
+            "c-blank-1": "gotong-royong membersihkan pantai",
+            "c-blank-2": "taklimat keselamatan",
+            "c-blank-3": "sarung tangan",
+            "c-blank-4": "botol plastik, puntung rokok dan sisa makanan",
+            "c-blank-5": "menjaga kebersihan alam sekitar"
+        };
+
+        function checkLevel3() {
+            let correctCount = 0;
+            let emptyCount = 0;
+
+            Object.keys(l3Answers).forEach(id => {
+                const el = document.getElementById(id);
+                if (!el.value) {
+                    emptyCount++;
+                } else if (el.value === l3Answers[id]) {
+                    correctCount++;
+                    el.className = "bg-emerald-100 border-2 border-emerald-500 rounded-xl px-2.5 py-1 font-bold text-emerald-950 mx-1";
+                } else {
+                    el.className = "bg-rose-100 border-2 border-rose-500 rounded-xl px-2.5 py-1 font-bold text-rose-950 mx-1";
                 }
             });
 
-            const toast = document.getElementById('l3-toast');
-            toast.classList.remove('hidden');
+            const fb = document.getElementById('l3-feedback');
+            fb.classList.remove('hidden');
 
-            if (unselectedCount > 0) {
-                sfx.playError();
-                toast.className = "rounded-2xl p-4 font-bold text-sm mt-4 text-center bg-amber-100 text-amber-900 border border-amber-300";
-                toast.innerHTML = `⚠️ Sila pilih jawapan untuk kesemua 6 soalan sebelum menyemak! (${unselectedCount} lagi belum diisi)`;
+            if (emptyCount > 0) {
+                sfx.playWrong();
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
+                fb.innerText = `⚠️ Sila lengkapkan kesemua 5 tempat kosong terlebih dahulu!`;
                 return;
             }
 
-            const l3Score = correctCount * 10;
-            addScore(l3Score);
+            const pts = correctCount * 10;
+            updateScore(pts);
 
-            if (correctCount === 6) {
-                sfx.playSuccess();
-                toast.className = "rounded-2xl p-4 font-bold text-sm mt-4 text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-                toast.innerHTML = `🏆 Sempurna! Anda mendapat 6/6 betul! (+${l3Score} ⭐)`;
-            } else {
-                sfx.playSuccess();
-                toast.className = "rounded-2xl p-4 font-bold text-sm mt-4 text-center bg-sky-100 text-sky-900 border border-sky-300";
-                toast.innerHTML = `👍 Keputusan Level 3: Anda mendapat ${correctCount} daripada 6 betul! (+${l3Score} ⭐)`;
-            }
+            sfx.playWin();
+            fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
+            fb.innerText = `🏆 Syabas! Anda mendapat ${correctCount}/5 betul dalam penulisan Catatan! (+${pts} ⭐)`;
 
-            // Automatically Generate Certificate after finishing all 3 levels
             setTimeout(() => {
-                generateCertificate();
+                showCertificate();
             }, 1500);
         }
 
-        // --- CERTIFICATE & MODAL GENERATION ---
-        function generateCertificate() {
-            if (!studentName) {
-                promptStudentLogin();
-                return;
-            }
+        // --- CERTIFICATE & COPY ---
+        function showCertificate() {
+            const name = studentName || "Murid Cemerlang";
+            const cls = studentClass || "Tahun 5";
+            document.getElementById('cert-name').innerText = name;
+            document.getElementById('cert-class').innerText = `Kelas: ${cls}`;
+            document.getElementById('cert-score').innerText = `⭐ ${score} / 140`;
 
-            document.getElementById('cert-student-name').innerText = studentName;
-            document.getElementById('cert-student-class').innerText = `Kelas: ${studentClass || 'Tahun 5'}`;
-            document.getElementById('cert-score').innerText = `⭐ ${totalScore} / 160`;
-            
-            let grade = "⭐ Cemerlang (优秀)";
-            if (totalScore >= 130) grade = "🏆 Sangat Cemerlang (特优)";
-            else if (totalScore < 80) grade = "👍 Baik (良好)";
-            document.getElementById('cert-grade').innerText = grade;
+            let levelText = "🏆 Cemerlang (优秀)";
+            if (score >= 120) levelText = "🌟 Sangat Cemerlang (特优)";
+            else if (score < 70) levelText = "👍 Baik (良好)";
+            document.getElementById('cert-level').innerText = levelText;
 
-            const today = new Date();
-            document.getElementById('cert-date').innerText = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`;
-
-            sfx.playSuccess();
-            document.getElementById('certificate-modal').classList.remove('hidden');
+            const now = new Date();
+            document.getElementById('cert-date').innerText = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+            document.getElementById('cert-modal').classList.remove('hidden');
         }
 
-        function closeCertificate() {
-            document.getElementById('certificate-modal').classList.add('hidden');
-        }
+        function downloadCertPNG() {
+            sfx.playWin();
+            const name = studentName || "Murid";
+            const cls = studentClass || "Tahun 5";
+            const levelText = document.getElementById('cert-level').innerText;
+            const now = new Date();
+            const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
 
-        // Optimized Download Certificate function using SVG/Canvas Rendering
-        function downloadOrPrintCertificate() {
-            sfx.playSuccess();
-            
-            const name = studentName || 'Murid';
-            const kls = studentClass || 'Tahun 5';
-            const score = totalScore;
-            const grade = document.getElementById('cert-grade').innerText || '⭐ Cemerlang';
-            const today = new Date();
-            const dateStr = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`;
-
-            // Create a high-resolution Canvas to render the Certificate
             const canvas = document.createElement('canvas');
             canvas.width = 1200;
-            canvas.height = 850;
+            canvas.height = 800;
             const ctx = canvas.getContext('2d');
 
-            // Draw Background & Border
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            ctx.fillStyle = '#f59e0b'; // Amber border
-            ctx.fillRect(20, 20, canvas.width - 40, canvas.height - 40);
-            
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(35, 35, canvas.width - 70, canvas.height - 70);
+            ctx.fillRect(0, 0, 1200, 800);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 24;
+            ctx.strokeRect(24, 24, 1152, 752);
 
-            // Header Banner
-            ctx.fillStyle = '#065f46';
-            ctx.fillRect(300, 70, 600, 45);
+            ctx.fillStyle = '#075985';
+            ctx.fillRect(320, 70, 560, 44);
             ctx.fillStyle = '#fcd34d';
-            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.font = 'bold 18px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('SIJIL PENCAPAIAN BAHASA MELAYU TAHUN 5', 600, 100);
+            ctx.fillText('SIJIL PENCAPAIAN PENULISAN CATATAN TAHUN 5', 600, 98);
 
-            // Title
             ctx.fillStyle = '#1e293b';
             ctx.font = 'bold 36px Fredoka, sans-serif';
-            ctx.fillText('SIJIL PENGUASAAN SIMPULAN BAHASA', 600, 175);
+            ctx.fillText('PAKARKAN PENULISAN CATATAN', 600, 170);
 
             ctx.fillStyle = '#64748b';
             ctx.font = '16px Inter, sans-serif';
-            ctx.fillText('Peringkat Sekolah Rendah • 表达与成语运用', 600, 205);
+            ctx.fillText('Tema: Gotong-royong di Pantai Morib', 600, 200);
 
-            // Line Separator
-            ctx.strokeStyle = '#fde68a';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(250, 225);
-            ctx.lineTo(950, 225);
-            ctx.stroke();
-
-            // Student Detail
             ctx.fillStyle = '#475569';
             ctx.font = 'italic 18px Inter, sans-serif';
-            ctx.fillText('Dengan ini diperakui bahawa (兹证明):', 600, 275);
+            ctx.fillText('Dianugerahkan kepada:', 600, 265);
 
-            ctx.fillStyle = '#065f46';
+            ctx.fillStyle = '#075985';
             ctx.font = 'bold 44px Inter, sans-serif';
-            ctx.fillText(name, 600, 340);
+            ctx.fillText(name, 600, 330);
 
             ctx.fillStyle = '#64748b';
             ctx.font = 'bold 20px Inter, sans-serif';
-            ctx.fillText(`Kelas: ${kls}`, 600, 385);
+            ctx.fillText(`Kelas: ${cls}`, 600, 375);
 
-            ctx.fillStyle = '#334155';
-            ctx.font = '18px Inter, sans-serif';
-            ctx.fillText('Telah berjaya menyempurnakan ketiga-tiga Aras Penguasaan Simpulan Bahasa', 600, 440);
-            ctx.fillText('(Pilihan Maksud, Taip Bebas, dan Aplikasi dalam 6 Ayat Bahasa Melayu).', 600, 470);
-
-            // Score Box
             ctx.fillStyle = '#fffbeb';
-            ctx.fillRect(350, 510, 500, 100);
+            ctx.fillRect(350, 430, 500, 110);
             ctx.strokeStyle = '#fcd34d';
             ctx.lineWidth = 3;
-            ctx.strokeRect(350, 510, 500, 100);
+            ctx.strokeRect(350, 430, 500, 110);
 
             ctx.fillStyle = '#92400e';
             ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.fillText('JUMLAH MARKAH', 470, 545);
+            ctx.fillText('JUMLAH MARKAH', 475, 470);
             ctx.fillStyle = '#d97706';
             ctx.font = 'bold 28px Inter, sans-serif';
-            ctx.fillText(`⭐ ${score} / 160`, 470, 585);
+            ctx.fillText(`⭐ ${score} / 140`, 475, 512);
 
-            ctx.fillStyle = '#065f46';
+            ctx.fillStyle = '#075985';
             ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.fillText('TAHAP PENGUASAAN', 730, 545);
-            ctx.fillStyle = '#047857';
+            ctx.fillText('TAHAP', 725, 470);
+            ctx.fillStyle = '#0369a1';
             ctx.font = 'bold 22px Inter, sans-serif';
-            ctx.fillText(grade, 730, 585);
+            ctx.fillText(levelText, 725, 512);
 
-            // Footer
             ctx.fillStyle = '#64748b';
             ctx.font = 'bold 16px Inter, sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText(`Tarikh Tamat: ${dateStr}`, 100, 740);
-            ctx.fillText('Status Pengesahan: Lulus Cemerlang', 100, 770);
+            ctx.fillText(`Tarikh: ${dateStr}`, 100, 690);
+            ctx.fillText('Format: Karangan Catatan', 100, 720);
 
             ctx.textAlign = 'right';
-            ctx.fillText('__________________________', 1100, 740);
-            ctx.fillText('Guru Bahasa Melayu', 1100, 770);
+            ctx.fillText('______________________', 1100, 690);
+            ctx.fillText('Guru Bahasa Melayu', 1100, 720);
 
-            // Trigger Image Download
             const link = document.createElement('a');
-            link.download = `Sijil_Pencapaian_${name.replace(/\s+/g, '_')}.png`;
+            link.download = `Sijil_Catatan_${name.replace(/\s+/g, '_')}.png`;
             link.href = canvas.toDataURL('image/png');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
 
-            showCustomModal('Sijil Dimuat Turun!', `Sijil pencapaian ${name} telah disimpan ke peranti anda sebagai imej PNG.`, '📥');
+            showInfoModal('Sijil Dimuat Turun!', `Sijil pencapaian Catatan untuk ${name} berjaya disimpan.`, '📥');
         }
 
-        function copyAchievementText() {
-            const name = studentName || 'Murid';
-            const kls = studentClass || 'Tahun 5';
-            const score = totalScore;
-            const grade = document.getElementById('cert-grade').innerText || '⭐ Cemerlang';
+        function copyResultText() {
+            const name = studentName || "Murid";
+            const cls = studentClass || "Tahun 5";
+            const levelText = document.getElementById('cert-level').innerText;
 
-            const summaryText = `🏆 PENCAPAIAN SIMPULAN BAHASA BAHASA MELAYU TAHUN 5\n` +
-                `----------------------------------------\n` +
-                `👤 Nama Murid: ${name}\n` +
-                `🏫 Kelas: ${kls}\n` +
-                `⭐ Jumlah Markah: ${score} / 160\n` +
-                `🏅 Tahap Penguasaan: ${grade}\n` +
-                `----------------------------------------\n` +
-                `Telah berjaya menyempurnakan kesemua 3 Level Simpulan Bahasa! 🎉`;
+            const text = `📝 KEPUTUSAN MISI PENULISAN CATATAN (TAHUN 5)\n` +
+                         `----------------------------------------\n` +
+                         `👤 Nama Murid: ${name}\n` +
+                         `🏫 Kelas: ${cls}\n` +
+                         `⭐ Markah: ${score} / 140\n` +
+                         `🏆 Tahap: ${levelText}\n` +
+                         `----------------------------------------\n` +
+                         `Tema: Gotong-royong di Pantai Morib ✅`;
 
-            const tempInput = document.createElement('textarea');
-            tempInput.value = summaryText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
 
-            try {
-                document.execCommand('copy');
-                sfx.playSuccess();
-                showCustomModal('Berjaya Disalin!', 'Ringkasan keputusan murid telah disalin. Anda boleh menampal (paste) teks ini untuk dihantar kepada guru atau ibu bapa.', '📋');
-            } catch (err) {
-                sfx.playError();
-                showCustomModal('Ralat', 'Gagal menyalin secara automatik.', '❌');
-            }
-            document.body.removeChild(tempInput);
+            sfx.playWin();
+            showInfoModal('Berjaya Disalin!', 'Ringkasan keputusan telah disalin. Anda boleh tampal (paste) untuk dihantar kepada guru.', '📋');
         }
 
-        function showCustomModal(title, msg, icon = '🌙') {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-message').innerText = msg;
-            document.getElementById('modal-icon').innerText = icon;
-            document.getElementById('custom-modal').classList.remove('hidden');
+        function showInfoModal(title, msg, icon) {
+            document.getElementById('info-title').innerText = title;
+            document.getElementById('info-msg').innerText = msg;
+            document.getElementById('info-icon').innerText = icon;
+            document.getElementById('info-modal').classList.remove('hidden');
         }
 
-        function closeModal() {
-            document.getElementById('custom-modal').classList.add('hidden');
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
         }
 
         window.onload = function() {
             setTimeout(() => {
-                if (!studentName) promptStudentLogin();
-            }, 400);
+                if (!studentName) openLoginModal();
+            }, 300);
         };
     </script>
 </body>
