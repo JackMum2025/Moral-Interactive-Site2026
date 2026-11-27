@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cabaran Penulisan Catatan BM Tahun 5</title>
+    <title>Misi Penulisan E-mel BM Tahun 5</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -13,7 +13,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #c7d2fe 100%);
         }
         .title-font {
             font-family: 'Fredoka', cursive;
@@ -48,8 +48,8 @@
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(500, now);
-                osc.frequency.exponentialRampToValueAtTime(250, now + 0.07);
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(260, now + 0.07);
                 gain.gain.setValueAtTime(0.15, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
                 osc.connect(gain); gain.connect(this.ctx.destination);
@@ -73,45 +73,45 @@
     </script>
 
     <!-- Header -->
-    <header class="bg-sky-800 text-white shadow-lg sticky top-0 z-40">
+    <header class="bg-indigo-800 text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-3">
-                <div class="bg-amber-400 text-sky-950 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md">
-                    📝
+                <div class="bg-amber-400 text-indigo-950 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md">
+                    📧
                 </div>
                 <div>
-                    <h1 class="title-font text-xl md:text-2xl font-bold tracking-wide">Misi Penulisan Catatan (Tahun 5)</h1>
-                    <p class="text-xs text-sky-200 font-semibold">Tema: Gotong-royong di Pantai Morib • 日记体格式与写作挑战</p>
+                    <h1 class="title-font text-xl md:text-2xl font-bold tracking-wide">Misi Penulisan E-mel (Tahun 5)</h1>
+                    <p class="text-xs text-indigo-200 font-semibold">Tema: Pengalaman Melawat Ladang Moden • 电子邮件格式与写作挑战</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-3">
-                <button onclick="openLoginModal()" class="bg-sky-700 hover:bg-sky-600 border border-sky-500 px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition">
+                <button onclick="openLoginModal()" class="bg-indigo-700 hover:bg-indigo-600 border border-indigo-500 px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition">
                     <span>👤</span>
                     <span id="nav-student-name" class="text-amber-300 truncate max-w-[130px]">Murid: Log Masuk</span>
                 </button>
-                <div class="bg-sky-900 border border-sky-600 px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-inner">
+                <div class="bg-indigo-900 border border-indigo-600 px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-inner">
                     <span class="text-lg">⭐</span>
-                    <span class="text-xs text-sky-200 font-bold uppercase">Markah:</span>
+                    <span class="text-xs text-indigo-200 font-bold uppercase">Markah:</span>
                     <span id="total-score" class="font-extrabold text-xl text-amber-300">0</span>
                 </div>
             </div>
         </div>
 
         <!-- Step Progress Bar -->
-        <div class="bg-sky-900 border-t border-sky-700/60">
-            <div class="max-w-5xl mx-auto flex justify-around text-xs md:text-sm font-semibold text-sky-100 py-2.5 px-4">
+        <div class="bg-indigo-900 border-t border-indigo-700/60">
+            <div class="max-w-5xl mx-auto flex justify-around text-xs md:text-sm font-semibold text-indigo-100 py-2.5 px-4">
                 <button type="button" onclick="switchLevel(1)" id="tab-1" class="flex items-center gap-1.5 text-amber-300 font-bold cursor-pointer hover:opacity-100 transition">
-                    <span class="w-6 h-6 rounded-full bg-amber-400 text-sky-950 flex items-center justify-center text-xs">1</span>
-                    <span>Susun Masa (时间排序)</span>
+                    <span class="w-6 h-6 rounded-full bg-amber-400 text-indigo-950 flex items-center justify-center text-xs">1</span>
+                    <span>Susun Format E-mel (格式排序)</span>
                 </button>
-                <button type="button" onclick="switchLevel(2)" id="tab-2" class="flex items-center gap-1.5 text-sky-300 opacity-75 cursor-pointer hover:opacity-100 transition">
-                    <span class="w-6 h-6 rounded-full bg-sky-700 text-white flex items-center justify-center text-xs">2</span>
-                    <span>Detektif Format (格式纠错)</span>
+                <button type="button" onclick="switchLevel(2)" id="tab-2" class="flex items-center gap-1.5 text-indigo-300 opacity-75 cursor-pointer hover:opacity-100 transition">
+                    <span class="w-6 h-6 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs">2</span>
+                    <span>Detektif E-mel (格式纠错)</span>
                 </button>
-                <button type="button" onclick="switchLevel(3)" id="tab-3" class="flex items-center gap-1.5 text-sky-300 opacity-75 cursor-pointer hover:opacity-100 transition">
-                    <span class="w-6 h-6 rounded-full bg-sky-700 text-white flex items-center justify-center text-xs">3</span>
-                    <span>Lengkapkan Catatan (日记填空)</span>
+                <button type="button" onclick="switchLevel(3)" id="tab-3" class="flex items-center gap-1.5 text-indigo-300 opacity-75 cursor-pointer hover:opacity-100 transition">
+                    <span class="w-6 h-6 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs">3</span>
+                    <span>Lengkapkan E-mel (电邮填空)</span>
                 </button>
             </div>
         </div>
@@ -120,39 +120,28 @@
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto w-full p-4 md:p-6 flex-grow">
 
-        <!-- LEVEL 1: Susun Kronologi Masa Catatan -->
+        <!-- LEVEL 1: Susun Format E-mel -->
         <section id="level-1" class="block">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-sky-100">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-indigo-100">
                 <div class="mb-5 border-b border-slate-100 pb-4">
-                    <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 1 • 第一关：时间与活动配对排序</span>
-                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Padankan Masa dan Aktiviti Mengikut Urutan (把时间与对应活动分开选入正确顺序)</h2>
-                    <p class="text-slate-500 text-sm mt-1">Pilih <strong>Masa (时间)</strong> dan <strong>Aktiviti (活动句子)</strong> secara berasingan bagi setiap langkah mengikut format Catatan!</p>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 1 • 第一关：电邮格式大拼图</span>
+                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Susun Bahagian Format E-mel Mengikut Urutan (按正确顺序排列电邮格式)</h2>
+                    <p class="text-slate-500 text-sm mt-1">Klik kad di bawah untuk menyusun struktur E-mel dari atas hingga bawah (从顶部收件人到底部署名).</p>
                 </div>
 
                 <!-- Target Slots -->
-                <div class="bg-sky-50/80 border-2 border-dashed border-sky-300 rounded-2xl p-4 mb-6">
-                    <h3 class="text-xs font-extrabold text-sky-800 uppercase tracking-wider mb-3">Draf Format Catatan Anda (你的日记时间轴格式):</h3>
-                    <div id="l1-selected-slots" class="space-y-3">
+                <div class="bg-indigo-50/80 border-2 border-dashed border-indigo-300 rounded-2xl p-4 mb-6">
+                    <h3 class="text-xs font-extrabold text-indigo-800 uppercase tracking-wider mb-3">Struktur E-mel Anda (你的电邮格式框架):</h3>
+                    <div id="l1-selected-slots" class="space-y-2.5">
                         <!-- Rendered dynamically -->
                     </div>
                 </div>
 
-                <!-- Shuffled Pools: Masa & Aktiviti Separated -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <!-- Column 1: Masa Pool -->
-                    <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4">
-                        <h3 class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-3">1. Pilih Masa (点击选择时间):</h3>
-                        <div id="l1-time-pool" class="flex flex-col gap-2">
-                            <!-- Rendered dynamically -->
-                        </div>
-                    </div>
-
-                    <!-- Column 2: Aktiviti Pool -->
-                    <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                        <h3 class="text-xs font-extrabold text-slate-600 uppercase tracking-wider mb-3">2. Pilih Ayat Aktiviti (点击选择对应句子):</h3>
-                        <div id="l1-text-pool" class="flex flex-col gap-2">
-                            <!-- Rendered dynamically -->
-                        </div>
+                <!-- Card Pool -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6">
+                    <h3 class="text-xs font-extrabold text-slate-600 uppercase tracking-wider mb-3">Pilihan Bahagian Format (点击选择对应格式部分):</h3>
+                    <div id="l1-pool" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Rendered dynamically -->
                     </div>
                 </div>
 
@@ -160,8 +149,8 @@
                     <button onclick="resetLevel1()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm px-5 py-2.5 rounded-xl transition">
                         <i class="fa-solid fa-rotate-left"></i> Set Semula (重置)
                     </button>
-                    <button onclick="checkLevel1()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm px-8 py-3 rounded-xl shadow-lg transition transform hover:scale-105">
-                        Semak Urutan (检查顺序) <i class="fa-solid fa-arrow-right ml-1"></i>
+                    <button onclick="checkLevel1()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm px-8 py-3 rounded-xl shadow-lg transition transform hover:scale-105">
+                        Semak Susunan (检查顺序) <i class="fa-solid fa-arrow-right ml-1"></i>
                     </button>
                 </div>
 
@@ -169,14 +158,14 @@
             </div>
         </section>
 
-        <!-- LEVEL 2: Detektif Format Catatan -->
+        <!-- LEVEL 2: Detektif Format E-mel -->
         <section id="level-2" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-sky-100">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-indigo-100">
                 <div class="mb-5 border-b border-slate-100 pb-4 flex justify-between items-center">
                     <div>
-                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 2 • 第二关：格式小侦探</span>
-                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Pilih Format Catatan yang Betul! (选出正确的格式)</h2>
-                        <p class="text-slate-500 text-sm mt-1">Perhatikan cara penulisan masa, tanda baca, dan kata ganti nama diri dalam Catatan.</p>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 2 • 第二关：电邮格式小侦探</span>
+                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Pilih Penulisan E-mel yang Betul! (选出正确的电邮写法)</h2>
+                        <p class="text-slate-500 text-sm mt-1">Uji pengetahuan anda tentang alamat e-mel, kata ganti nama diri, dan penutup e-mel.</p>
                     </div>
                     <span id="l2-counter" class="text-xs font-black bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl">Soalan 1 / 4</span>
                 </div>
@@ -193,88 +182,106 @@
             </div>
         </section>
 
-        <!-- LEVEL 3: Lengkapkan Karangan Catatan Pantai Morib -->
+        <!-- LEVEL 3: Lengkapkan Karangan E-mel Ladang Moden -->
         <section id="level-3" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-sky-100">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-indigo-100">
                 <div class="mb-5 border-b border-slate-100 pb-4">
-                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 3 • 第三关：完整日记填空</span>
-                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Lengkapkan Catatan Gotong-royong di Pantai Morib</h2>
-                    <p class="text-slate-500 text-sm mt-1">Pilih kosa kata yang paling tepat untuk melengkapkan setiap catatan waktu di bawah.</p>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 3 • 第三关：完整电邮填空</span>
+                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Lengkapkan E-mel: Pengalaman Melawat Ladang Moden</h2>
+                    <p class="text-slate-500 text-sm mt-1">Pilih frasa dan format yang paling tepat untuk melengkapkan e-mel kepada rakan anda.</p>
                 </div>
 
-                <!-- Catatan Paper Sheet -->
-                <div class="bg-amber-50/40 border-2 border-amber-200 rounded-3xl p-5 md:p-7 space-y-5 text-sm md:text-base leading-loose text-slate-800 shadow-inner">
-                    
-                    <!-- 8:00 pagi -->
-                    <div>
-                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">8:00 pagi</div>
-                        <p>
-                            Saya sampai di Pantai Morib bersama keluarga dan rakan-rakan. Ramai murid dan ibu bapa berkumpul untuk aktiviti 
-                            <select id="c-blank-1" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
-                                <option value="">-- [ Pilih ] --</option>
-                                <option value="gotong-royong membersihkan pantai">gotong-royong membersihkan pantai</option>
-                                <option value="berkelah dan mandi-manda">berkelah dan mandi-manda</option>
-                                <option value="pertandingan melukis poster">pertandingan melukis poster</option>
-                            </select>.
-                        </p>
+                <!-- E-mel Window Mockup -->
+                <div class="bg-slate-50 border-2 border-indigo-200 rounded-3xl overflow-hidden shadow-inner">
+                    <!-- Browser/Email Top Bar -->
+                    <div class="bg-indigo-100 px-5 py-3 border-b border-indigo-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <span class="text-xs font-extrabold text-indigo-900 ml-2">Mesej Baharu (新电子邮件)</span>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-600"><i class="fa-solid fa-paper-plane"></i> Karangan Berformat</span>
                     </div>
 
-                    <!-- 8:15 pagi -->
-                    <div>
-                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">8:15 pagi</div>
+                    <!-- Email Header Fields -->
+                    <div class="bg-white px-5 py-4 border-b border-slate-200 space-y-2 text-sm font-semibold">
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-500 w-20">Kepada:</span>
+                            <span class="text-indigo-800 font-bold">aiman@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-500 w-20">Daripada:</span>
+                            <span class="text-indigo-800 font-bold">hafiz@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-500 w-20">Tajuk:</span>
+                            <span class="text-slate-900 font-extrabold">Pengalaman Melawat Ladang Moden</span>
+                        </div>
+                    </div>
+
+                    <!-- Email Body -->
+                    <div class="p-5 md:p-7 space-y-4 text-sm md:text-base leading-loose text-slate-800">
+                        <p class="font-bold text-indigo-900">Aiman,</p>
+
                         <p>
-                            Cikgu memberi 
-                            <select id="c-blank-2" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
+                            Apa khabar 
+                            <select id="e-blank-1" class="bg-white border-2 border-indigo-300 rounded-xl px-2.5 py-1 font-bold text-indigo-950 mx-1">
                                 <option value="">-- [ Pilih ] --</option>
-                                <option value="hadiah dan sijil">hadiah dan sijil</option>
-                                <option value="taklimat keselamatan">taklimat keselamatan</option>
-                                <option value="makanan ringan">makanan ringan</option>
+                                <option value="kamu">kamu</option>
+                                <option value="awak">awak</option>
+                                <option value="beliau">beliau</option>
+                            </select>? 
+                            Saya harap kamu sihat dan ceria selalu. Pada cuti sekolah yang lalu, saya telah menyertai lawatan ke sebuah ladang moden bersama rakan-rakan sekolah. Kami bertolak seawal pukul 7.00 pagi.
+                        </p>
+
+                        <p>
+                            Apabila tiba di ladang, kami disambut mesra oleh pemilik ladang. Saya sangat kagum melihat 
+                            <select id="e-blank-2" class="bg-white border-2 border-indigo-300 rounded-xl px-2.5 py-1 font-bold text-indigo-950 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="mesin penyiram tanaman automatik">mesin penyiram tanaman automatik</option>
+                                <option value="kereta lumba yang laju">kereta lumba yang laju</option>
+                                <option value="televisyen berskrin besar">televisyen berskrin besar</option>
+                            </select>.
+                        </p>
+
+                        <p>
+                            Kami juga belajar tentang 
+                            <select id="e-blank-3" class="bg-white border-2 border-indigo-300 rounded-xl px-2.5 py-1 font-bold text-indigo-950 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="sistem komputer untuk memberi baja dan air">sistem komputer untuk memberi baja dan air</option>
+                                <option value="cara melukis poster alam sekitar">cara melukis poster alam sekitar</option>
+                                <option value="permainan video baharu">permainan video baharu</option>
+                            </select>. 
+                            Selain itu, kami berpeluang mencuba menanam sayur menggunakan teknik 
+                            <select id="e-blank-4" class="bg-white border-2 border-indigo-300 rounded-xl px-2.5 py-1 font-bold text-indigo-950 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="hidroponik">hidroponik</option>
+                                <option value="memancing">memancing</option>
+                                <option value="berkhemah">berkhemah</option>
+                            </select>.
+                        </p>
+
+                        <p>
+                            Selepas itu, kami berehat sambil makan makanan ringan dan mendapat cenderamata. Sampai di sini dahulu coretan saya. Jangan lupa 
+                            <select id="e-blank-5" class="bg-white border-2 border-indigo-300 rounded-xl px-2.5 py-1 font-bold text-indigo-950 mx-1">
+                                <option value="">-- [ Pilih ] --</option>
+                                <option value="balas e-mel ini ya!">balas e-mel ini ya!</option>
+                                <option value="sekian, terima kasih.">sekian, terima kasih.</option>
+                                <option value="yang benar,">yang benar,</option>
                             </select>
-                            sebelum kami dibahagikan kepada kumpulan. Kami memakai 
-                            <select id="c-blank-3" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
-                                <option value="">-- [ Pilih ] --</option>
-                                <option value="topi keledar">topi keledar</option>
-                                <option value="sarung tangan">sarung tangan</option>
-                                <option value="baju hujan">baju hujan</option>
-                            </select>
-                            dan mula mengutip sampah.
                         </p>
-                    </div>
 
-                    <!-- 8:30 pagi - 9:30 pagi -->
-                    <div>
-                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">8:30 pagi - 9:30 pagi</div>
-                        <p>
-                            Kami mengutip 
-                            <select id="c-blank-4" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
-                                <option value="">-- [ Pilih ] --</option>
-                                <option value="botol plastik, puntung rokok dan sisa makanan">botol plastik, puntung rokok dan sisa makanan</option>
-                                <option value="kerang dan kulit siput yang cantik">kerang dan kulit siput yang cantik</option>
-                                <option value="buku cerita dan alat tulis">buku cerita dan alat tulis</option>
-                            </select>.
-                            Ada pelancong yang memuji usaha kami dan turut membantu.
-                        </p>
+                        <div class="pt-2 font-bold text-indigo-900">
+                            <div>Sahabat kamu,</div>
+                            <div>Hafiz</div>
+                        </div>
                     </div>
-
-                    <!-- 10:30 pagi -->
-                    <div>
-                        <div class="font-extrabold text-sky-800 underline decoration-sky-300">10:30 pagi</div>
-                        <p>
-                            Saya rasa bangga dan seronok. Saya belajar pentingnya 
-                            <select id="c-blank-5" class="bg-white border-2 border-sky-300 rounded-xl px-2.5 py-1 font-bold text-sky-900 mx-1">
-                                <option value="">-- [ Pilih ] --</option>
-                                <option value="menjaga kebersihan alam sekitar">menjaga kebersihan alam sekitar</option>
-                                <option value="menonton televisyen di rumah">menonton televisyen di rumah</option>
-                                <option value="membeli barang mainan baharu">membeli barang mainan baharu</option>
-                            </select>.
-                        </p>
-                    </div>
-
                 </div>
 
                 <div class="mt-6 flex justify-center">
                     <button onclick="checkLevel3()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base px-10 py-3.5 rounded-2xl shadow-xl transition transform hover:scale-105 flex items-center gap-2">
-                        <i class="fa-solid fa-check-double"></i> Semak Catatan Lengkap (提交整篇日记)
+                        <i class="fa-solid fa-paper-plane"></i> Hantar E-mel Sekarang (提交并发送电邮)
                     </button>
                 </div>
 
@@ -286,24 +293,24 @@
 
     <!-- Login Modal -->
     <div id="login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-sky-100">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-indigo-100">
             <div class="text-center mb-5">
-                <div class="w-16 h-16 bg-sky-100 text-sky-800 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-sm">
-                    🏖️
+                <div class="w-16 h-16 bg-indigo-100 text-indigo-800 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-sm">
+                    📩
                 </div>
-                <h3 class="text-2xl font-bold text-slate-800 title-font">Misi Catatan Tahun 5</h3>
-                <p class="text-xs text-slate-500 mt-1">Masukkan nama anda untuk memulakan permainan penulisan Catatan.</p>
+                <h3 class="text-2xl font-bold text-slate-800 title-font">Misi E-mel Tahun 5</h3>
+                <p class="text-xs text-slate-500 mt-1">Masukkan nama anda untuk memulakan permainan penulisan E-mel.</p>
             </div>
             <form onsubmit="submitLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Murid (学生姓名):</label>
-                    <input type="text" id="student-name-input" required placeholder="Contoh: Jia En / 陈嘉恩" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-sky-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                    <input type="text" id="student-name-input" required placeholder="Contoh: Jia En / 陈嘉恩" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Kelas (班级):</label>
-                    <input type="text" id="student-class-input" placeholder="Contoh: Tahun 5V" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-sky-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
+                    <input type="text" id="student-class-input" placeholder="Contoh: Tahun 5V" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
                 </div>
-                <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg text-base">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg text-base">
                     Mula Bermain (开始游戏)
                 </button>
             </form>
@@ -312,11 +319,11 @@
 
     <!-- Custom Alert Modal -->
     <div id="info-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-sky-100">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-indigo-100">
             <span id="info-icon" class="text-5xl block mb-3">🎉</span>
             <h3 id="info-title" class="text-xl font-bold text-slate-800 mb-2">Tahniah!</h3>
             <p id="info-msg" class="text-sm text-slate-600 mb-6 leading-relaxed">--</p>
-            <button onclick="closeInfoModal()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3 rounded-xl transition shadow">
+            <button onclick="closeInfoModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 rounded-xl transition shadow">
                 Teruskan (继续)
             </button>
         </div>
@@ -329,7 +336,7 @@
                 <button onclick="copyResultText()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-copy"></i> Salin Keputusan (复制成绩)
                 </button>
-                <button onclick="downloadCertPNG()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
+                <button onclick="downloadCertPNG()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-download"></i> Muat Turun Sijil (下载奖状)
                 </button>
                 <button onclick="document.getElementById('cert-modal').classList.add('hidden')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs">
@@ -337,16 +344,16 @@
                 </button>
             </div>
 
-            <div class="inline-block bg-sky-800 text-amber-300 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-3">
-                Sijil Pencapaian Penulisan Catatan
+            <div class="inline-block bg-indigo-800 text-amber-300 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-3">
+                Sijil Pencapaian Penulisan E-mel
             </div>
-            <h2 class="title-font text-3xl font-extrabold text-slate-800 mb-1">PAKARKAN PENULISAN CATATAN</h2>
+            <h2 class="title-font text-3xl font-extrabold text-slate-800 mb-1">PAKAR PENULISAN E-MEL</h2>
             <p class="text-slate-500 text-xs uppercase tracking-widest font-bold border-b border-amber-200 pb-4 mb-5">
-                Bahasa Melayu Tahun 5 • Gotong-royong di Pantai Morib
+                Bahasa Melayu Tahun 5 • Pengalaman Melawat Ladang Moden
             </p>
 
             <p class="text-slate-600 text-sm italic">Dianugerahkan kepada:</p>
-            <h3 id="cert-name" class="text-3xl font-extrabold text-sky-800 my-2 underline decoration-amber-400 decoration-4 underline-offset-4">
+            <h3 id="cert-name" class="text-3xl font-extrabold text-indigo-800 my-2 underline decoration-amber-400 decoration-4 underline-offset-4">
                 [ Nama Murid ]
             </h3>
             <p id="cert-class" class="text-xs font-bold text-slate-500 mb-5">Kelas: Tahun 5</p>
@@ -354,19 +361,19 @@
             <div class="my-5 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex justify-around items-center max-w-md mx-auto">
                 <div>
                     <span class="text-xs font-bold text-amber-800 uppercase block">Jumlah Markah</span>
-                    <span id="cert-score" class="text-2xl font-black text-amber-600">⭐ 0 / 140</span>
+                    <span id="cert-score" class="text-2xl font-black text-amber-600">⭐ 0 / 150</span>
                 </div>
                 <div class="h-10 border-r border-amber-200"></div>
                 <div>
-                    <span class="text-xs font-bold text-sky-800 uppercase block">Tahap</span>
-                    <span id="cert-level" class="text-lg font-black text-sky-700">🏆 Cemerlang</span>
+                    <span class="text-xs font-bold text-indigo-800 uppercase block">Tahap</span>
+                    <span id="cert-level" class="text-lg font-black text-indigo-700">🏆 Cemerlang</span>
                 </div>
             </div>
 
             <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between items-end text-xs text-slate-500 font-semibold px-4">
                 <div class="text-left">
                     <span>Tarikh: <strong id="cert-date" class="text-slate-800">--</strong></span><br>
-                    <span>Format: Karangan Catatan</span>
+                    <span>Format: Karangan E-mel</span>
                 </div>
                 <div class="text-right">
                     <div class="w-24 border-b border-slate-400 mb-1 ml-auto"></div>
@@ -413,135 +420,91 @@
                 if (n === lvl) {
                     sec.classList.remove('hidden');
                     tab.className = "flex items-center gap-1.5 text-amber-300 font-bold cursor-pointer transition";
-                    badge.className = "w-6 h-6 rounded-full bg-amber-400 text-sky-950 flex items-center justify-center text-xs";
+                    badge.className = "w-6 h-6 rounded-full bg-amber-400 text-indigo-950 flex items-center justify-center text-xs";
                 } else {
                     sec.classList.add('hidden');
-                    tab.className = "flex items-center gap-1.5 text-sky-300 opacity-75 cursor-pointer hover:opacity-100 transition";
-                    badge.className = "w-6 h-6 rounded-full bg-sky-700 text-white flex items-center justify-center text-xs";
+                    tab.className = "flex items-center gap-1.5 text-indigo-300 opacity-75 cursor-pointer hover:opacity-100 transition";
+                    badge.className = "w-6 h-6 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs";
                 }
             });
-            if (lvl === 1 && l1Slots.every(s => !s.time && !s.text)) initLevel1();
+            if (lvl === 1 && l1Slots.every(s => !s)) initLevel1();
             if (lvl === 2) initLevel2();
         }
-        // --- LEVEL 1: KRONOLOGI MASA (MASA & AYAT TERPISAH) ---
+
+        // --- LEVEL 1: SUSUN FORMAT E-MEL ---
         const l1Data = [
-            { order: 1, time: "8:00 pagi", text: "Saya sampai di Pantai Morib bersama keluarga dan rakan-rakan." },
-            { order: 2, time: "8:15 pagi", text: "Cikgu memberi taklimat keselamatan dan membahagikan kumpulan." },
-            { order: 3, time: "8:30 pagi", text: "Kami memakai sarung tangan lalu mengutip botol plastik dan sisa makanan." },
-            { order: 4, time: "10:00 pagi", text: "Aktiviti tamat. Kami diberi makanan ringan dan pantai kelihatan bersih." },
-            { order: 5, time: "10:30 pagi", text: "Saya rasa bangga dan belajar pentingnya menjaga kebersihan alam sekitar." }
+            { order: 1, label: "1. Alamat Penerima (收件人)", text: "Kepada: aiman@gmail.com" },
+            { order: 2, label: "2. Alamat Pengirim (寄件人)", text: "Daripada: hafiz@gmail.com" },
+            { order: 3, label: "3. Tajuk E-mel (电邮主题)", text: "Tajuk: Pengalaman Melawat Ladang Moden" },
+            { order: 4, label: "4. Panggilan Hormat & Pembuka (称呼与问候)", text: "Aiman,\nApa khabar kamu? Saya harap kamu sihat." },
+            { order: 5, label: "5. Isi & Penutup E-mel (正文与道别)", text: "Saya melawat ladang moden. Sampai di sini dahulu coretan saya." },
+            { order: 6, label: "6. Pengakuan & Nama Pengirim (落款与名字)", text: "Sahabat kamu,\nHafiz" }
         ];
-        let l1Slots = [
-            { time: null, text: null },
-            { time: null, text: null },
-            { time: null, text: null },
-            { time: null, text: null },
-            { time: null, text: null }
-        ];
+        let l1Slots = [null, null, null, null, null, null];
 
         function initLevel1() {
-            l1Slots = Array.from({ length: 5 }, () => ({ time: null, text: null }));
+            l1Slots = [null, null, null, null, null, null];
             renderLevel1();
         }
 
         function renderLevel1() {
             const slotsContainer = document.getElementById('l1-selected-slots');
-            const timePool = document.getElementById('l1-time-pool');
-            const textPool = document.getElementById('l1-text-pool');
+            const poolContainer = document.getElementById('l1-pool');
             slotsContainer.innerHTML = '';
-            timePool.innerHTML = '';
-            textPool.innerHTML = '';
+            poolContainer.innerHTML = '';
 
-            // Render 5 Catatan Format Slots (Time on top line, Sentence on second line)
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < l1Data.length; i++) {
                 const slot = document.createElement('div');
                 const current = l1Slots[i];
-                slot.className = "bg-white border-2 border-sky-200 rounded-xl p-3.5 shadow-xs";
-
-                const timeHTML = current.time
-                    ? `<button type="button" onclick="removeL1Time(${i})" class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-rose-100 text-amber-900 hover:text-rose-700 font-extrabold text-xs px-3 py-1 rounded-lg border border-amber-300 transition">
-                         <span>${current.time}</span> <i class="fa-solid fa-xmark text-[10px]"></i>
-                       </button>`
-                    : `<span class="inline-block border border-dashed border-amber-300 text-amber-500 text-xs font-bold px-3 py-1 rounded-lg bg-amber-50/40">[ Pilih Masa ${i + 1} ]</span>`;
-
-                const textHTML = current.text
-                    ? `<button type="button" onclick="removeL1Text(${i})" class="mt-1.5 w-full text-left flex items-center justify-between gap-2 bg-sky-50 hover:bg-rose-50 text-slate-800 hover:text-rose-700 font-semibold text-sm px-3 py-1.5 rounded-lg border border-sky-200 transition">
-                         <span>${current.text}</span> <i class="fa-solid fa-xmark text-xs shrink-0"></i>
-                       </button>`
-                    : `<div class="mt-1.5 border border-dashed border-sky-200 text-sky-400 text-xs font-semibold px-3 py-1.5 rounded-lg">[ Pilih Ayat Aktiviti ${i + 1} ]</div>`;
-
-                slot.innerHTML = `
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-black text-sky-700 uppercase">Perenggan ${i + 1}</span>
-                    </div>
-                    <div>${timeHTML}</div>
-                    <div>${textHTML}</div>
-                `;
+                if (current) {
+                    slot.className = "bg-white border-2 border-indigo-400 rounded-xl p-3 flex items-center justify-between gap-3 shadow-xs";
+                    slot.innerHTML = `
+                        <div>
+                            <span class="text-[11px] font-black text-indigo-600 uppercase block">${l1Data[i].label}</span>
+                            <span class="text-sm font-bold text-slate-800 whitespace-pre-line">${current.text}</span>
+                        </div>
+                        <button type="button" onclick="removeL1Item(${i})" class="bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    `;
+                } else {
+                    slot.className = "border-2 border-dashed border-indigo-200 rounded-xl p-3 text-xs font-bold text-indigo-400";
+                    slot.innerText = `${l1Data[i].label} — [ Klik kad di bawah untuk isi ]`;
+                }
                 slotsContainer.appendChild(slot);
             }
 
-            // Render remaining Times (shuffled deterministically)
-            const usedTimes = l1Slots.map(s => s.time).filter(Boolean);
-            const remainingTimes = l1Data
-                .map(d => d.time)
-                .filter(t => !usedTimes.includes(t))
-                .sort((a, b) => a.length - b.length || b.localeCompare(a));
+            const usedOrders = l1Slots.filter(Boolean).map(s => s.order);
+            const remaining = l1Data
+                .filter(d => !usedOrders.includes(d.order))
+                .sort((a, b) => (a.text.charCodeAt(3) % 5) - (b.text.charCodeAt(3) % 5));
 
-            remainingTimes.forEach(t => {
+            remaining.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = "button";
-                btn.className = "bg-white hover:bg-amber-100 border-2 border-amber-300 text-amber-900 font-extrabold text-xs px-3.5 py-2.5 rounded-xl text-left transition shadow-xs cursor-pointer";
-                btn.innerText = t;
+                btn.className = "bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 text-slate-800 font-bold text-xs md:text-sm p-3.5 rounded-xl text-left whitespace-pre-line transition shadow-xs cursor-pointer";
+                btn.innerText = item.text;
                 btn.onclick = () => {
-                    const emptyIdx = l1Slots.findIndex(s => !s.time);
+                    const emptyIdx = l1Slots.findIndex(s => s === null);
                     if (emptyIdx !== -1) {
                         sfx.playClick();
-                        l1Slots[emptyIdx].time = t;
+                        l1Slots[emptyIdx] = item;
                         renderLevel1();
                     }
                 };
-                timePool.appendChild(btn);
-            });
-
-            // Render remaining Sentences (shuffled deterministically)
-            const usedTexts = l1Slots.map(s => s.text).filter(Boolean);
-            const remainingTexts = l1Data
-                .map(d => d.text)
-                .filter(txt => !usedTexts.includes(txt))
-                .sort((a, b) => (a.charCodeAt(2) % 7) - (b.charCodeAt(2) % 7));
-
-            remainingTexts.forEach(txt => {
-                const btn = document.createElement('button');
-                btn.type = "button";
-                btn.className = "bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 text-slate-700 font-semibold text-sm px-3.5 py-2.5 rounded-xl text-left transition shadow-xs cursor-pointer";
-                btn.innerText = txt;
-                btn.onclick = () => {
-                    const emptyIdx = l1Slots.findIndex(s => !s.text);
-                    if (emptyIdx !== -1) {
-                        sfx.playClick();
-                        l1Slots[emptyIdx].text = txt;
-                        renderLevel1();
-                    }
-                };
-                textPool.appendChild(btn);
+                poolContainer.appendChild(btn);
             });
         }
 
-        function removeL1Time(idx) {
+        function removeL1Item(idx) {
             sfx.playClick();
-            l1Slots[idx].time = null;
-            renderLevel1();
-        }
-
-        function removeL1Text(idx) {
-            sfx.playClick();
-            l1Slots[idx].text = null;
+            l1Slots[idx] = null;
             renderLevel1();
         }
 
         function resetLevel1() {
             sfx.playClick();
-            l1Slots = Array.from({ length: 5 }, () => ({ time: null, text: null }));
+            l1Slots = [null, null, null, null, null, null];
             document.getElementById('l1-feedback').classList.add('hidden');
             renderLevel1();
         }
@@ -550,66 +513,62 @@
             const fb = document.getElementById('l1-feedback');
             fb.classList.remove('hidden');
 
-            const incomplete = l1Slots.some(s => !s.time || !s.text);
-            if (incomplete) {
+            if (l1Slots.some(s => s === null)) {
                 sfx.playWrong();
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
-                fb.innerText = "⚠️ Sila lengkapkan kedua-dua Masa dan Ayat Aktiviti untuk kesemua 5 perenggan!";
+                fb.innerText = "⚠️ Sila lengkapkan kesemua 6 bahagian format E-mel terlebih dahulu!";
                 return;
             }
 
-            const isCorrect = l1Slots.every((slot, idx) => {
-                return slot.time === l1Data[idx].time && slot.text === l1Data[idx].text;
-            });
-
+            const isCorrect = l1Slots.every((slot, idx) => slot.order === l1Data[idx].order);
             if (isCorrect) {
                 sfx.playWin();
-                updateScore(50);
+                updateScore(60);
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-                fb.innerText = "🎉 Tahniah! Padanan masa dan ayat aktiviti dalam format Catatan sangat tepat! (+50 ⭐)";
+                fb.innerText = "🎉 Tahniah! Susunan format Karangan E-mel anda sangat tepat! (+60 ⭐)";
                 setTimeout(() => {
                     switchLevel(2);
                 }, 1400);
             } else {
                 sfx.playWrong();
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-rose-100 text-rose-900 border border-rose-300";
-                fb.innerText = "❌ Padanan atau urutan kurang tepat. Semak semula waktu (8:00 -> 8:15 -> 8:30 -> 10:00 -> 10:30) dan aktiviti yang sepadan.";
+                fb.innerText = "❌ Urutan kurang tepat. Ingat: Kepada -> Daripada -> Tajuk -> Panggilan Hormat -> Isi & Penutup -> Sahabat kamu.";
             }
         }
 
-        // --- LEVEL 2: DETEKTIF FORMAT CATATAN ---
+        // --- LEVEL 2: DETEKTIF FORMAT E-MEL ---
         const l2Questions = [
             {
-                prompt: "Manakah cara menulis MASA yang BETUL dalam Karangan Catatan?",
+                prompt: "Manakah cara menulis ALAMAT E-MEL yang BETUL dalam peperiksaan?",
                 options: [
-                    { text: "8:00 pagi\nSaya sampai di Pantai Morib.", correct: true },
-                    { text: "8:00 pagi : Saya sampai di Pantai Morib.", correct: false }
+                    { text: "Kepada: aiman@gmail.com\n(Huruf kecil semua & tiada jarak)", correct: true },
+                    { text: "Kepada: Aiman @ Gmail.com\n(Huruf besar & ada jarak)", correct: false }
                 ],
-                explain: "Dalam Catatan, masa ditulis pada baris sendiri (顶格写) tanpa tanda titik bertindih (:)."
+                explain: "Alamat e-mel mesti ditulis menggunakan huruf kecil sepenuhnya dan tiada ruang kosong (space)."
             },
             {
-                prompt: "Jika aktiviti berlaku pada hari yang sama, perlukah kita menulis tarikh pada setiap perenggan?",
+                prompt: "Kata ganti nama diri manakah yang PALING SOPAN untuk rakan dalam E-mel rasmi peperiksaan?",
                 options: [
-                    { text: "Tidak perlu. Tulis waktu (masa) sahaja sudah memadai.", correct: true },
-                    { text: "Perlu tulis hari dan tarikh pada setiap masa.", correct: false }
+                    { text: "Apa khabar kamu? Saya harap kamu sihat.", correct: true },
+                    { text: "Apa khabar awak? Aku harap kau sihat.", correct: false }
                 ],
-                explain: "Catatan sehari hanya memerlukan catatan masa yang berurutan (8:00 pagi, 8:15 pagi, dll)."
+                explain: "Gunakan 'kamu' atau 'saudara/saudari'. Elakkan bahasa pasar seperti 'awak', 'aku', atau 'kau'."
             },
             {
-                prompt: "Kata ganti nama diri manakah yang paling sesuai digunakan dalam Catatan pengalaman sendiri?",
+                prompt: "Apakah yang perlu ditulis pada bahagian paling bawah selepas 'Sahabat kamu,'?",
                 options: [
-                    { text: "Saya / Kami (第一人称)", correct: true },
-                    { text: "Beliau / Mereka (第三人称)", correct: false }
+                    { text: "Tulis nama pengirim sahaja (Contoh: Hafiz) tanpa tandatangan.", correct: true },
+                    { text: "Perlu melukis tandatangan dan menulis tarikh.", correct: false }
                 ],
-                explain: "Catatan ialah diari pengalaman sendiri, jadi mesti guna 'Saya' atau 'Kami'."
+                explain: "Berbeza dengan surat kiriman rasmi, E-mel tidak memerlukan tandatangan (tandatangan tidak perlu dilukis)."
             },
             {
-                prompt: "Apakah penutup yang paling sesuai pada akhir Catatan (10:30 pagi)?",
+                prompt: "Manakah ayat penutup yang PALING SESUAI untuk mengakhiri E-mel?",
                 options: [
-                    { text: "Menyatakan perasaan dan pengajaran (rasa bangga dan seronok).", correct: true },
-                    { text: "Menulis 'Sekian, terima kasih.' seperti ucapan.", correct: false }
+                    { text: "Sampai di sini dahulu coretan saya. Jangan lupa balas e-mel ini ya!", correct: true },
+                    { text: "Sekian, terima kasih atas perhatian tuan.", correct: false }
                 ],
-                explain: "'Sekian, terima kasih' adalah format Syarahan/Ucapan, bukan Catatan!"
+                explain: "'Sampai di sini dahulu coretan saya' ialah penutup mesra untuk e-mel kepada rakan."
             }
         ];
         let l2Index = 0;
@@ -673,13 +632,13 @@
             }, 1600);
         }
 
-        // --- LEVEL 3: LENGKAPKAN CATATAN ---
+        // --- LEVEL 3: LENGKAPKAN E-MEL ---
         const l3Answers = {
-            "c-blank-1": "gotong-royong membersihkan pantai",
-            "c-blank-2": "taklimat keselamatan",
-            "c-blank-3": "sarung tangan",
-            "c-blank-4": "botol plastik, puntung rokok dan sisa makanan",
-            "c-blank-5": "menjaga kebersihan alam sekitar"
+            "e-blank-1": "kamu",
+            "e-blank-2": "mesin penyiram tanaman automatik",
+            "e-blank-3": "sistem komputer untuk memberi baja dan air",
+            "e-blank-4": "hidroponik",
+            "e-blank-5": "balas e-mel ini ya!"
         };
 
         function checkLevel3() {
@@ -704,7 +663,7 @@
             if (emptyCount > 0) {
                 sfx.playWrong();
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
-                fb.innerText = `⚠️ Sila lengkapkan kesemua 5 tempat kosong terlebih dahulu!`;
+                fb.innerText = `⚠️ Sila lengkapkan kesemua 5 tempat kosong dalam e-mel sebelum menghantar!`;
                 return;
             }
 
@@ -713,7 +672,7 @@
 
             sfx.playWin();
             fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-            fb.innerText = `🏆 Syabas! Anda mendapat ${correctCount}/5 betul dalam penulisan Catatan! (+${pts} ⭐)`;
+            fb.innerText = `🏆 Syabas! E-mel berjaya dihantar! Anda mendapat ${correctCount}/5 betul! (+${pts} ⭐)`;
 
             setTimeout(() => {
                 showCertificate();
@@ -726,11 +685,11 @@
             const cls = studentClass || "Tahun 5";
             document.getElementById('cert-name').innerText = name;
             document.getElementById('cert-class').innerText = `Kelas: ${cls}`;
-            document.getElementById('cert-score').innerText = `⭐ ${score} / 140`;
+            document.getElementById('cert-score').innerText = `⭐ ${score} / 150`;
 
             let levelText = "🏆 Cemerlang (优秀)";
-            if (score >= 120) levelText = "🌟 Sangat Cemerlang (特优)";
-            else if (score < 70) levelText = "👍 Baik (良好)";
+            if (score >= 130) levelText = "🌟 Sangat Cemerlang (特优)";
+            else if (score < 80) levelText = "👍 Baik (良好)";
             document.getElementById('cert-level').innerText = levelText;
 
             const now = new Date();
@@ -757,26 +716,26 @@
             ctx.lineWidth = 24;
             ctx.strokeRect(24, 24, 1152, 752);
 
-            ctx.fillStyle = '#075985';
+            ctx.fillStyle = '#3730a3';
             ctx.fillRect(320, 70, 560, 44);
             ctx.fillStyle = '#fcd34d';
             ctx.font = 'bold 18px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('SIJIL PENCAPAIAN PENULISAN CATATAN TAHUN 5', 600, 98);
+            ctx.fillText('SIJIL PENCAPAIAN PENULISAN E-MEL TAHUN 5', 600, 98);
 
             ctx.fillStyle = '#1e293b';
             ctx.font = 'bold 36px Fredoka, sans-serif';
-            ctx.fillText('PAKARKAN PENULISAN CATATAN', 600, 170);
+            ctx.fillText('PAKAR PENULISAN E-MEL', 600, 170);
 
             ctx.fillStyle = '#64748b';
             ctx.font = '16px Inter, sans-serif';
-            ctx.fillText('Tema: Gotong-royong di Pantai Morib', 600, 200);
+            ctx.fillText('Tema: Pengalaman Melawat Ladang Moden', 600, 200);
 
             ctx.fillStyle = '#475569';
             ctx.font = 'italic 18px Inter, sans-serif';
             ctx.fillText('Dianugerahkan kepada:', 600, 265);
 
-            ctx.fillStyle = '#075985';
+            ctx.fillStyle = '#3730a3';
             ctx.font = 'bold 44px Inter, sans-serif';
             ctx.fillText(name, 600, 330);
 
@@ -795,12 +754,12 @@
             ctx.fillText('JUMLAH MARKAH', 475, 470);
             ctx.fillStyle = '#d97706';
             ctx.font = 'bold 28px Inter, sans-serif';
-            ctx.fillText(`⭐ ${score} / 140`, 475, 512);
+            ctx.fillText(`⭐ ${score} / 150`, 475, 512);
 
-            ctx.fillStyle = '#075985';
+            ctx.fillStyle = '#3730a3';
             ctx.font = 'bold 16px Inter, sans-serif';
             ctx.fillText('TAHAP', 725, 470);
-            ctx.fillStyle = '#0369a1';
+            ctx.fillStyle = '#4338ca';
             ctx.font = 'bold 22px Inter, sans-serif';
             ctx.fillText(levelText, 725, 512);
 
@@ -808,20 +767,20 @@
             ctx.font = 'bold 16px Inter, sans-serif';
             ctx.textAlign = 'left';
             ctx.fillText(`Tarikh: ${dateStr}`, 100, 690);
-            ctx.fillText('Format: Karangan Catatan', 100, 720);
+            ctx.fillText('Format: Karangan E-mel', 100, 720);
 
             ctx.textAlign = 'right';
             ctx.fillText('______________________', 1100, 690);
             ctx.fillText('Guru Bahasa Melayu', 1100, 720);
 
             const link = document.createElement('a');
-            link.download = `Sijil_Catatan_${name.replace(/\s+/g, '_')}.png`;
+            link.download = `Sijil_Emel_${name.replace(/\s+/g, '_')}.png`;
             link.href = canvas.toDataURL('image/png');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
 
-            showInfoModal('Sijil Dimuat Turun!', `Sijil pencapaian Catatan untuk ${name} berjaya disimpan.`, '📥');
+            showInfoModal('Sijil Dimuat Turun!', `Sijil pencapaian E-mel untuk ${name} berjaya disimpan.`, '📥');
         }
 
         function copyResultText() {
@@ -829,14 +788,14 @@
             const cls = studentClass || "Tahun 5";
             const levelText = document.getElementById('cert-level').innerText;
 
-            const text = `📝 KEPUTUSAN MISI PENULISAN CATATAN (TAHUN 5)\n` +
+            const text = `📧 KEPUTUSAN MISI PENULISAN E-MEL (TAHUN 5)\n` +
                          `----------------------------------------\n` +
                          `👤 Nama Murid: ${name}\n` +
                          `🏫 Kelas: ${cls}\n` +
-                         `⭐ Markah: ${score} / 140\n` +
+                         `⭐ Markah: ${score} / 150\n` +
                          `🏆 Tahap: ${levelText}\n` +
                          `----------------------------------------\n` +
-                         `Tema: Gotong-royong di Pantai Morib ✅`;
+                         `Tema: Pengalaman Melawat Ladang Moden ✅`;
 
             const ta = document.createElement('textarea');
             ta.value = text;
