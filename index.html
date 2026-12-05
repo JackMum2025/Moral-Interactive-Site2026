@@ -1,878 +1,969 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cabaran Kosa Kata Keusahawanan & Motivasi BM Tahun 5</title>
+    <title>五年级国语 Pemahaman 第3题闯关大挑战</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'Noto Sans SC', 'sans-serif'],
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#EC4899',
+                        accent: '#F59E0B',
+                        success: '#10B981',
+                        danger: '#EF4444',
+                        dark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+            font-family: 'Fredoka', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
         }
-        .title-font {
-            font-family: 'Fredoka', cursive;
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 4px solid #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-pop {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-pop:active {
+            transform: scale(0.95);
+        }
+
+        .shake-anim {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(3px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+            40%, 60% { transform: translate3d(5px, 0, 0); }
+        }
+
+        .word-chip {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .word-chip:hover {
+            transform: translateY(-2px);
+            background-color: #EEF2FF;
+            border-color: #6366F1;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between text-slate-800">
+<body class="p-3 sm:p-6 flex flex-col items-center justify-center min-h-screen">
 
-    <!-- Web Audio Sound Effects -->
-    <script>
-        class SoundEffects {
-            constructor() { this.ctx = null; }
-            init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
-            playWin() {
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(523.25, now);
-                osc.frequency.setValueAtTime(659.25, now + 0.1);
-                osc.frequency.setValueAtTime(783.99, now + 0.2);
-                osc.frequency.setValueAtTime(1046.50, now + 0.3);
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(now); osc.stop(now + 0.55);
-            }
-            playClick() {
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(520, now);
-                osc.frequency.exponentialRampToValueAtTime(260, now + 0.07);
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(now); osc.stop(now + 0.09);
-            }
-            playWrong() {
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(240, now);
-                osc.frequency.linearRampToValueAtTime(140, now + 0.25);
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(now); osc.stop(now + 0.3);
-            }
-        }
-        const sfx = new SoundEffects();
-    </script>
+    <div id="app" class="w-full max-w-3xl mx-auto">
 
-    <!-- Header -->
-    <header class="bg-amber-800 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+        <!-- 顶部导航栏 -->
+        <header class="glass-panel rounded-2xl p-4 mb-4 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center gap-3">
-                <div class="bg-amber-400 text-amber-950 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md">
-                    💼
+                <div class="bg-indigo-600 text-white w-11 h-11 rounded-xl flex items-center justify-center text-xl shadow-md">
+                    <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
                 <div>
-                    <h1 class="title-font text-xl md:text-2xl font-bold tracking-wide">Misi Usahawan & Motivasi (Tahun 5)</h1>
-                    <p class="text-xs text-amber-200 font-semibold">Set 45 • 企业家与激励主题高分词组及造句挑战</p>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">Pemahaman 第3题抓词大作战</h1>
+                    <p class="text-xs text-indigo-600 font-semibold">五年级国语语法 (6大高频考点)</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
-                <button onclick="openLoginModal()" class="bg-amber-700 hover:bg-amber-600 border border-amber-500 px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition">
-                    <span>👤</span>
-                    <span id="nav-student-name" class="text-amber-200 truncate max-w-[130px]">Murid: Log Masuk</span>
+            <!-- 模式切换按钮 -->
+            <div class="flex gap-2">
+                <button onclick="switchMode('notes')" id="btn-mode-notes"
+                    class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-amber-400 text-amber-950 shadow btn-pop flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i> <span>速记笔记</span>
                 </button>
-                <div class="bg-amber-950 border border-amber-600 px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-inner">
-                    <span class="text-lg">⭐</span>
-                    <span class="text-xs text-amber-200 font-bold uppercase">Markah:</span>
-                    <span id="total-score" class="font-extrabold text-xl text-amber-300">0</span>
+                <button onclick="switchMode('game')" id="btn-mode-game"
+                    class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow btn-pop flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad"></i> <span>开始闯关</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== 模块 1：考前速记笔记卡片 ==================== -->
+        <section id="section-notes" class="hidden space-y-4">
+            <div class="glass-panel rounded-3xl p-5 sm:p-7">
+                <div class="flex justify-between items-center mb-4 border-b pb-3">
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-500"></i> 五年级 Pemahaman 第3题必背表
+                    </h2>
+                    <button onclick="switchMode('game')" class="text-xs bg-indigo-100 text-indigo-700 font-bold px-3 py-1.5 rounded-lg hover:bg-indigo-200">
+                        去闯关练习 <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <!-- 1. Kata Pemeri -->
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-rose-700 text-base">1. Kata Pemeri (断言词)</span>
+                            <span class="text-xs bg-rose-200 text-rose-800 px-2 py-0.5 rounded-full font-bold">只有2个!</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">看到这两个词直接画线！</p>
+                        <div class="flex flex-wrap gap-1.5 font-bold text-rose-900">
+                            <span class="bg-white px-2.5 py-1 rounded-lg shadow-sm border border-rose-200">ialah (是+名词)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg shadow-sm border border-rose-200">adalah (是+形容词/介词)</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Kata Bantu -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-amber-800 text-base">2. Kata Bantu (助动词)</span>
+                            <span class="text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold">分A/B两组</span>
+                        </div>
+                        <p class="text-xs text-slate-700 mb-1"><b>A组 Ragam (心情/能力):</b> perlu, mesti, harus, hendak, mahu, boleh</p>
+                        <p class="text-xs text-slate-700"><b>B组 Aspek (时间):</b> telah, sudah (已经), sedang (正在), akan (将会)</p>
+                    </div>
+
+                    <!-- 3. Kata Hubung -->
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-emerald-800 text-base">3. Kata Hubung (连接词)</span>
+                            <span class="text-xs bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full font-bold">粘句胶水</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">把两句话粘在一起的词：</p>
+                        <p class="text-xs font-bold text-emerald-950 leading-relaxed">
+                            dan (和), tetapi (但是), kerana (因为), supaya / agar (以便), sambil (一边), apabila (当), walaupun (虽然)
+                        </p>
+                    </div>
+
+                    <!-- 4. Kata Sendi Nama -->
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-sky-800 text-base">4. Kata Sendi Nama (介词)</span>
+                            <span class="text-xs bg-sky-200 text-sky-900 px-2 py-0.5 rounded-full font-bold">地点/时间/人前</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-2">通常躲在时间、地点、人的前面：</p>
+                        <p class="text-xs font-bold text-sky-950 leading-relaxed">
+                            di (在), ke (去), dari (从地点/时间), daripada (从人/来源), pada (在时间/人), kepada (给), untuk (为了), dengan (和/用)
+                        </p>
+                    </div>
+
+                    <!-- 5. Kata Adjektif -->
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-purple-800 text-base">5. Kata Adjektif (形容词)</span>
+                            <span class="text-xs bg-purple-200 text-purple-900 px-2 py-0.5 rounded-full font-bold">形容怎么样</span>
+                        </div>
+                        <p class="text-xs text-slate-700 mb-1"><b>性格/心情:</b> ikhlas, jujur, gembira, sedih, berani, rajin</p>
+                        <p class="text-xs text-slate-700"><b>样貌/大小/速度:</b> cantik, besar, kecil, cepat, pantas, bersih, nyaring</p>
+                    </div>
+
+                    <!-- 6. Kata Bilangan -->
+                    <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-teal-800 text-base">6. Kata Bilangan (数词/量词)</span>
+                            <span class="text-xs bg-teal-200 text-teal-900 px-2 py-0.5 rounded-full font-bold">算数量/顺序</span>
+                        </div>
+                        <p class="text-xs text-slate-700 mb-1"><b>数字/顺序:</b> satu, dua, tiga, pertama (第一), kedua (第二)</p>
+                        <p class="text-xs text-slate-700"><b>模糊数量:</b> semua (全部), beberapa (几个), banyak (很多), pelbagai (各种), setiap (每一个)</p>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Level Tabs -->
-        <div class="bg-amber-900 border-t border-amber-700/60">
-            <div class="max-w-5xl mx-auto flex flex-wrap justify-around text-xs md:text-sm font-semibold text-amber-100 py-2.5 px-4 gap-2">
-                <button type="button" onclick="switchLevel(1)" id="tab-1" class="flex items-center gap-1.5 text-amber-300 font-bold cursor-pointer transition">
-                    <span class="w-6 h-6 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center text-xs">1</span>
-                    <span>Kosa Kata Emas (高分词组配对)</span>
-                </button>
-                <button type="button" onclick="switchLevel(2)" id="tab-2" class="flex items-center gap-1.5 text-amber-200 opacity-75 cursor-pointer hover:opacity-100 transition">
-                    <span class="w-6 h-6 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs">2</span>
-                    <span>Susun Ayat Formula (黄金公式造句)</span>
-                </button>
-                <button type="button" onclick="switchLevel(3)" id="tab-3" class="flex items-center gap-1.5 text-amber-200 opacity-75 cursor-pointer hover:opacity-100 transition">
-                    <span class="w-6 h-6 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs">3</span>
-                    <span>Simulasi Set 45 (双题实战填充)</span>
-                </button>
-                <button type="button" onclick="switchLevel(4)" id="tab-4" class="flex items-center gap-1.5 text-amber-200 opacity-75 cursor-pointer hover:opacity-100 transition">
-                    <span class="w-6 h-6 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs">4</span>
-                    <span>Taip Frasa BM (看华文打马来文)</span>
-                </button>
-            </div>
-        </div>
-    </header>
+        <!-- ==================== 模块 2：游戏主区域 ==================== -->
+        <main id="section-game">
 
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto w-full p-4 md:p-6 flex-grow">
+            <!-- 画面 0：学生登录画面 -->
+            <div id="view-login" class="glass-panel rounded-3xl p-6 sm:p-10 text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-300 text-amber-900 text-4xl mb-4 shadow-md border-4 border-white">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Pemahaman 第3题闯关大挑战</h2>
+                <p class="text-sm text-slate-600 mb-6">专攻五年级国语语法划线题，3关练成考场“抓词神探”！</p>
 
-        <!-- LEVEL 1: Padanan Kosa Kata Tinggi -->
-        <section id="level-1" class="block">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-amber-200">
-                <div class="mb-5 border-b border-slate-100 pb-4 flex justify-between items-center">
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-left mb-6 space-y-2 text-xs sm:text-sm text-indigo-950">
+                    <p class="font-bold text-indigo-800"><i class="fa-solid fa-map-signs mr-1.5"></i>三大关卡说明（共 24 题）：</p>
+                    <p>🎯 <b>第一关（8题）：单词对暗号</b> —— 看到国语词，选出它属于哪一类词。</p>
+                    <p>🔍 <b>第二关（8题）：模拟考场划线</b> —— 直接在完整国语句子里，点击找出题目要的词！</p>
+                    <p>✍️ <b>第三关（8题）：句子填空实战</b> —— 选出最适合填进句子的语法词。</p>
+                </div>
+
+                <form onsubmit="startGame(event)" class="space-y-4 max-w-md mx-auto">
                     <div>
-                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 1 • 第一关：高分词组记忆挑战</span>
-                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Pilih Frasa Bahasa Melayu yang Tepat (看华文选出对应的国语高分词组)</h2>
-                        <p class="text-slate-500 text-sm mt-1">Hafal 8 frasa wajib tema keusahawanan dan motivasi ini untuk skor markah penuh!</p>
+                        <label class="block text-left text-xs sm:text-sm font-bold text-slate-700 mb-1 ml-1">请输入学生姓名 / Nama Murid：</label>
+                        <input type="text" id="input-name" required placeholder="例如：陈小明 / Tan Xiao Ming"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-base font-bold shadow-inner">
                     </div>
-                    <span id="l1-counter" class="text-xs font-black bg-amber-50 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl shrink-0">Soalan 1 / 8</span>
-                </div>
-
-                <!-- Chinese Meaning Card -->
-                <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 md:p-8 mb-6 text-center shadow-xs">
-                    <span class="text-xs font-extrabold text-amber-800 uppercase tracking-widest block mb-2">Maksud dalam Bahasa Cina (华文意思):</span>
-                    <h3 id="l1-meaning" class="text-2xl md:text-3xl font-black text-slate-800">--</h3>
-                </div>
-
-                <!-- 4 Choices Grid -->
-                <div id="l1-options" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-4">
-                    <!-- Rendered by JS -->
-                </div>
-
-                <div id="l1-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
-            </div>
-        </section>
-
-        <!-- LEVEL 2: Susun Ayat Formula 3 Ayat -->
-        <section id="level-2" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-amber-200">
-                <div class="mb-5 border-b border-slate-100 pb-4 flex justify-between items-center">
-                    <div>
-                        <span class="bg-orange-100 text-orange-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 2 • 第二关：黄金三句造句重组</span>
-                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Susun Frasa Menjadi Ayat Cadangan yang Lengkap (重组高分句子)</h2>
-                        <p class="text-slate-500 text-sm mt-1">Klik blok perkataan mengikut urutan tatabahasa yang betul.</p>
-                    </div>
-                    <span id="l2-counter" class="text-xs font-black bg-orange-50 text-orange-900 border border-orange-300 px-3 py-1.5 rounded-xl shrink-0">Ayat 1 / 4</span>
-                </div>
-
-                <!-- Chinese Hint -->
-                <div class="bg-orange-50/70 border border-orange-200 rounded-2xl p-4 mb-5">
-                    <span class="text-xs font-extrabold text-orange-800 uppercase block mb-1">Petunjuk Maksud (句子意思提示):</span>
-                    <p id="l2-hint" class="text-base font-bold text-slate-800">--</p>
-                </div>
-
-                <!-- Answer Construction Box -->
-                <div class="bg-slate-50 border-2 border-dashed border-amber-400 rounded-2xl p-4 min-h-[76px] mb-5 flex flex-wrap items-center gap-2" id="l2-target-box">
-                    <span class="text-xs text-slate-400 font-semibold">Klik blok frasa di bawah untuk membina ayat...</span>
-                </div>
-
-                <!-- Word Blocks Pool -->
-                <div class="flex flex-wrap gap-2.5 mb-6" id="l2-pool-box">
-                    <!-- Rendered by JS -->
-                </div>
-
-                <div class="flex flex-wrap justify-between items-center gap-3">
-                    <button type="button" onclick="resetL2Sentence()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm px-5 py-2.5 rounded-xl transition">
-                        <i class="fa-solid fa-rotate-left"></i> Padam Semula (重排本句)
+                    <button type="submit"
+                        class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg border-b-4 border-emerald-700 btn-pop flex items-center justify-center gap-2">
+                        <span>立即开始闯关</span>
+                        <i class="fa-solid fa-play"></i>
                     </button>
-                    <button type="button" onclick="checkL2Sentence()" class="bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm px-8 py-3 rounded-xl shadow-lg transition transform hover:scale-105">
-                        Semak Ayat (检查句子) <i class="fa-solid fa-check ml-1"></i>
+                </form>
+            </div>
+
+            <!-- 游戏顶部状态栏 -->
+            <div id="game-hud" class="hidden glass-panel rounded-2xl p-3 mb-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="bg-indigo-600 text-white px-3 py-1 rounded-xl font-bold text-xs sm:text-sm">
+                        <i class="fa-solid fa-user-graduate mr-1"></i><span id="hud-name">同学</span>
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="hud-stage-badge" class="bg-pink-500 text-white px-3 py-1 rounded-xl font-bold text-xs">第一关</span>
+                    <span class="bg-amber-300 text-amber-950 px-3 py-1 rounded-xl font-bold text-xs sm:text-sm border border-amber-400">
+                        <i class="fa-solid fa-star mr-1"></i><span id="hud-score">0</span> / 24
+                    </span>
+                </div>
+            </div>
+
+            <!-- 第一关：单词分类配对 -->
+            <div id="view-stage1" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">
+                        第一关：单词对暗号 (选择正确的词类)
+                    </span>
+                    <span class="text-xs font-bold text-slate-500">第 <span id="s1-num">1</span> / 8 题</span>
+                </div>
+
+                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="s1-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 12.5%;"></div>
+                </div>
+
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-6 text-center shadow-md mb-6">
+                    <p class="text-xs text-indigo-200 font-semibold mb-1">请问下面这个国语词属于哪一种词类？</p>
+                    <h3 id="s1-word" class="text-3xl sm:text-4xl font-bold tracking-wide my-2">ialah</h3>
+                    <p id="s1-hint" class="text-xs bg-white/20 inline-block px-3 py-1 rounded-full text-indigo-50">提示：意思为“是”</p>
+                </div>
+
+                <div id="s1-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <!-- 动态生成选项 -->
+                </div>
+
+                <div id="s1-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
+            </div>
+
+            <!-- 第二关：模拟 Pemahaman 第3题（点击句子中的单词划线！） -->
+            <div id="view-stage2" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-bold bg-pink-100 text-pink-700 px-3 py-1 rounded-full">
+                        第二关：模拟考场划线 (点击句子里的目标词)
+                    </span>
+                    <span class="text-xs font-bold text-slate-500">第 <span id="s2-num">1</span> / 8 题</span>
+                </div>
+
+                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-5 overflow-hidden">
+                    <div id="s2-bar" class="bg-pink-500 h-full transition-all duration-300" style="width: 12.5%;"></div>
+                </div>
+
+                <!-- 模拟考题指令框 -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-5">
+                    <p class="text-xs font-bold text-amber-800 uppercase mb-1"><i class="fa-solid fa-pen-clip mr-1"></i>Arahan Soalan (题目指令)：</p>
+                    <p id="s2-instruction" class="text-base sm:text-lg font-bold text-slate-800">
+                        Gariskan satu <span class="text-pink-600 underline">kata pemeri</span> yang terdapat dalam ayat diberi.
+                    </p>
+                    <p id="s2-cn-instruction" class="text-xs text-amber-900 mt-1 font-medium">
+                        （请在下面的句子中，点击找出 1 个断言词）
+                    </p>
+                </div>
+
+                <!-- 可点击单词的句子区域 -->
+                <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-6 shadow-inner mb-4 text-center">
+                    <p class="text-xs text-slate-400 mb-3"><i class="fa-solid fa-hand-pointer mr-1"></i>请直接点击句子中正确的那个单词：</p>
+                    <div id="s2-sentence-words" class="flex flex-wrap justify-center gap-2 text-lg sm:text-xl font-bold text-slate-800">
+                        <!-- 单词按钮动态生成 -->
+                    </div>
+                </div>
+
+                <div id="s2-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
+            </div>
+
+            <!-- 第三关：句子填空实战 -->
+            <div id="view-stage3" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">
+                        第三关：句子填空实战
+                    </span>
+                    <span class="text-xs font-bold text-slate-500">第 <span id="s3-num">1</span> / 8 题</span>
+                </div>
+
+                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="s3-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 12.5%;"></div>
+                </div>
+
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-6 shadow-md mb-6">
+                    <span id="s3-tag" class="bg-white/20 text-emerald-50 text-xs font-bold px-2.5 py-1 rounded-lg mb-2 inline-block">
+                        考点：Kata Hubung (连接词)
+                    </span>
+                    <p id="s3-sentence" class="text-lg sm:text-xl font-bold leading-relaxed mt-1">
+                        <!-- 句子内容 -->
+                    </p>
+                    <p id="s3-cn" class="text-xs text-emerald-100 mt-2">
+                        <!-- 中文翻译提示 -->
+                    </p>
+                </div>
+
+                <div id="s3-options" class="grid grid-cols-2 gap-3 mb-4">
+                    <!-- 选项按钮 -->
+                </div>
+
+                <div id="s3-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
+            </div>
+
+            <!-- 最终成绩单与奖状界面 -->
+            <div id="view-result" class="hidden glass-panel rounded-3xl p-6 sm:p-10 text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-300 text-amber-900 text-4xl mb-3 shadow-lg animate-bounce">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-1">闯关成功！太棒了！</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-6">你已经掌握了五年级 Pemahaman 第3题的 6 大核心词类！</p>
+
+                <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm mb-6">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">总得分 / Jumlah Markah</p>
+                    <div class="text-5xl font-black text-indigo-600 mb-4">
+                        <span id="res-total">0</span> <span class="text-2xl text-slate-400">/ 24</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-xs font-bold border-t pt-4">
+                        <div class="bg-indigo-50 p-2.5 rounded-xl text-indigo-900">
+                            <span class="block text-indigo-500 mb-0.5">第一关：对暗号</span>
+                            <span id="res-s1" class="text-base">0/8</span>
+                        </div>
+                        <div class="bg-pink-50 p-2.5 rounded-xl text-pink-900">
+                            <span class="block text-pink-500 mb-0.5">第二关：找词划线</span>
+                            <span id="res-s2" class="text-base">0/8</span>
+                        </div>
+                        <div class="bg-emerald-50 p-2.5 rounded-xl text-emerald-900">
+                            <span class="block text-emerald-500 mb-0.5">第三关：填空实战</span>
+                            <span id="res-s3" class="text-base">0/8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 max-w-md mx-auto">
+                    <button onclick="downloadCert()"
+                        class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-emerald-700 btn-pop flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>下载电子奖状 (PNG图片)</span>
+                    </button>
+
+                    <button onclick="copyResult()"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-indigo-800 btn-pop flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>复制成绩发给老师</span>
+                    </button>
+
+                    <button onclick="restartAll()"
+                        class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-4 rounded-2xl border-b-4 border-slate-400 btn-pop flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>重新挑战一次</span>
                     </button>
                 </div>
 
-                <div id="l2-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
-            </div>
-        </section>
-
-        <!-- LEVEL 3: Simulasi Set 45 (Soalan 1 & Soalan 2) -->
-        <section id="level-3" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-amber-200">
-                <div class="mb-5 border-b border-slate-100 pb-4">
-                    <span class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 3 • 第三关：Set 45 双题实战填充</span>
-                    <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Lengkapkan Jawapan Cadangan Pengawas (完成巡察员建议段落)</h2>
-                    <p class="text-slate-500 text-sm mt-1">Isi tempat kosong bagi kedua-dua soalan di bawah menggunakan frasa berimpak tinggi (字数精准控制在 30 字以内).</p>
+                <div id="copy-toast" class="hidden mt-3 p-2.5 bg-slate-800 text-white text-xs rounded-xl font-medium">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> 成绩已复制！可以直接粘贴发送给老师。
                 </div>
 
-                <div class="space-y-6">
-                    <!-- Soalan 1 Card -->
-                    <div class="bg-amber-50/50 border-2 border-amber-200 rounded-3xl p-5 md:p-6">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="bg-amber-700 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Soalan 1: Kisah Kejayaan Usahawan (企业家成功分享)</span>
-                            <span class="text-xs font-bold text-amber-800">≤ 30 patah perkataan</span>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3 italic">Situasi: Seorang usahawan berjaya dijemput ke sekolah untuk berkongsi kisah kejayaannya. Sebagai pengawas, apakah cadangan kamu?</p>
-                        
-                        <div class="bg-white border border-amber-200 rounded-2xl p-4 text-sm md:text-base leading-loose font-medium text-slate-800">
-                            <select id="s3-q1-1" class="bg-amber-50 border-2 border-amber-400 rounded-xl px-2.5 py-1 font-bold text-amber-950 mx-1">
-                                <option value="">-- [ Pilih Pembuka ] --</option>
-                                <option value="Saya bercadang untuk">Saya bercadang untuk</option>
-                                <option value="Pada pendapat mereka,">Pada pendapat mereka,</option>
-                                <option value="Sekian, terima kasih">Sekian, terima kasih</option>
-                            </select>
-                            menganjurkan ceramah motivasi di dewan sekolah. Dengan itu, murid dapat memahami 
-                            <select id="s3-q1-2" class="bg-amber-50 border-2 border-amber-400 rounded-xl px-2.5 py-1 font-bold text-amber-950 mx-1">
-                                <option value="">-- [ Pilih Frasa ] --</option>
-                                <option value="perjalanan kejayaan usahawan">perjalanan kejayaan usahawan</option>
-                                <option value="cara membuang sampah sarap">cara membuang sampah sarap</option>
-                                <option value="peraturan di perpustakaan">peraturan di perpustakaan</option>
-                            </select>. 
-                            Selain itu, ceramah ini dapat 
-                            <select id="s3-q1-3" class="bg-amber-50 border-2 border-amber-400 rounded-xl px-2.5 py-1 font-bold text-amber-950 mx-1">
-                                <option value="">-- [ Pilih Frasa ] --</option>
-                                <option value="menggalakkan semangat murid untuk berjaya">menggalakkan semangat murid untuk berjaya</option>
-                                <option value="menyebabkan murid berasa bosan">menyebabkan murid berasa bosan</option>
-                                <option value="menambahkan beban kerja guru">menambahkan beban kerja guru</option>
-                            </select>.
-                        </div>
-                    </div>
-
-                    <!-- Soalan 2 Card -->
-                    <div class="bg-orange-50/50 border-2 border-orange-200 rounded-3xl p-5 md:p-6">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="bg-orange-700 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Soalan 2: Hari Keusahawanan (企业家日活动)</span>
-                            <span class="text-xs font-bold text-orange-800">≤ 30 patah perkataan</span>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3 italic">Situasi: Pihak sekolah ingin memperkenalkan semangat keusahawanan dalam kalangan murid. Sebagai ketua pengawas, apakah cadangan kamu?</p>
-                        
-                        <div class="bg-white border border-orange-200 rounded-2xl p-4 text-sm md:text-base leading-loose font-medium text-slate-800">
-                            Saya bercadang untuk mengadakan jualan hari keusahawanan. Dengan itu, murid dapat mempelajari 
-                            <select id="s3-q2-1" class="bg-orange-50 border-2 border-orange-400 rounded-xl px-2.5 py-1 font-bold text-orange-950 mx-1">
-                                <option value="">-- [ Pilih Frasa ] --</option>
-                                <option value="cara berniaga dan melayan pelanggan">cara berniaga dan melayan pelanggan</option>
-                                <option value="cara melukis poster alam sekitar">cara melukis poster alam sekitar</option>
-                                <option value="teknik berenang di kolam">teknik berenang di kolam</option>
-                            </select>. 
-                            Selain itu, aktiviti ini dapat memupuk 
-                            <select id="s3-q2-2" class="bg-orange-50 border-2 border-orange-400 rounded-xl px-2.5 py-1 font-bold text-orange-950 mx-1">
-                                <option value="">-- [ Pilih Frasa ] --</option>
-                                <option value="semangat bekerjasama dalam kumpulan">semangat bekerjasama dalam kumpulan</option>
-                                <option value="sikap mementingkan diri sendiri">sikap mementingkan diri sendiri</option>
-                                <option value="perasaan takut untuk mencuba">perasaan takut untuk mencuba</option>
-                            </select>.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6 flex justify-center">
-                    <button type="button" onclick="checkLevel3()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base px-10 py-3.5 rounded-2xl shadow-xl transition transform hover:scale-105 flex items-center gap-2">
-                        <i class="fa-solid fa-award"></i> Semak Semua Jawapan Set 45 (提交并继续第四关)
-                    </button>
-                </div>
-
-                <div id="l3-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
-            </div>
-        </section>
-
-        <!-- LEVEL 4: Taip Frasa BM Berdasarkan Maksud Bahasa Cina -->
-        <section id="level-4" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-amber-200">
-                <div class="mb-5 border-b border-slate-100 pb-4 flex justify-between items-center">
-                    <div>
-                        <span class="bg-purple-100 text-purple-900 text-xs font-bold px-3 py-1 rounded-full uppercase">Level 4 • 第四关：看华文默写马来文短语</span>
-                        <h2 class="text-2xl font-bold text-slate-800 title-font mt-1">Taip Frasa Bahasa Melayu yang Betul (看华文打出正确的马来文答案)</h2>
-                        <p class="text-slate-500 text-sm mt-1">Baca maksud dalam Bahasa Cina di bawah dan taipkan frasa Bahasa Melayu yang tepat tanpa petunjuk!</p>
-                    </div>
-                    <span id="l4-counter" class="text-xs font-black bg-purple-50 text-purple-900 border border-purple-300 px-3 py-1.5 rounded-xl shrink-0">Soalan 1 / 8</span>
-                </div>
-
-                <!-- Chinese Meaning Card & Input -->
-                <div class="bg-purple-50/80 border-2 border-purple-300 rounded-3xl p-6 md:p-8 mb-6 text-center shadow-xs">
-                    <span class="text-xs font-extrabold text-purple-800 uppercase tracking-widest block mb-2">Maksud dalam Bahasa Cina (华文意思):</span>
-                    <h3 id="l4-meaning" class="text-2xl md:text-3xl font-black text-slate-800 mb-5">--</h3>
-
-                    <div class="max-w-lg mx-auto">
-                        <input type="text" id="l4-input" autocomplete="off" placeholder="Taip frasa BM di sini... (例: usahawan berjaya)" class="w-full bg-white border-2 border-purple-300 focus:border-purple-600 rounded-2xl px-5 py-3.5 text-center text-lg font-bold text-purple-950 outline-none shadow-inner transition">
-                    </div>
-                </div>
-
-                <div class="flex justify-center mb-4">
-                    <button type="button" onclick="checkLevel4()" class="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-base px-9 py-3.5 rounded-2xl shadow-lg transition transform hover:scale-105 flex items-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i> Semak Ejaan (提交答案)
-                    </button>
-                </div>
-
-                <div id="l4-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold text-sm text-center"></div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Login Modal -->
-    <div id="login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-amber-200">
-            <div class="text-center mb-5">
-                <div class="w-16 h-16 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-sm">
-                    🚀
-                </div>
-                <h3 class="text-2xl font-bold text-slate-800 title-font">Misi Usahawan Cilik Tahun 5</h3>
-                <p class="text-xs text-slate-500 mt-1">Masukkan nama anda untuk menguasai kosa kata & ayat cadangan Set 45.</p>
-            </div>
-            <form onsubmit="submitLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Nama Murid (学生姓名):</label>
-                    <input type="text" id="student-name-input" required placeholder="Contoh: Jia En / 陈嘉恩" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">Kelas (班级):</label>
-                    <input type="text" id="student-class-input" placeholder="Contoh: Tahun 5V" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-xl px-4 py-3 text-sm font-semibold outline-none">
-                </div>
-                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg text-base">
-                    Mula Cabaran (开始挑战)
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Info Modal -->
-    <div id="info-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border border-amber-200">
-            <span id="info-icon" class="text-5xl block mb-3">🎉</span>
-            <h3 id="info-title" class="text-xl font-bold text-slate-800 mb-2">Berjaya!</h3>
-            <p id="info-msg" class="text-sm text-slate-600 mb-6 leading-relaxed">--</p>
-            <button onclick="closeInfoModal()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3 rounded-xl transition shadow">
-                Faham (明白)
-            </button>
-        </div>
-    </div>
-
-    <!-- Certificate Modal -->
-    <div id="cert-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 md:p-10 shadow-2xl relative border-8 border-amber-400 m-auto text-center">
-            <div class="flex justify-end gap-2 mb-4">
-                <button onclick="copyResultText()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-copy"></i> Salin Keputusan (复制成绩)
-                </button>
-                <button onclick="downloadCertPNG()" class="bg-amber-700 hover:bg-amber-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow">
-                    <i class="fa-solid fa-download"></i> Muat Turun Sijil (下载奖状)
-                </button>
-                <button onclick="document.getElementById('cert-modal').classList.add('hidden')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs">
-                    ✕
-                </button>
+                <!-- 隐藏画布用于生成奖状 -->
+                <canvas id="cert-canvas" width="1000" height="700" class="hidden"></canvas>
             </div>
 
-            <div class="inline-block bg-amber-800 text-amber-200 px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-3">
-                Sijil Pencapaian Bahasa Melayu Tahun 5
-            </div>
-            <h2 class="title-font text-3xl font-extrabold text-slate-800 mb-1">PAKAR KOSA KATA KEUSAHAWANAN</h2>
-            <p class="text-slate-500 text-xs uppercase tracking-widest font-bold border-b border-amber-200 pb-4 mb-5">
-                Set 45 • Tema Usahawan Berjaya & Motivasi
-            </p>
-
-            <p class="text-slate-600 text-sm italic">Dianugerahkan kepada:</p>
-            <h3 id="cert-name" class="text-3xl font-extrabold text-amber-800 my-2 underline decoration-amber-400 decoration-4 underline-offset-4">
-                [ Nama Murid ]
-            </h3>
-            <p id="cert-class" class="text-xs font-bold text-slate-500 mb-5">Kelas: Tahun 5</p>
-
-            <div class="my-5 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex justify-around items-center max-w-md mx-auto">
-                <div>
-                    <span class="text-xs font-bold text-amber-800 uppercase block">Jumlah Markah</span>
-                    <span id="cert-score" class="text-2xl font-black text-amber-600">⭐ 0 / 250</span>
-                </div>
-                <div class="h-10 border-r border-amber-200"></div>
-                <div>
-                    <span class="text-xs font-bold text-orange-800 uppercase block">Tahap</span>
-                    <span id="cert-level" class="text-lg font-black text-orange-700">🏆 Cemerlang</span>
-                </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between items-end text-xs text-slate-500 font-semibold px-4">
-                <div class="text-left">
-                    <span>Tarikh: <strong id="cert-date" class="text-slate-800">--</strong></span><br>
-                    <span>Topik: Memberi Pendapat (Set 45)</span>
-                </div>
-                <div class="text-right">
-                    <div class="w-24 border-b border-slate-400 mb-1 ml-auto"></div>
-                    <span class="font-bold text-slate-700">Guru Bahasa Melayu</span>
-                </div>
-            </div>
-        </div>
+        </main>
     </div>
 
     <script>
-        let studentName = "";
-        let studentClass = "";
-        let score = 0;
+        // ==================== 题库数据（严格依据学生笔记内容） ====================
 
-        function openLoginModal() {
-            document.getElementById('login-modal').classList.remove('hidden');
-        }
-
-        function submitLogin(e) {
-            e.preventDefault();
-            const nameVal = document.getElementById('student-name-input').value.trim();
-            const classVal = document.getElementById('student-class-input').value.trim();
-            if (nameVal) {
-                studentName = nameVal;
-                studentClass = classVal || "Tahun 5";
-                document.getElementById('nav-student-name').innerText = `Murid: ${studentName}`;
-                document.getElementById('login-modal').classList.add('hidden');
-                sfx.playWin();
-                initLevel1();
+        // 第一关：8题 单词分类配对
+        const stage1Bank = [
+            {
+                word: "ialah / adalah",
+                hint: "意思：是（只有这两个词！）",
+                correct: "Kata Pemeri (断言词)",
+                options: ["Kata Pemeri (断言词)", "Kata Hubung (连接词)", "Kata Bilangan (数词)", "Kata Sendi Nama (介词)"]
+            },
+            {
+                word: "perlu / mesti / harus",
+                hint: "意思：需要 / 必须 / 应该（情感助动词）",
+                correct: "Kata Bantu Ragam (情感助动词)",
+                options: ["Kata Bantu Ragam (情感助动词)", "Kata Bantu Aspek (时间助动词)", "Kata Adjektif (形容词)", "Kata Pemeri (断言词)"]
+            },
+            {
+                word: "telah / sedang / akan",
+                hint: "意思：已经 / 正在 / 将会（时间助动词）",
+                correct: "Kata Bantu Aspek (时间助动词)",
+                options: ["Kata Bantu Aspek (时间助动词)", "Kata Bantu Ragam (情感助动词)", "Kata Sendi Nama (介词)", "Kata Bilangan (数词)"]
+            },
+            {
+                word: "kerana / supaya / walaupun",
+                hint: "意思：因为 / 以便 / 虽然（粘句胶水词）",
+                correct: "Kata Hubung (连接词)",
+                options: ["Kata Hubung (连接词)", "Kata Sendi Nama (介词)", "Kata Adjektif (形容词)", "Kata Pemeri (断言词)"]
+            },
+            {
+                word: "kepada / daripada / untuk",
+                hint: "意思：给 / 从……人 / 为了（常在地点、时间、人前面）",
+                correct: "Kata Sendi Nama (介词)",
+                options: ["Kata Sendi Nama (介词)", "Kata Hubung (连接词)", "Kata Bilangan (数词)", "Kata Bantu (助动词)"]
+            },
+            {
+                word: "ikhlas / jujur / pantas",
+                hint: "意思：真诚 / 诚实 / 快（形容人或东西怎么样）",
+                correct: "Kata Adjektif (形容词)",
+                options: ["Kata Adjektif (形容词)", "Kata Bilangan (数词)", "Kata Hubung (连接词)", "Kata Pemeri (断言词)"]
+            },
+            {
+                word: "beberapa / pelbagai / setiap",
+                hint: "意思：几个 / 各种各样 / 每一个（算数量的词）",
+                correct: "Kata Bilangan (数词)",
+                options: ["Kata Bilangan (数词)", "Kata Adjektif (形容词)", "Kata Sendi Nama (介词)", "Kata Bantu (助动词)"]
+            },
+            {
+                word: "sambil / apabila / tetapi",
+                hint: "意思：一边 / 当……时候 / 但是",
+                correct: "Kata Hubung (连接词)",
+                options: ["Kata Hubung (连接词)", "Kata Pemeri (断言词)", "Kata Bilangan (数词)", "Kata Sendi Nama (介词)"]
             }
-        }
-
-        function updateScore(pts) {
-            score += pts;
-            document.getElementById('total-score').innerText = score;
-        }
-
-        function switchLevel(lvl) {
-            sfx.playClick();
-            [1, 2, 3, 4].forEach(n => {
-                const sec = document.getElementById(`level-${n}`);
-                const tab = document.getElementById(`tab-${n}`);
-                const badge = tab.querySelector('span:first-child');
-                if (n === lvl) {
-                    sec.classList.remove('hidden');
-                    tab.className = "flex items-center gap-1.5 text-amber-300 font-bold cursor-pointer transition";
-                    badge.className = "w-6 h-6 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center text-xs";
-                } else {
-                    sec.classList.add('hidden');
-                    tab.className = "flex items-center gap-1.5 text-amber-200 opacity-75 cursor-pointer hover:opacity-100 transition";
-                    badge.className = "w-6 h-6 rounded-full bg-amber-700 text-white flex items-center justify-center text-xs";
-                }
-            });
-            if (lvl === 1 && l1Idx === 0) initLevel1();
-            if (lvl === 2) initLevel2();
-            if (lvl === 4) initLevel4();
-        }
-
-        // --- LEVEL 1: 8 KOSA KATA TINGGI SET 45 ---
-        const l1Vocab = [
-            { bm: "usahawan berjaya", cn: "成功企业家" },
-            { bm: "perjalanan kejayaan", cn: "成功历程 / 奋斗过程" },
-            { bm: "menggalakkan semangat murid", cn: "鼓舞学生的精神" },
-            { bm: "mencapai kejayaan", cn: "取得成功" },
-            { bm: "semangat keusahawanan", cn: "企业家精神 / 创业精神" },
-            { bm: "cara berniaga", cn: "经商 / 做生意的方法" },
-            { bm: "melayan pelanggan dengan baik", cn: "好好招待顾客" },
-            { bm: "mencungkil bakat dan kreativiti", cn: "发掘天赋与创造力" }
         ];
-        let l1Idx = 0;
-        let l1Locked = false;
 
-        function initLevel1() {
-            l1Idx = 0;
-            l1Locked = false;
-            renderLevel1();
+        // 第二关：8题 模拟 Pemahaman 第3题（在句子中点击正确的单词）
+        const stage2Bank = [
+            {
+                targetType: "kata pemeri",
+                cnType: "断言词 (提示：只有 ialah 或 adalah)",
+                sentence: "Cikgu Lim ialah guru kelas Tahun Lima Merah.",
+                answerWord: "ialah",
+                explanation: "ialah 是 Kata Pemeri（断言词），后面接名词 guru kelas。"
+            },
+            {
+                targetType: "kata bantu ragam",
+                cnType: "情感助动词 (提示：perlu, mesti, harus, hendak, boleh)",
+                sentence: "Kita mesti mematuhi peraturan sekolah pada setiap masa.",
+                answerWord: "mesti",
+                explanation: "mesti（必须）属于 Kata Bantu Ragam（情感助动词）。"
+            },
+            {
+                targetType: "kata bantu aspek",
+                cnType: "时间助动词 (提示：telah, sudah, sedang, akan)",
+                sentence: "Murid-murid sedang membersihkan kawasan sekolah bersama-sama.",
+                answerWord: "sedang",
+                explanation: "sedang（正在）表示时间状态，属于 Kata Bantu Aspek。"
+            },
+            {
+                targetType: "kata hubung",
+                cnType: "连接词 (提示：把两句话粘在一起的词)",
+                sentence: "Ali belajar dengan bersungguh-sungguh supaya lulus dalam ujian.",
+                answerWord: "supaya",
+                explanation: "supaya（以便）把前后两个句子连接起来，是 Kata Hubung。"
+            },
+            {
+                targetType: "kata sendi nama",
+                cnType: "介词 (提示：躲在时间、地点、人前面的小词)",
+                sentence: "Hadiah itu diberikan kepada pemenang pertandingan bercerita.",
+                answerWord: "kepada",
+                explanation: "kepada（给）放在人物 pemenang 前面，是 Kata Sendi Nama。"
+            },
+            {
+                targetType: "kata adjektif",
+                cnType: "形容词 (提示：形容人的性格、心情或样貌)",
+                sentence: "Pemuda yang jujur itu memulangkan dompet kepada pemiliknya.",
+                answerWord: "jujur",
+                explanation: "jujur（诚实）用来形容人的品德，是 Kata Adjektif。"
+            },
+            {
+                targetType: "kata bilangan",
+                cnType: "数词 (提示：算数量或排顺序的词)",
+                sentence: "Semua murid beratur dengan tertib di tapak perhimpunan.",
+                answerWord: "Semua",
+                explanation: "Semua（全部）表示数量，属于 Kata Bilangan。"
+            },
+            {
+                targetType: "kata adjektif",
+                cnType: "形容词 (提示：形容速度、声音或大小)",
+                sentence: "Pasukan penyelamat bertindak pantas menyelamatkan mangsa banjir.",
+                answerWord: "pantas",
+                explanation: "pantas（迅速/快）形容行动的速度，是 Kata Adjektif。"
+            }
+        ];
+
+        // 第三关：8题 句子填空实战
+        const stage3Bank = [
+            {
+                tag: "考点：Kata Pemeri (断言词)",
+                sentence: "Tujuan kempen ini diadakan _________ untuk memupuk semangat perpaduan.",
+                cn: "（举办这项运动的目的是为了培养团结精神。）",
+                correct: "adalah",
+                options: ["adalah", "ialah", "kerana", "sedang"]
+            },
+            {
+                tag: "考点：Kata Bantu Aspek (时间助动词)",
+                sentence: "Keluarga Encik Wong _________ melancong ke Pulau Langkawi pada cuti sekolah nanti.",
+                cn: "（黄先生一家人将会在接下来的学校假期去浮罗交怡旅游。）",
+                correct: "akan",
+                options: ["akan", "telah", "sedang", "perlu"]
+            },
+            {
+                tag: "考点：Kata Hubung (连接词)",
+                sentence: "Siti menyanyi _________ menari di atas pentas dengan gembira.",
+                cn: "（Siti 在舞台上开心地一边唱歌一边跳舞。）",
+                correct: "sambil",
+                options: ["sambil", "tetapi", "kerana", "supaya"]
+            },
+            {
+                tag: "考点：Kata Sendi Nama (介词)",
+                sentence: "Meja kayu yang cantik itu diperbuat _________ kayu jati yang berkualiti.",
+                cn: "（那张漂亮的木桌是由优质的柚木制成的。）",
+                correct: "daripada",
+                options: ["daripada", "dari", "kepada", "pada"]
+            },
+            {
+                tag: "考点：Kata Bilangan (数词)",
+                sentence: "Terdapat _________ jenis buah-buahan tempatan dijual di gerai itu.",
+                cn: "（那个摊位售卖各种各样的本地水果。）",
+                correct: "pelbagai",
+                options: ["pelbagai", "pertama", "nyaring", "ikhlas"]
+            },
+            {
+                tag: "考点：Kata Adjektif (形容词)",
+                sentence: "Ibu berasa sangat _________ apabila mendengar berita kejayaan abang.",
+                cn: "（当听到哥哥成功的消息时，妈妈感到非常开心。）",
+                correct: "gembira",
+                options: ["gembira", "nyaring", "pantas", "bersih"]
+            },
+            {
+                tag: "考点：Kata Hubung (连接词)",
+                sentence: "Aminah tetap hadir ke sekolah _________ hujan turun dengan lebat.",
+                cn: "（虽然下着大雨，Aminah 依然去上学。）",
+                correct: "walaupun",
+                options: ["walaupun", "agar", "dan", "apabila"]
+            },
+            {
+                tag: "考点：Kata Bantu Ragam (情感助动词)",
+                sentence: "Kita _________ menghormati guru dan ibu bapa yang banyak berjasa.",
+                cn: "（我们应该尊敬贡献良多的老师和父母。）",
+                correct: "harus",
+                options: ["harus", "telah", "sedang", "akan"]
+            }
+        ];
+
+        // ==================== 游戏状态变量 ====================
+        let studentName = "";
+        let totalScore = 0;
+        let scoreS1 = 0, scoreS2 = 0, scoreS3 = 0;
+        let idxS1 = 0, idxS2 = 0, idxS3 = 0;
+        let currentS1List = [], currentS2List = [], currentS3List = [];
+
+        // ==================== 音效合成器 (Web Audio API) ====================
+        let audioCtx = null;
+        function playTone(isCorrect) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (isCorrect) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(170, now);
+                    osc.frequency.setValueAtTime(125, now + 0.15);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                }
+            } catch (e) {}
         }
 
-        function renderLevel1() {
-            if (l1Idx >= l1Vocab.length) {
-                switchLevel(2);
-                return;
+        // ==================== 模式切换与工具函数 ====================
+        function switchMode(mode) {
+            const notesSec = document.getElementById('section-notes');
+            const gameSec = document.getElementById('section-game');
+            const btnNotes = document.getElementById('btn-mode-notes');
+            const btnGame = document.getElementById('btn-mode-game');
+
+            if (mode === 'notes') {
+                notesSec.classList.remove('hidden');
+                gameSec.classList.add('hidden');
+                btnNotes.classList.add('ring-4', 'ring-amber-200');
+                btnGame.classList.remove('ring-4', 'ring-indigo-300');
+            } else {
+                notesSec.classList.add('hidden');
+                gameSec.classList.remove('hidden');
+                btnGame.classList.add('ring-4', 'ring-indigo-300');
+                btnNotes.classList.remove('ring-4', 'ring-amber-200');
             }
-            l1Locked = false;
-            const current = l1Vocab[l1Idx];
-            document.getElementById('l1-counter').innerText = `Soalan ${l1Idx + 1} / ${l1Vocab.length}`;
-            document.getElementById('l1-meaning').innerText = current.cn;
-            document.getElementById('l1-feedback').classList.add('hidden');
+        }
 
-            const distractors = l1Vocab
-                .filter((_, idx) => idx !== l1Idx)
-                .map(v => v.bm)
-                .sort(() => Math.random() - 0.5)
-                .slice(0, 3);
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
 
-            const choices = [current.bm, ...distractors].sort(() => Math.random() - 0.5);
-            const grid = document.getElementById('l1-options');
-            grid.innerHTML = '';
+        function updateHUD() {
+            document.getElementById('hud-score').innerText = totalScore;
+        }
 
-            choices.forEach(choice => {
+        // ==================== 启动游戏 ====================
+        function startGame(e) {
+            e.preventDefault();
+            const val = document.getElementById('input-name').value.trim();
+            if (!val) return;
+
+            studentName = val;
+            document.getElementById('hud-name').innerText = studentName;
+
+            totalScore = 0;
+            scoreS1 = 0; scoreS2 = 0; scoreS3 = 0;
+            idxS1 = 0; idxS2 = 0; idxS3 = 0;
+
+            currentS1List = shuffle(stage1Bank);
+            currentS2List = shuffle(stage2Bank);
+            currentS3List = shuffle(stage3Bank);
+
+            updateHUD();
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('game-hud').classList.remove('hidden');
+
+            renderStage1();
+        }
+
+        // ==================== 第一关逻辑 ====================
+        function renderStage1() {
+            document.getElementById('hud-stage-badge').innerText = "第一关：对暗号";
+            document.getElementById('hud-stage-badge').className = "bg-indigo-600 text-white px-3 py-1 rounded-xl font-bold text-xs";
+            document.getElementById('view-stage1').classList.remove('hidden');
+
+            const q = currentS1List[idxS1];
+            document.getElementById('s1-num').innerText = idxS1 + 1;
+            document.getElementById('s1-bar').style.width = (((idxS1 + 1) / 8) * 100) + "%";
+            document.getElementById('s1-word').innerText = q.word;
+            document.getElementById('s1-hint').innerText = q.hint;
+
+            const fb = document.getElementById('s1-feedback');
+            fb.classList.add('hidden');
+
+            const box = document.getElementById('s1-options');
+            box.innerHTML = '';
+
+            shuffle(q.options).forEach(opt => {
                 const btn = document.createElement('button');
-                btn.type = "button";
-                btn.className = "bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 text-slate-800 font-bold text-base p-4 rounded-2xl text-left transition shadow-xs flex items-center justify-between cursor-pointer";
-                btn.innerHTML = `<span>${choice}</span><i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>`;
-                btn.onclick = () => selectLevel1(choice, current.bm, btn);
-                grid.appendChild(btn);
+                btn.className = "w-full bg-white hover:bg-indigo-50 border-2 border-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-2xl text-sm sm:text-base shadow-sm btn-pop text-center";
+                btn.innerText = opt;
+                btn.onclick = () => checkStage1(opt, q.correct, btn);
+                box.appendChild(btn);
             });
         }
 
-        function selectLevel1(selected, correct, btn) {
-            if (l1Locked) return;
-            l1Locked = true;
-            const fb = document.getElementById('l1-feedback');
+        function checkStage1(selected, correct, btn) {
+            const allBtns = document.querySelectorAll('#s1-options button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('s1-feedback');
             fb.classList.remove('hidden');
 
             if (selected === correct) {
-                sfx.playWin();
-                updateScore(10);
-                btn.classList.add('border-emerald-500', 'bg-emerald-50');
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-                fb.innerText = `🎉 Betul! "${correct}" ialah frasa berimpak tinggi yang tepat! (+10 ⭐)`;
+                playTone(true);
+                totalScore++; scoreS1++;
+                updateHUD();
+                btn.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-sm sm:text-base shadow";
+                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> 答对了！记忆力真棒！🎉';
             } else {
-                sfx.playWrong();
-                btn.classList.add('border-rose-500', 'bg-rose-50');
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-rose-100 text-rose-900 border border-rose-300";
-                fb.innerText = `❌ Kurang tepat. Frasa yang betul ialah "${correct}".`;
+                playTone(false);
+                btn.className = "w-full bg-rose-500 text-white border-2 border-rose-600 font-bold py-3.5 px-4 rounded-2xl text-sm sm:text-base shadow shake-anim";
+                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 哎呀！正确答案是：<span class="underline">${correct}</span>`;
+                allBtns.forEach(b => {
+                    if (b.innerText === correct) {
+                        b.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-sm sm:text-base";
+                    }
+                });
             }
 
             setTimeout(() => {
-                l1Idx++;
-                renderLevel1();
+                idxS1++;
+                if (idxS1 < 8) {
+                    renderStage1();
+                } else {
+                    document.getElementById('view-stage1').classList.add('hidden');
+                    renderStage2();
+                }
             }, 1300);
         }
 
-        // --- LEVEL 2: SUSUN AYAT FORMULA 3 AYAT ---
-        const l2Sentences = [
-            {
-                hint: "我建议举办激励讲座。（巡察员开头固定句型）",
-                chunks: ["Saya bercadang untuk", "menganjurkan", "ceramah motivasi", "di dewan sekolah."]
-            },
-            {
-                hint: "这样，同学们能够了解企业家的成功历程。",
-                chunks: ["Dengan itu,", "murid dapat memahami", "perjalanan kejayaan", "usahawan."]
-            },
-            {
-                hint: "此外，这项活动也能够鼓舞同学们取得成功。",
-                chunks: ["Selain itu,", "aktiviti ini juga dapat", "menggalakkan semangat murid", "untuk berjaya."]
-            },
-            {
-                hint: "这样，同学们能够学习经商的方法并培养合作精神。",
-                chunks: ["Dengan itu,", "murid dapat mempelajari", "cara berniaga", "dan semangat bekerjasama."]
-            }
-        ];
-        let l2Idx = 0;
-        let l2SelectedChunks = [];
-        let l2AvailableChunks = [];
+        // ==================== 第二关逻辑（点击句子单词模拟划线） ====================
+        function renderStage2() {
+            document.getElementById('hud-stage-badge').innerText = "第二关：找词划线";
+            document.getElementById('hud-stage-badge').className = "bg-pink-500 text-white px-3 py-1 rounded-xl font-bold text-xs";
+            document.getElementById('view-stage2').classList.remove('hidden');
 
-        function initLevel2() {
-            l2Idx = 0;
-            loadL2Sentence();
-        }
+            const q = currentS2List[idxS2];
+            document.getElementById('s2-num').innerText = idxS2 + 1;
+            document.getElementById('s2-bar').style.width = (((idxS2 + 1) / 8) * 100) + "%";
+            document.getElementById('s2-instruction').innerHTML = `Gariskan satu <span class="text-pink-600 underline">${q.targetType}</span> yang terdapat dalam ayat diberi.`;
+            document.getElementById('s2-cn-instruction').innerText = `（请点击找出句子里的 1 个 ${q.cnType}）`;
 
-        function loadL2Sentence() {
-            if (l2Idx >= l2Sentences.length) {
-                switchLevel(3);
-                return;
-            }
-            const item = l2Sentences[l2Idx];
-            document.getElementById('l2-counter').innerText = `Ayat ${l2Idx + 1} / ${l2Sentences.length}`;
-            document.getElementById('l2-hint').innerText = item.hint;
-            document.getElementById('l2-feedback').classList.add('hidden');
+            const fb = document.getElementById('s2-feedback');
+            fb.classList.add('hidden');
 
-            l2SelectedChunks = [];
-            l2AvailableChunks = [...item.chunks].sort(() => Math.random() - 0.5);
-            renderL2Boxes();
-        }
+            const container = document.getElementById('s2-sentence-words');
+            container.innerHTML = '';
 
-        function renderL2Boxes() {
-            const targetBox = document.getElementById('l2-target-box');
-            const poolBox = document.getElementById('l2-pool-box');
-            targetBox.innerHTML = '';
-            poolBox.innerHTML = '';
-
-            if (l2SelectedChunks.length === 0) {
-                targetBox.innerHTML = `<span class="text-xs text-slate-400 font-semibold">Klik blok frasa di bawah untuk membina ayat...</span>`;
-            } else {
-                l2SelectedChunks.forEach((chunk, idx) => {
-                    const btn = document.createElement('button');
-                    btn.type = "button";
-                    btn.className = "bg-orange-100 hover:bg-rose-100 border-2 border-orange-400 text-orange-950 font-bold text-sm px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer";
-                    btn.innerHTML = `<span>${chunk}</span><i class="fa-solid fa-xmark text-xs text-orange-600"></i>`;
-                    btn.onclick = () => {
-                        sfx.playClick();
-                        l2SelectedChunks.splice(idx, 1);
-                        l2AvailableChunks.push(chunk);
-                        renderL2Boxes();
-                    };
-                    targetBox.appendChild(btn);
-                });
-            }
-
-            l2AvailableChunks.forEach((chunk, idx) => {
-                const btn = document.createElement('button');
-                btn.type = "button";
-                btn.className = "bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 text-slate-800 font-bold text-sm px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer";
-                btn.innerText = chunk;
-                btn.onclick = () => {
-                    sfx.playClick();
-                    l2AvailableChunks.splice(idx, 1);
-                    l2SelectedChunks.push(chunk);
-                    renderL2Boxes();
-                };
-                poolBox.appendChild(btn);
+            // 拆分句子为可点击的单词按钮（保留标点显示，比对时去除标点）
+            const words = q.sentence.split(' ');
+            words.forEach(rawWord => {
+                const cleanWord = rawWord.replace(/[.,!?]/g, '');
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = "word-chip px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-bold shadow-sm";
+                chip.innerText = rawWord;
+                chip.dataset.clean = cleanWord;
+                chip.onclick = () => checkStage2(cleanWord, q.answerWord, q.explanation, chip);
+                container.appendChild(chip);
             });
         }
 
-        function resetL2Sentence() {
-            sfx.playClick();
-            const item = l2Sentences[l2Idx];
-            l2SelectedChunks = [];
-            l2AvailableChunks = [...item.chunks].sort(() => Math.random() - 0.5);
-            document.getElementById('l2-feedback').classList.add('hidden');
-            renderL2Boxes();
-        }
+        function checkStage2(clickedClean, correctClean, explanation, chipEl) {
+            const allChips = document.querySelectorAll('#s2-sentence-words button');
+            allChips.forEach(c => c.disabled = true);
 
-        function checkL2Sentence() {
-            const fb = document.getElementById('l2-feedback');
+            const fb = document.getElementById('s2-feedback');
             fb.classList.remove('hidden');
 
-            if (l2AvailableChunks.length > 0) {
-                sfx.playWrong();
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
-                fb.innerText = "⚠️ Sila gunakan kesemua blok frasa untuk melengkapkan ayat!";
-                return;
-            }
-
-            const built = l2SelectedChunks.join(" ");
-            const expected = l2Sentences[l2Idx].chunks.join(" ");
-
-            if (built === expected) {
-                sfx.playWin();
-                updateScore(10);
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-                fb.innerText = `✅ Syabas! Susunan ayat sangat tepat dan gramatis! (+10 ⭐)`;
-                setTimeout(() => {
-                    l2Idx++;
-                    loadL2Sentence();
-                }, 1300);
+            if (clickedClean.toLowerCase() === correctClean.toLowerCase()) {
+                playTone(true);
+                totalScore++; scoreS2++;
+                updateHUD();
+                chipEl.className = "px-3 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-bold underline decoration-2 shadow";
+                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> 抓词成功！${explanation}`;
             } else {
-                sfx.playWrong();
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-rose-100 text-rose-900 border border-rose-300";
-                fb.innerText = "❌ Susunan frasa kurang tepat. Cuba susun semula mengikut formula ayat.";
+                playTone(false);
+                chipEl.className = "px-3 py-2 rounded-xl border-2 border-rose-600 bg-rose-500 text-white font-bold shake-anim";
+                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 找错了！应该画线 <span class="underline">${correctClean}</span>（${explanation}）`;
+                allChips.forEach(c => {
+                    if (c.dataset.clean.toLowerCase() === correctClean.toLowerCase()) {
+                        c.className = "px-3 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-bold underline decoration-2";
+                    }
+                });
             }
-        }
 
-        // --- LEVEL 3: SIMULASI SET 45 ---
-        const l3Answers = {
-            "s3-q1-1": "Saya bercadang untuk",
-            "s3-q1-2": "perjalanan kejayaan usahawan",
-            "s3-q1-3": "menggalakkan semangat murid untuk berjaya",
-            "s3-q2-1": "cara berniaga dan melayan pelanggan",
-            "s3-q2-2": "semangat bekerjasama dalam kumpulan"
-        };
-
-        function checkLevel3() {
-            let correctCount = 0;
-            let emptyCount = 0;
-
-            Object.keys(l3Answers).forEach(id => {
-                const el = document.getElementById(id);
-                if (!el.value) {
-                    emptyCount++;
-                } else if (el.value === l3Answers[id]) {
-                    correctCount++;
-                    el.className = "bg-emerald-100 border-2 border-emerald-500 rounded-xl px-2.5 py-1 font-bold text-emerald-950 mx-1";
+            setTimeout(() => {
+                idxS2++;
+                if (idxS2 < 8) {
+                    renderStage2();
                 } else {
-                    el.className = "bg-rose-100 border-2 border-rose-500 rounded-xl px-2.5 py-1 font-bold text-rose-950 mx-1";
+                    document.getElementById('view-stage2').classList.add('hidden');
+                    renderStage3();
                 }
+            }, 1800);
+        }
+
+        // ==================== 第三关逻辑 ====================
+        function renderStage3() {
+            document.getElementById('hud-stage-badge').innerText = "第三关：填空实战";
+            document.getElementById('hud-stage-badge').className = "bg-emerald-600 text-white px-3 py-1 rounded-xl font-bold text-xs";
+            document.getElementById('view-stage3').classList.remove('hidden');
+
+            const q = currentS3List[idxS3];
+            document.getElementById('s3-num').innerText = idxS3 + 1;
+            document.getElementById('s3-bar').style.width = (((idxS3 + 1) / 8) * 100) + "%";
+            document.getElementById('s3-tag').innerText = q.tag;
+            document.getElementById('s3-sentence').innerText = q.sentence;
+            document.getElementById('s3-cn').innerText = q.cn;
+
+            const fb = document.getElementById('s3-feedback');
+            fb.classList.add('hidden');
+
+            const box = document.getElementById('s3-options');
+            box.innerHTML = '';
+
+            shuffle(q.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-white hover:bg-emerald-50 border-2 border-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-2xl text-base shadow-sm btn-pop text-center";
+                btn.innerText = opt;
+                btn.onclick = () => checkStage3(opt, q.correct, btn);
+                box.appendChild(btn);
             });
+        }
 
-            const fb = document.getElementById('l3-feedback');
+        function checkStage3(selected, correct, btn) {
+            const allBtns = document.querySelectorAll('#s3-options button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('s3-feedback');
             fb.classList.remove('hidden');
 
-            if (emptyCount > 0) {
-                sfx.playWrong();
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
-                fb.innerText = `⚠️ Sila lengkapkan kesemua 5 tempat kosong dalam Soalan 1 dan Soalan 2!`;
-                return;
-            }
-
-            const pts = correctCount * 10;
-            updateScore(pts);
-            sfx.playWin();
-            fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-            fb.innerText = `🏆 Tahniah! Anda mendapat ${correctCount}/5 tepat dalam simulasi Set 45! (+${pts} ⭐) Seterusnya: Cabaran Level 4!`;
-
-            setTimeout(() => {
-                switchLevel(4);
-            }, 1500);
-        }
-
-        // --- LEVEL 4: TAIP FRASA BM BERDASARKAN MAKSUD BAHASA CINA ---
-        let l4Idx = 0;
-        let l4Locked = false;
-
-        function initLevel4() {
-            l4Idx = 0;
-            l4Locked = false;
-            renderLevel4();
-        }
-
-        function renderLevel4() {
-            if (l4Idx >= l1Vocab.length) {
-                showCertificate();
-                return;
-            }
-            l4Locked = false;
-            const current = l1Vocab[l4Idx];
-            document.getElementById('l4-counter').innerText = `Soalan ${l4Idx + 1} / ${l1Vocab.length}`;
-            document.getElementById('l4-meaning').innerText = current.cn;
-            const inputEl = document.getElementById('l4-input');
-            inputEl.value = '';
-            document.getElementById('l4-feedback').classList.add('hidden');
-            inputEl.focus();
-        }
-
-        function checkLevel4() {
-            if (l4Locked) return;
-            const inputEl = document.getElementById('l4-input');
-            const userAnswer = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
-            const correctAnswer = l1Vocab[l4Idx].bm.toLowerCase();
-            const fb = document.getElementById('l4-feedback');
-            fb.classList.remove('hidden');
-
-            if (!userAnswer) {
-                sfx.playWrong();
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-amber-100 text-amber-900 border border-amber-300";
-                fb.innerText = "⚠️ Sila taip jawapan Bahasa Melayu terlebih dahulu!";
-                return;
-            }
-
-            l4Locked = true;
-            if (userAnswer === correctAnswer) {
-                sfx.playWin();
-                updateScore(10);
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-emerald-100 text-emerald-900 border border-emerald-300";
-                fb.innerText = `🎉 Syabas! Ejaan "${l1Vocab[l4Idx].bm}" sangat tepat! (+10 ⭐)`;
+            if (selected === correct) {
+                playTone(true);
+                totalScore++; scoreS3++;
+                updateHUD();
+                btn.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-base shadow";
+                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> 太厉害了！句子完全正确 👏';
             } else {
-                sfx.playWrong();
-                fb.className = "mt-4 p-4 rounded-2xl font-bold text-sm text-center bg-rose-100 text-rose-900 border border-rose-300";
-                fb.innerText = `❌ Kurang tepat. Ejaan yang betul ialah "${l1Vocab[l4Idx].bm}".`;
-            }
-
-            setTimeout(() => {
-                l4Idx++;
-                renderLevel4();
-            }, 1500);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const l4Input = document.getElementById('l4-input');
-            if (l4Input) {
-                l4Input.addEventListener('keypress', (e) => {
-                    if (e.key === 'Enter') checkLevel4();
+                playTone(false);
+                btn.className = "w-full bg-rose-500 text-white border-2 border-rose-600 font-bold py-3.5 px-4 rounded-2xl text-base shadow shake-anim";
+                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 差一点！正确答案是：<span class="underline">${correct}</span>`;
+                allBtns.forEach(b => {
+                    if (b.innerText === correct) {
+                        b.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-base";
+                    }
                 });
             }
-        });
 
-        // --- CERTIFICATE & COPY ---
-        function showCertificate() {
-            const name = studentName || "Murid Cemerlang";
-            const cls = studentClass || "Tahun 5";
-            document.getElementById('cert-name').innerText = name;
-            document.getElementById('cert-class').innerText = `Kelas: ${cls}`;
-            document.getElementById('cert-score').innerText = `⭐ ${score} / 250`;
-
-            let levelText = "🏆 Cemerlang (优秀)";
-            if (score >= 210) levelText = "🌟 Sangat Cemerlang (特优)";
-            else if (score < 120) levelText = "👍 Baik (良好)";
-            document.getElementById('cert-level').innerText = levelText;
-
-            const now = new Date();
-            document.getElementById('cert-date').innerText = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
-            document.getElementById('cert-modal').classList.remove('hidden');
+            setTimeout(() => {
+                idxS3++;
+                if (idxS3 < 8) {
+                    renderStage3();
+                } else {
+                    document.getElementById('view-stage3').classList.add('hidden');
+                    showFinalResult();
+                }
+            }, 1400);
         }
 
-        function downloadCertPNG() {
-            sfx.playWin();
-            const name = studentName || "Murid";
-            const cls = studentClass || "Tahun 5";
-            const levelText = document.getElementById('cert-level').innerText;
-            const now = new Date();
-            const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        // ==================== 结算与奖状生成 ====================
+        function showFinalResult() {
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
 
-            const canvas = document.createElement('canvas');
-            canvas.width = 1200;
-            canvas.height = 800;
+            document.getElementById('res-total').innerText = totalScore;
+            document.getElementById('res-s1').innerText = `${scoreS1}/8`;
+            document.getElementById('res-s2').innerText = `${scoreS2}/8`;
+            document.getElementById('res-s3').innerText = `${scoreS3}/8`;
+
+            drawCertificate();
+        }
+
+        function drawCertificate() {
+            const canvas = document.getElementById('cert-canvas');
             const ctx = canvas.getContext('2d');
 
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 1200, 800);
-            ctx.strokeStyle = '#f59e0b';
-            ctx.lineWidth = 24;
-            ctx.strokeRect(24, 24, 1152, 752);
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#92400e';
-            ctx.fillRect(300, 70, 600, 44);
-            ctx.fillStyle = '#fde68a';
-            ctx.font = 'bold 18px Inter, sans-serif';
+            // 双层装饰边框
+            ctx.strokeStyle = '#4F46E5';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
+
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
             ctx.textAlign = 'center';
-            ctx.fillText('SIJIL PENCAPAIAN BAHASA MELAYU TAHUN 5', 600, 98);
+            ctx.fillStyle = '#1E293B';
+            ctx.font = 'bold 34px Fredoka, sans-serif';
+            ctx.fillText("SIJIL PENGHARGAAN / 闯关荣誉奖状", canvas.width / 2, 115);
 
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 36px Fredoka, sans-serif';
-            ctx.fillText('PAKAR KOSA KATA KEUSAHAWANAN', 600, 170);
+            ctx.fillStyle = '#4F46E5';
+            ctx.font = 'bold 21px Noto Sans SC, sans-serif';
+            ctx.fillText("五年级国语 PEMAHAMAN 第3题抓词大作战", canvas.width / 2, 158);
 
-            ctx.fillStyle = '#64748b';
-            ctx.font = '16px Inter, sans-serif';
-            ctx.fillText('Set 45 • Tema Usahawan Berjaya & Motivasi', 600, 200);
+            ctx.beginPath();
+            ctx.moveTo(150, 185);
+            ctx.lineTo(850, 185);
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 3;
+            ctx.stroke();
 
             ctx.fillStyle = '#475569';
-            ctx.font = 'italic 18px Inter, sans-serif';
-            ctx.fillText('Dianugerahkan kepada:', 600, 265);
+            ctx.font = '19px Noto Sans SC, sans-serif';
+            ctx.fillText("兹证明以下同学顺利完成全部三大语法关卡：", canvas.width / 2, 235);
 
-            ctx.fillStyle = '#92400e';
-            ctx.font = 'bold 44px Inter, sans-serif';
-            ctx.fillText(name, 600, 330);
+            ctx.fillStyle = '#EC4899';
+            ctx.font = 'bold 42px Fredoka, sans-serif';
+            ctx.fillText(studentName, canvas.width / 2, 295);
 
-            ctx.fillStyle = '#64748b';
-            ctx.font = 'bold 20px Inter, sans-serif';
-            ctx.fillText(`Kelas: ${cls}`, 600, 375);
+            // 成绩框
+            ctx.fillStyle = '#EEF2FF';
+            ctx.fillRect(300, 340, 400, 115);
+            ctx.strokeStyle = '#4F46E5';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(300, 340, 400, 115);
 
-            ctx.fillStyle = '#fffbeb';
-            ctx.fillRect(350, 430, 500, 110);
-            ctx.strokeStyle = '#fcd34d';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(350, 430, 500, 110);
+            ctx.fillStyle = '#4338CA';
+            ctx.font = 'bold 16px Noto Sans SC, sans-serif';
+            ctx.fillText("最终总成绩 / JUMLAH MARKAH", canvas.width / 2, 375);
 
-            ctx.fillStyle = '#92400e';
-            ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.fillText('JUMLAH MARKAH', 475, 470);
-            ctx.fillStyle = '#d97706';
-            ctx.font = 'bold 28px Inter, sans-serif';
-            ctx.fillText(`⭐ ${score} / 250`, 475, 512);
+            ctx.fillStyle = '#10B981';
+            ctx.font = 'bold 42px Fredoka, sans-serif';
+            ctx.fillText(`${totalScore} / 24`, canvas.width / 2, 430);
 
-            ctx.fillStyle = '#9a3412';
-            ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.fillText('TAHAP', 725, 470);
-            ctx.fillStyle = '#c2410c';
-            ctx.font = 'bold 22px Inter, sans-serif';
-            ctx.fillText(levelText, 725, 512);
+            ctx.fillStyle = '#64748B';
+            ctx.font = '16px Noto Sans SC, sans-serif';
+            ctx.fillText(`第一关：${scoreS1}/8   |   第二关：${scoreS2}/8   |   第三关：${scoreS3}/8`, canvas.width / 2, 495);
 
-            ctx.fillStyle = '#64748b';
-            ctx.font = 'bold 16px Inter, sans-serif';
+            const today = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
             ctx.textAlign = 'left';
-            ctx.fillText(`Tarikh: ${dateStr}`, 100, 690);
-            ctx.fillText('Topik: Memberi Pendapat (Set 45)', 100, 720);
+            ctx.fillStyle = '#334155';
+            ctx.font = '15px Noto Sans SC, sans-serif';
+            ctx.fillText(`日期 / Tarikh: ${today}`, 85, 600);
 
-            ctx.textAlign = 'right';
-            ctx.fillText('______________________', 1100, 690);
-            ctx.fillText('Guru Bahasa Melayu', 1100, 720);
+            // 印章图案
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath();
+            ctx.arc(820, 580, 48, 0, 2 * Math.PI);
+            ctx.fill();
 
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 14px Fredoka, sans-serif';
+            ctx.fillText("TAHUN 5", 820, 575);
+            ctx.fillText("CEMERLANG", 820, 595);
+        }
+
+        function downloadCert() {
+            const canvas = document.getElementById('cert-canvas');
             const link = document.createElement('a');
-            link.download = `Sijil_Usahawan_${name.replace(/\s+/g, '_')}.png`;
             link.href = canvas.toDataURL('image/png');
+            link.download = `Pemahaman第3题奖状_${studentName.replace(/\s+/g, '_')}.png`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-
-            showInfoModal('Sijil Dimuat Turun!', `Sijil pencapaian Kosa Kata Keusahawanan untuk ${name} berjaya disimpan.`, '📥');
         }
 
-        function copyResultText() {
-            const name = studentName || "Murid";
-            const cls = studentClass || "Tahun 5";
-            const levelText = document.getElementById('cert-level').innerText;
-
-            const text = `💼 KEPUTUSAN MISI KOSA KATA KEUSAHAWANAN (TAHUN 5)\n` +
-                         `----------------------------------------\n` +
-                         `👤 Nama Murid: ${name}\n` +
-                         `🏫 Kelas: ${cls}\n` +
-                         `⭐ Markah: ${score} / 250\n` +
-                         `🏆 Tahap: ${levelText}\n` +
-                         `----------------------------------------\n` +
-                         `Topik: Set 45 Usahawan & Motivasi ✅`;
+        function copyResult() {
+            const text = `老师您好，学生 ${studentName} 已完成【五年级国语 Pemahaman 第3题闯关大挑战】！\n\n` +
+                         `🏆 总得分：${totalScore} / 24\n` +
+                         `- 第一关（单词对暗号）：${scoreS1}/8\n` +
+                         `- 第二关（模拟考场划线）：${scoreS2}/8\n` +
+                         `- 第三关（句子填空实战）：${scoreS3}/8\n\n` +
+                         `谢谢老师！`;
 
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -881,26 +972,16 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
 
-            sfx.playWin();
-            showInfoModal('Berjaya Disalin!', 'Ringkasan keputusan telah disalin. Anda boleh tampal (paste) untuk dihantar kepada guru.', '📋');
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
         }
 
-        function showInfoModal(title, msg, icon) {
-            document.getElementById('info-title').innerText = title;
-            document.getElementById('info-msg').innerText = msg;
-            document.getElementById('info-icon').innerText = icon;
-            document.getElementById('info-modal').classList.remove('hidden');
+        function restartAll() {
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('view-login').classList.remove('hidden');
+            document.getElementById('input-name').value = '';
         }
-
-        function closeInfoModal() {
-            document.getElementById('info-modal').classList.add('hidden');
-        }
-
-        window.onload = function() {
-            setTimeout(() => {
-                if (!studentName) openLoginModal();
-            }, 300);
-        };
     </script>
 </body>
 </html>
