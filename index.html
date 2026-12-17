@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>五年级国语：森林保卫战（生词与语法闯关）</title>
+    <title>Penulisan 爱国精神拼图大挑战</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -20,11 +20,9 @@
                         sans: ['Noto Sans SC', 'sans-serif'],
                     },
                     colors: {
-                        jungle: '#15803D',
-                        leaf: '#22C55E',
-                        sun: '#F59E0B',
-                        earth: '#78350F',
-                        sky: '#0EA5E9'
+                        myBlue: '#010066',
+                        myRed: '#CC0001',
+                        myYellow: '#FFCC00',
                     }
                 }
             }
@@ -34,804 +32,657 @@
     <style>
         body {
             font-family: 'Fredoka', 'Noto Sans SC', sans-serif;
-            background: linear-gradient(135deg, #065f46 0%, #10b981 50%, #34d399 100%);
+            background: linear-gradient(135deg, #010066 0%, #1d4ed8 55%, #CC0001 100%);
             min-height: 100vh;
         }
-
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
+        .glass-card {
+            background: rgba(255, 255, 255, 0.97);
             border: 4px solid #ffffff;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
         }
-
         .btn-pop {
             transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .btn-pop:active {
             transform: scale(0.95);
         }
-
         .shake-anim {
             animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
         }
-
         @keyframes shake {
             10%, 90% { transform: translate3d(-2px, 0, 0); }
             20%, 80% { transform: translate3d(3px, 0, 0); }
             30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
             40%, 60% { transform: translate3d(5px, 0, 0); }
         }
-
-        .word-chip {
+        .puzzle-chip {
             cursor: pointer;
             transition: all 0.2s ease;
             user-select: none;
         }
-        .word-chip:hover {
+        .puzzle-chip:hover {
             transform: translateY(-2px);
-            background-color: #DCFCE7;
-            border-color: #16A34A;
+        }
+        .stripe-bar {
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #CC0001 0px, #CC0001 30px,
+                #ffffff 30px, #ffffff 60px,
+                #010066 60px, #010066 90px,
+                #FFCC00 90px, #FFCC00 120px
+            );
         }
     </style>
 </head>
 <body class="p-3 sm:p-6 flex flex-col items-center justify-center min-h-screen">
 
-    <div id="app" class="w-full max-w-3xl mx-auto">
-
-        <!-- 顶部导航栏 -->
-        <header class="glass-panel rounded-2xl p-4 mb-4 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center gap-3">
-                <div class="bg-emerald-600 text-white w-11 h-11 rounded-xl flex items-center justify-center text-xl shadow-md">
-                    <i class="fa-solid fa-paw"></i>
+    <div class="w-full max-w-3xl mx-auto">
+        <!-- 顶部标题与导航栏 -->
+        <header class="glass-card rounded-3xl overflow-hidden mb-4">
+            <div class="stripe-bar"></div>
+            <div class="p-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="bg-myBlue text-myYellow w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-md">
+                        <i class="fa-solid fa-flag"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-myBlue leading-tight">Penulisan 爱国精神拼图大挑战</h1>
+                        <p class="text-xs text-slate-600 font-semibold">五年级国语 • Langkah-langkah Memupuk Semangat Patriotik</p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">森林保卫战：生词与语法闯关</h1>
-                    <p class="text-xs text-emerald-700 font-semibold">五年级国语 • 《Sang Singa》理解文</p>
+                <div class="flex items-center gap-2 bg-amber-100 border-2 border-myYellow px-3 py-1.5 rounded-2xl">
+                    <i class="fa-solid fa-star text-amber-500"></i>
+                    <span class="text-xs sm:text-sm font-bold text-amber-900">总分：<span id="hud-score">0</span> / 16</span>
                 </div>
             </div>
 
-            <!-- 模式切换按钮 -->
-            <div class="flex gap-2">
-                <button onclick="switchMode('notes')" id="btn-mode-notes"
-                    class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-amber-400 text-amber-950 shadow btn-pop flex items-center gap-1.5">
-                    <i class="fa-solid fa-book-open"></i> <span>生词与语法表</span>
+            <!-- 导航标签 -->
+            <nav class="bg-slate-100 px-3 py-2 flex flex-wrap justify-center gap-2 border-t border-slate-200">
+                <button onclick="switchTab('notes')" id="tab-notes" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold btn-pop bg-myBlue text-white shadow">
+                    📖 速记笔记
                 </button>
-                <button onclick="switchMode('game')" id="btn-mode-game"
-                    class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow btn-pop flex items-center gap-1.5 ring-4 ring-emerald-200">
-                    <i class="fa-solid fa-gamepad"></i> <span>开始闯关</span>
+                <button onclick="switchTab('l1')" id="tab-l1" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold btn-pop bg-white text-slate-700 border border-slate-300">
+                    1️⃣ 生词配对 <span id="badge-l1" class="hidden ml-1 text-emerald-600">✓</span>
                 </button>
-            </div>
+                <button onclick="switchTab('l2')" id="tab-l2" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold btn-pop bg-white text-slate-700 border border-slate-300">
+                    2️⃣ 思维图分类 <span id="badge-l2" class="hidden ml-1 text-emerald-600">✓</span>
+                </button>
+                <button onclick="switchTab('l3')" id="tab-l3" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold btn-pop bg-white text-slate-700 border border-slate-300">
+                    3️⃣ 4句拼图作文 <span id="badge-l3" class="hidden ml-1 text-emerald-600">✓</span>
+                </button>
+            </nav>
         </header>
 
-        <!-- ==================== 模块 1：生词与语法复习表 ==================== -->
-        <section id="section-notes" class="hidden space-y-4">
-            <div class="glass-panel rounded-3xl p-5 sm:p-7">
-                <div class="flex justify-between items-center mb-4 border-b pb-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-list-check text-emerald-600"></i> 8 大重点生词积累表
-                    </h2>
-                    <button onclick="switchMode('game')" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1.5 rounded-lg hover:bg-emerald-200">
-                        去闯关 <i class="fa-solid fa-arrow-right ml-1"></i>
-                    </button>
+        <!-- ==================== 标签页 1：速记笔记 ==================== -->
+        <section id="panel-notes" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+                <h2 class="text-lg sm:text-xl font-bold text-myBlue flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-myYellow"></i> 思维图 6 大重点 + 50字秘诀
+                </h2>
+                <button onclick="switchTab('l1')" class="bg-myRed hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow btn-pop">
+                    开始第一关 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+
+            <!-- 6个重点卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3.5">
+                    <span class="inline-block bg-myBlue text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">Isi 1 主要方法</span>
+                    <p class="font-bold text-slate-800">menyambut sambutan Hari Kebangsaan</p>
+                    <p class="text-xs text-slate-600 mt-1">华语：庆祝国庆日庆典</p>
+                </div>
+                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3.5">
+                    <span class="inline-block bg-myBlue text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">Isi 2 主要方法</span>
+                    <p class="font-bold text-slate-800">menyertai program kenegaraan</p>
+                    <p class="text-xs text-slate-600 mt-1">华语：参加爱国活动/计划</p>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm mb-6">
-                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-emerald-900">1. rimba</p>
-                        <p class="text-xs text-slate-600">森林 / 丛林</p>
-                    </div>
-                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-emerald-900">2. akhir-akhir ini</p>
-                        <p class="text-xs text-slate-600">最近 / 近来</p>
-                    </div>
-                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-emerald-900">3. kegusaran</p>
-                        <p class="text-xs text-slate-600">生气 / 担忧</p>
-                    </div>
-                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-emerald-900">4. disiasat</p>
-                        <p class="text-xs text-slate-600">被调查</p>
-                    </div>
-                    <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-amber-900">5. menceroboh</p>
-                        <p class="text-xs text-slate-600">闯入 / 入侵</p>
-                    </div>
-                    <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-amber-900">6. perangkap</p>
-                        <p class="text-xs text-slate-600">陷阱</p>
-                    </div>
-                    <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-amber-900">7. menyeru</p>
-                        <p class="text-xs text-slate-600">呼吁 / 号召</p>
-                    </div>
-                    <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-3 text-center">
-                        <p class="font-bold text-amber-900">8. ancaman</p>
-                        <p class="text-xs text-slate-600">威胁</p>
-                    </div>
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+                    <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">Huraian 1 解释/好处</span>
+                    <p class="font-bold text-slate-800">menunjukkan penghargaan terhadap jasa pejuang kemerdekaan</p>
+                    <p class="text-xs text-slate-600 mt-1">华语：表达对独立英雄功绩的感激</p>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+                    <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">Huraian 2 解释/好处</span>
+                    <p class="font-bold text-slate-800">memahami tanggungjawab sendiri terhadap negara</p>
+                    <p class="text-xs text-slate-600 mt-1">华语：明白自己对国家的责任</p>
                 </div>
 
-                <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-magnifying-glass text-amber-500"></i> Pemahaman 第3题：找语法小口诀
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                    <div class="bg-sky-50 border border-sky-200 p-3 rounded-xl">
-                        <p class="font-bold text-sky-800 mb-1">Kata Adjektif (形容词)</p>
-                        <p class="text-slate-600">形容安全/危险/大小/心情：<br><b>selamat, aman, besar</b></p>
-                    </div>
-                    <div class="bg-purple-50 border border-purple-200 p-3 rounded-xl">
-                        <p class="font-bold text-purple-800 mb-1">Kata Sendi Nama (介词)</p>
-                        <p class="text-slate-600">在时间、地点、人前面：<br><b>di, ke, kepada, dari, untuk</b></p>
-                    </div>
-                    <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
-                        <p class="font-bold text-rose-800 mb-1">Kata Hubung (连接词)</p>
-                        <p class="text-slate-600">把两句话粘在一起：<br><b>kerana, supaya, dan, tetapi</b></p>
-                    </div>
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3.5">
+                    <span class="inline-block bg-myRed text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">Contoh 1 例子</span>
+                    <p class="font-bold text-slate-800">menyertai pertandingan bertemakan kemerdekaan</p>
+                    <p class="text-xs text-slate-600 mt-1">华语：参加以独立为主题的比赛</p>
                 </div>
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3.5">
+                    <span class="inline-block bg-myRed text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">Contoh 2 例子</span>
+                    <p class="font-bold text-slate-800">kem jati diri</p>
+                    <p class="text-xs text-slate-600 mt-1">华语：自我认同生活营（爱国营）</p>
+                </div>
+            </div>
+
+            <!-- 4句公式与50字规则 -->
+            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 text-slate-800">
+                <p class="font-bold text-myBlue text-base mb-1"><i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1"></i> 4 句拼图公式 & 考场铁律：</p>
+                <p><b>规则 1：</b>只能写 <b>1 段（satu perenggan）</b>，写完句号不要换行！</p>
+                <p><b>规则 2：</b>字数不能超过 <b>50 个字</b>（本课安全范文共 <b>49 个字</b>，稳稳拿分！）。</p>
+                <p><b>句子模板：</b></p>
+                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm pl-1">
+                    <li><b>第1句：</b>Pada pendapat saya, langkah memupuk semangat patriotik adalah <u>[Isi 1]</u> untuk <u>[Huraian 1]</u>.</li>
+                    <li><b>第2句：</b>Contohnya, kita boleh <u>[Contoh 1]</u>.</li>
+                    <li><b>第3句：</b>Selain itu, kita boleh <u>[Isi 2]</u> bagi <u>[Huraian 2]</u>.</li>
+                    <li><b>第4句：</b>Misalnya, menyertai <u>[Contoh 2]</u>.</li>
+                </ul>
             </div>
         </section>
 
-        <!-- ==================== 模块 2：游戏主区域 ==================== -->
-        <main id="section-game">
-
-            <!-- 画面 0：学生登录画面 -->
-            <div id="view-login" class="glass-panel rounded-3xl p-6 sm:p-10 text-center">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-300 text-amber-900 text-4xl mb-4 shadow-md border-4 border-white">
-                    <i class="fa-solid fa-crown"></i>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">帮狮子保卫森林吧！</h2>
-                <p class="text-sm text-slate-600 mb-6">完成 3 大关卡，掌握《Sang Singa》生词与第 3 题语法划线技巧！</p>
-
-                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-left mb-6 space-y-2 text-xs sm:text-sm text-emerald-950">
-                    <p class="font-bold text-emerald-800"><i class="fa-solid fa-map mr-1.5"></i>关卡任务（共 22 题）：</p>
-                    <p>🌿 <b>第一关（8题）：生词配对</b> —— 看华语意思，选出正确的国语生词。</p>
-                    <p>✏️ <b>第二关（8题）：句子填空</b> —— 把 8 个重点生词填进句子里。</p>
-                    <p>🔍 <b>第三关（6题）：第 3 题语法划线</b> —— 直接点击句子中正确的语法词！</p>
-                </div>
-
-                <form onsubmit="startGame(event)" class="space-y-4 max-w-md mx-auto">
-                    <div>
-                        <label class="block text-left text-xs sm:text-sm font-bold text-slate-700 mb-1 ml-1">请输入学生姓名 / Nama Murid：</label>
-                        <input type="text" id="input-name" required placeholder="例如：陈小明 / Tan Xiao Ming"
-                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none text-base font-bold shadow-inner">
-                    </div>
-                    <button type="submit"
-                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg border-b-4 border-emerald-800 btn-pop flex items-center justify-center gap-2">
-                        <span>立即出发</span>
-                        <i class="fa-solid fa-play"></i>
-                    </button>
-                </form>
+        <!-- ==================== 标签页 2：第一关 生词配对 ==================== -->
+        <section id="panel-l1" class="hidden glass-card rounded-3xl p-5 sm:p-7">
+            <div class="flex justify-between items-center mb-3">
+                <span class="bg-blue-100 text-myBlue text-xs font-bold px-3 py-1 rounded-full">第一关：生词配对 (共 6 题)</span>
+                <span class="text-xs font-bold text-slate-500">第 <span id="l1-num">1</span> / 6 题</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full mb-5 overflow-hidden">
+                <div id="l1-bar" class="bg-myBlue h-full transition-all duration-300" style="width: 16.6%;"></div>
             </div>
 
-            <!-- 游戏顶部状态栏 -->
-            <div id="game-hud" class="hidden glass-panel rounded-2xl p-3 mb-4 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                    <span class="bg-emerald-600 text-white px-3 py-1 rounded-xl font-bold text-xs sm:text-sm">
-                        <i class="fa-solid fa-user-graduate mr-1"></i><span id="hud-name">同学</span>
-                    </span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span id="hud-stage-badge" class="bg-emerald-500 text-white px-3 py-1 rounded-xl font-bold text-xs">第一关</span>
-                    <span class="bg-amber-300 text-amber-950 px-3 py-1 rounded-xl font-bold text-xs sm:text-sm border border-amber-400">
-                        <i class="fa-solid fa-star mr-1"></i><span id="hud-score">0</span> / 22
-                    </span>
+            <div class="bg-gradient-to-r from-myBlue to-blue-700 text-white rounded-2xl p-6 text-center shadow mb-5">
+                <p class="text-xs text-blue-100 mb-1">请选出下面这个华语词对应的国语（Bahasa Melayu）：</p>
+                <h3 id="l1-question" class="text-3xl sm:text-4xl font-bold my-2">爱国精神</h3>
+            </div>
+
+            <div id="l1-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+            <div id="l1-feedback" class="hidden p-3.5 rounded-2xl text-center text-sm font-bold"></div>
+        </section>
+
+        <!-- ==================== 标签页 3：第二关 思维图分类 ==================== -->
+        <section id="panel-l2" class="hidden glass-card rounded-3xl p-5 sm:p-7">
+            <div class="flex justify-between items-center mb-3">
+                <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">第二关：思维图分类 (共 6 题)</span>
+                <span class="text-xs font-bold text-slate-500">第 <span id="l2-num">1</span> / 6 题</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full mb-5 overflow-hidden">
+                <div id="l2-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 16.6%;"></div>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl p-6 text-center shadow mb-5">
+                <p class="text-xs text-amber-100 mb-1">请问下面这句话在思维图表格里属于哪一格？</p>
+                <h3 id="l2-phrase" class="text-xl sm:text-2xl font-bold my-2">menyambut sambutan Hari Kebangsaan</h3>
+                <p id="l2-cn" class="text-xs bg-white/20 inline-block px-3 py-1 rounded-full">庆祝国庆日庆典</p>
+            </div>
+
+            <div id="l2-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <button onclick="checkL2('Isi')" class="bg-white hover:bg-blue-50 border-2 border-blue-300 text-myBlue font-bold py-4 px-3 rounded-2xl shadow-sm btn-pop">
+                    <div class="text-lg">Isi</div>
+                    <div class="text-xs text-slate-500">主要方法</div>
+                </button>
+                <button onclick="checkL2('Huraian')" class="bg-white hover:bg-amber-50 border-2 border-amber-300 text-amber-800 font-bold py-4 px-3 rounded-2xl shadow-sm btn-pop">
+                    <div class="text-lg">Huraian</div>
+                    <div class="text-xs text-slate-500">解释 / 好处</div>
+                </button>
+                <button onclick="checkL2('Contoh')" class="bg-white hover:bg-rose-50 border-2 border-rose-300 text-myRed font-bold py-4 px-3 rounded-2xl shadow-sm btn-pop">
+                    <div class="text-lg">Contoh</div>
+                    <div class="text-xs text-slate-500">具体例子</div>
+                </button>
+            </div>
+            <div id="l2-feedback" class="hidden p-3.5 rounded-2xl text-center text-sm font-bold"></div>
+        </section>
+
+        <!-- ==================== 标签页 4：第三关 4句拼图写作文 ==================== -->
+        <section id="panel-l3" class="hidden glass-card rounded-3xl p-5 sm:p-7">
+            <div class="flex justify-between items-center mb-3">
+                <span class="bg-rose-100 text-myRed text-xs font-bold px-3 py-1 rounded-full">第三关：4句拼图写作文 (共 4 句)</span>
+                <span class="text-xs font-bold text-slate-500">第 <span id="l3-num">1</span> / 4 句</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full mb-4 overflow-hidden">
+                <div id="l3-bar" class="bg-myRed h-full transition-all duration-300" style="width: 25%;"></div>
+            </div>
+
+            <div class="bg-slate-800 text-white rounded-2xl p-4 mb-4">
+                <p id="l3-label" class="text-xs text-myYellow font-bold mb-1">第 1 句：点题 + Isi 1 + Huraian 1</p>
+                <p id="l3-cn-guide" class="text-sm">（依我之见，培养爱国精神的方法是庆祝国庆日庆典，以表达对独立英雄功绩的感激。）</p>
+            </div>
+
+            <!-- 已拼好的区域 -->
+            <div class="mb-4">
+                <p class="text-xs font-bold text-slate-500 mb-1.5"><i class="fa-solid fa-puzzle-piece mr-1 text-myBlue"></i>请按正确顺序点击下方积木，拼出完整句子（点击已选积木可撤回）：</p>
+                <div id="l3-answer-zone" class="min-h-[76px] bg-blue-50 border-2 border-dashed border-myBlue rounded-2xl p-3 flex flex-wrap gap-2 items-center">
+                    <span class="text-xs text-slate-400">这里会显示你拼好的句子...</span>
                 </div>
             </div>
 
-            <!-- 第一关：生词配对 -->
-            <div id="view-stage1" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-                        第一关：重点生词配对 (华译国)
-                    </span>
-                    <span class="text-xs font-bold text-slate-500">第 <span id="s1-num">1</span> / 8 题</span>
-                </div>
+            <!-- 打乱的积木区 -->
+            <div id="l3-bank-zone" class="flex flex-wrap gap-2 justify-center mb-5"></div>
 
-                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-6 overflow-hidden">
-                    <div id="s1-bar" class="bg-emerald-600 h-full transition-all duration-300" style="width: 12.5%;"></div>
-                </div>
-
-                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-6 text-center shadow-md mb-6">
-                    <p class="text-xs text-emerald-100 font-semibold mb-1">请问下面这个华语意思对应的国语生词是？</p>
-                    <h3 id="s1-word" class="text-3xl sm:text-4xl font-bold tracking-wide my-2">森林 / 丛林</h3>
-                </div>
-
-                <div id="s1-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
-                <div id="s1-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
+            <!-- 操作按钮 -->
+            <div class="flex flex-wrap gap-2 justify-center mb-3">
+                <button onclick="checkL3Sentence()" id="btn-l3-check" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow btn-pop text-sm">
+                    <i class="fa-solid fa-check mr-1"></i> 检查这一句
+                </button>
+                <button onclick="resetL3Current()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2.5 rounded-xl btn-pop text-sm">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> 重拼
+                </button>
             </div>
 
-            <!-- 第二关：句子填空 -->
-            <div id="view-stage2" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">
-                        第二关：生词句子填空
-                    </span>
-                    <span class="text-xs font-bold text-slate-500">第 <span id="s2-num">1</span> / 8 题</span>
+            <div id="l3-feedback" class="hidden p-3.5 rounded-2xl text-center text-sm font-bold mb-4"></div>
+
+            <!-- 最终完整范文预览区 -->
+            <div id="l3-final-essay-box" class="hidden mt-4 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                    <h4 class="font-bold text-emerald-900 text-sm sm:text-base"><i class="fa-solid fa-file-lines mr-1"></i> 恭喜拼成完整单段作文 (Satu Perenggan)</h4>
+                    <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">49 / 50 字 (达标!)</span>
                 </div>
-
-                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-6 overflow-hidden">
-                    <div id="s2-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 12.5%;"></div>
-                </div>
-
-                <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl p-6 shadow-md mb-6">
-                    <p class="text-xs text-amber-100 font-semibold mb-2">选出最合适的生词填进空格：</p>
-                    <p id="s2-sentence" class="text-lg sm:text-xl font-bold leading-relaxed"></p>
-                    <p id="s2-cn" class="text-xs text-amber-50 mt-2"></p>
-                </div>
-
-                <div id="s2-options" class="grid grid-cols-2 gap-3 mb-4"></div>
-                <div id="s2-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
-            </div>
-
-            <!-- 第三关：Pemahaman 第3题语法划线 -->
-            <div id="view-stage3" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
-                        第三关：Pemahaman 第 3 题语法划线
-                    </span>
-                    <span class="text-xs font-bold text-slate-500">第 <span id="s3-num">1</span> / 6 题</span>
-                </div>
-
-                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-5 overflow-hidden">
-                    <div id="s3-bar" class="bg-sky-500 h-full transition-all duration-300" style="width: 16.6%;"></div>
-                </div>
-
-                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-5">
-                    <p class="text-xs font-bold text-amber-800 uppercase mb-1"><i class="fa-solid fa-pen-clip mr-1"></i>Arahan Soalan (题目指令)：</p>
-                    <p id="s3-instruction" class="text-base sm:text-lg font-bold text-slate-800"></p>
-                    <p id="s3-cn-instruction" class="text-xs text-amber-900 mt-1 font-medium"></p>
-                </div>
-
-                <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-6 shadow-inner mb-4 text-center">
-                    <p class="text-xs text-slate-400 mb-3"><i class="fa-solid fa-hand-pointer mr-1"></i>请直接点击句子中正确的那个单词：</p>
-                    <div id="s3-sentence-words" class="flex flex-wrap justify-center gap-2 text-lg sm:text-xl font-bold text-slate-800"></div>
-                </div>
-
-                <div id="s3-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
-            </div>
-
-            <!-- 最终成绩单与奖状界面 -->
-            <div id="view-result" class="hidden glass-panel rounded-3xl p-6 sm:p-10 text-center">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-300 text-amber-900 text-4xl mb-3 shadow-lg animate-bounce">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-1">森林保卫成功！</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mb-6">你已经掌握了全部 8 个重点生词和第 3 题语法划线！</p>
-
-                <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm mb-6">
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">总得分 / Jumlah Markah</p>
-                    <div class="text-5xl font-black text-emerald-600 mb-4">
-                        <span id="res-total">0</span> <span class="text-2xl text-slate-400">/ 22</span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2 text-xs font-bold border-t pt-4">
-                        <div class="bg-emerald-50 p-2.5 rounded-xl text-emerald-900">
-                            <span class="block text-emerald-600 mb-0.5">第一关：生词配对</span>
-                            <span id="res-s1" class="text-base">0/8</span>
-                        </div>
-                        <div class="bg-amber-50 p-2.5 rounded-xl text-amber-900">
-                            <span class="block text-amber-600 mb-0.5">第二关：句子填空</span>
-                            <span id="res-s2" class="text-base">0/8</span>
-                        </div>
-                        <div class="bg-sky-50 p-2.5 rounded-xl text-sky-900">
-                            <span class="block text-sky-600 mb-0.5">第三关：语法划线</span>
-                            <span id="res-s3" class="text-base">0/6</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-3 max-w-md mx-auto">
-                    <button onclick="downloadCert()"
-                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-emerald-800 btn-pop flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-download"></i>
-                        <span>下载电子奖状 (PNG图片)</span>
-                    </button>
-
-                    <button onclick="copyResult()"
-                        class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-sky-800 btn-pop flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-copy"></i>
-                        <span>复制成绩发给老师</span>
-                    </button>
-
-                    <button onclick="restartAll()"
-                        class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-4 rounded-2xl border-b-4 border-slate-400 btn-pop flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-rotate-right"></i>
-                        <span>重新挑战一次</span>
+                <p id="l3-final-essay" class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium bg-white p-3.5 rounded-xl border border-emerald-200"></p>
+                <div class="mt-3 text-center">
+                    <button onclick="openCertificateModal()" class="bg-myYellow hover:bg-yellow-400 text-myBlue font-bold px-6 py-3 rounded-2xl shadow-md border-b-4 border-amber-500 btn-pop">
+                        🏆 领取《小爱国作家荣誉奖状》
                     </button>
                 </div>
+            </div>
+        </section>
+    </div>
 
-                <div id="copy-toast" class="hidden mt-3 p-2.5 bg-slate-800 text-white text-xs rounded-xl font-medium">
-                    <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> 成绩已复制！可以直接粘贴发送给老师。
+    <!-- ==================== 通关与奖状弹窗 ==================== -->
+    <div id="modal-cert" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 text-center max-h-[92vh] overflow-y-auto">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-myYellow text-myBlue text-3xl mb-2 shadow-md">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-myBlue">挑战成功！</h2>
+            <p class="text-xs text-slate-500 mb-3">你已经完成全部 3 个关卡，学会了 49 字爱国精神作文！</p>
+
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 mb-4">
+                <p class="text-xs font-bold text-slate-500">最终总分 / Jumlah Markah</p>
+                <div class="text-4xl font-black text-myBlue my-1"><span id="modal-score">0</span> / 16</div>
+                <div id="modal-stars" class="text-2xl text-amber-400 tracking-widest">⭐⭐⭐</div>
+                <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold mt-3 pt-2 border-t border-blue-200 text-slate-700">
+                    <div>生词配对：<span id="m-s1">0</span>/6</div>
+                    <div>思维图分类：<span id="m-s2">0</span>/6</div>
+                    <div>4句拼图：<span id="m-s3">0</span>/4</div>
                 </div>
-
-                <canvas id="cert-canvas" width="1000" height="700" class="hidden"></canvas>
             </div>
 
-        </main>
+            <div class="text-left mb-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">输入学生姓名以生成电子奖状：</label>
+                <input type="text" id="cert-name" placeholder="例如：林小红 / Lim Xiao Hong"
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-myBlue focus:outline-none text-sm font-bold">
+            </div>
+
+            <div class="space-y-2">
+                <button onclick="downloadCert()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow btn-pop text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i> 下载《小爱国作家荣誉奖状》PNG
+                </button>
+                <button onclick="copyScoreSummary()" class="w-full bg-myBlue hover:bg-blue-900 text-white font-bold py-3 rounded-xl shadow btn-pop text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> 复制成绩 (发到 WhatsApp / Classroom)
+                </button>
+                <button onclick="closeCertModal()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl btn-pop text-sm">
+                    返回继续查看
+                </button>
+            </div>
+            <div id="copy-toast" class="hidden mt-3 p-2 bg-slate-800 text-white text-xs rounded-lg">
+                <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> 成绩已复制！可以直接粘贴发送。
+            </div>
+            <canvas id="cert-canvas" width="1000" height="700" class="hidden"></canvas>
+        </div>
     </div>
 
     <script>
-        // ==================== 8 大核心生词 ====================
-        const vocabList = [
-            { bm: "rimba", cn: "森林 / 丛林" },
-            { bm: "akhir-akhir ini", cn: "最近 / 近来" },
-            { bm: "kegusaran", cn: "生气 / 担忧" },
-            { bm: "disiasat", cn: "被调查" },
-            { bm: "menceroboh", cn: "闯入 / 入侵" },
-            { bm: "perangkap", cn: "陷阱" },
-            { bm: "menyeru", cn: "呼吁 / 号召" },
-            { bm: "ancaman", cn: "威胁" }
-        ];
-
-        // ==================== 第二关：句子填空题库（8题） ====================
-        const stage2Bank = [
-            {
-                sentence: "Sang Singa ialah raja di dalam ____________ itu.",
-                cn: "（提示：狮子是那座【森林】里的国王。）",
-                correct: "rimba",
-                options: ["rimba", "perangkap", "ancaman", "kegusaran"]
-            },
-            {
-                sentence: "____________, banyak binatang di hutan telah hilang.",
-                cn: "（提示：【最近】，森林里很多动物失踪了。）",
-                correct: "akhir-akhir ini",
-                options: ["akhir-akhir ini", "menyeru", "disiasat", "menceroboh"]
-            },
-            {
-                sentence: "Kejadian itu menimbulkan ____________ besar kepada Sang Singa.",
-                cn: "（提示：那件事让狮子感到极大的【担忧/生气】。）",
-                correct: "kegusaran",
-                options: ["kegusaran", "rimba", "perangkap", "ancaman"]
-            },
-            {
-                sentence: "Kes kehilangan binatang itu sedang ____________ oleh polis hutan.",
-                cn: "（提示：那起动物失踪案正在【被调查】。）",
-                correct: "disiasat",
-                options: ["disiasat", "menyeru", "menceroboh", "rimba"]
-            },
-            {
-                sentence: "Pemburu haram itu suka ____________ kawasan hutan simpan.",
-                cn: "（提示：那个非法猎人喜欢【闯入】森林保护区。）",
-                correct: "menceroboh",
-                options: ["menceroboh", "disiasat", "menyeru", "kegusaran"]
-            },
-            {
-                sentence: "Seekor rusa telah cedera kerana terkena ____________ pemburu.",
-                cn: "（提示：一只鹿因为踩到猎人的【陷阱】而受伤。）",
-                correct: "perangkap",
-                options: ["perangkap", "ancaman", "rimba", "kegusaran"]
-            },
-            {
-                sentence: "Sang Singa ____________ semua binatang supaya bersatu padu.",
-                cn: "（提示：狮子【呼吁】所有动物团结一致。）",
-                correct: "menyeru",
-                options: ["menyeru", "disiasat", "menceroboh", "perangkap"]
-            },
-            {
-                sentence: "Mereka mahu hidup aman tanpa ____________ daripada luar.",
-                cn: "（提示：他们想要没有外来【威胁】的安宁生活。）",
-                correct: "ancaman",
-                options: ["ancaman", "rimba", "perangkap", "kegusaran"]
-            }
-        ];
-
-        // ==================== 第三关：Pemahaman 第3题语法划线（6题） ====================
-        const stage3Bank = [
-            {
-                targetType: "kata adjektif",
-                cnType: "形容词",
-                sentence: "Keadaan ini membuktikan bahawa rimba mereka kini tidak lagi selamat seperti dahulu.",
-                answerWord: "selamat",
-                explanation: "selamat（安全）是形容词 Kata Adjektif，形容森林的状态。"
-            },
-            {
-                targetType: "kata adjektif",
-                cnType: "形容词",
-                sentence: "Harapan mereka kini adalah untuk hidup dengan lebih aman tanpa ancaman dari luar.",
-                answerWord: "aman",
-                explanation: "aman（安宁/和平）是形容词 Kata Adjektif。"
-            },
-            {
-                targetType: "kata sendi nama",
-                cnType: "介词",
-                sentence: "Banyak binatang di hutan telah hilang dan ditemui mati.",
-                answerWord: "di",
-                explanation: "di（在）放在地点 hutan 前面，是介词 Kata Sendi Nama。"
-            },
-            {
-                targetType: "kata sendi nama",
-                cnType: "介词",
-                sentence: "Kejadian ini telah menimbulkan kegusaran besar kepada Sang Singa.",
-                answerWord: "kepada",
-                explanation: "kepada（给/对）放在角色 Sang Singa 前面，是介词 Kata Sendi Nama。"
-            },
-            {
-                targetType: "kata hubung",
-                cnType: "连接词",
-                sentence: "Ada juga binatang yang cedera kerana terkena perangkap pemburu.",
-                answerWord: "kerana",
-                explanation: "kerana（因为）把前后原因连在一起，是连接词 Kata Hubung。"
-            },
-            {
-                targetType: "kata hubung",
-                cnType: "连接词",
-                sentence: "Sang Singa menyeru semua penghuni rimba supaya bersatu padu.",
-                answerWord: "supaya",
-                explanation: "supaya（以便）是连接词 Kata Hubung。"
-            }
-        ];
-
-        // ==================== 游戏状态变量 ====================
-        let studentName = "";
-        let totalScore = 0;
-        let scoreS1 = 0, scoreS2 = 0, scoreS3 = 0;
-        let idxS1 = 0, idxS2 = 0, idxS3 = 0;
-        let listS1 = [], listS2 = [], listS3 = [];
-
-        // ==================== 音效系统 ====================
+        // ==================== 音效合成器 (Web Audio API) ====================
         let audioCtx = null;
-        function playTone(isCorrect) {
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function playDing() {
             try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+                ensureAudio();
                 const now = audioCtx.currentTime;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                if (isCorrect) {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.08);
+                osc.frequency.setValueAtTime(783.99, now + 0.16);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.38);
+            } catch (e) {}
+        }
+        function playBoop() {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.setValueAtTime(150, now + 0.12);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.3);
+            } catch (e) {}
+        }
+        function playFanfare() {
+            try {
+                ensureAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const now = audioCtx.currentTime + i * 0.12;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.1);
-                    osc.frequency.setValueAtTime(783.99, now + 0.2);
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.4);
-                } else {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(170, now);
-                    osc.frequency.setValueAtTime(125, now + 0.15);
-                    gain.gain.setValueAtTime(0.2, now);
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.18, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.35);
-                }
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.35);
+                });
             } catch (e) {}
         }
 
-        function switchMode(mode) {
-            const notesSec = document.getElementById('section-notes');
-            const gameSec = document.getElementById('section-game');
-            const btnNotes = document.getElementById('btn-mode-notes');
-            const btnGame = document.getElementById('btn-mode-game');
-            if (mode === 'notes') {
-                notesSec.classList.remove('hidden');
-                gameSec.classList.add('hidden');
-                btnNotes.classList.add('ring-4', 'ring-amber-200');
-                btnGame.classList.remove('ring-4', 'ring-emerald-200');
-            } else {
-                notesSec.classList.add('hidden');
-                gameSec.classList.remove('hidden');
-                btnGame.classList.add('ring-4', 'ring-emerald-200');
-                btnNotes.classList.remove('ring-4', 'ring-amber-200');
+        // ==================== 题库数据 ====================
+        const l1Questions = [
+            { cn: "爱国精神", bm: "semangat patriotik" },
+            { cn: "表达感激", bm: "menunjukkan penghargaan" },
+            { cn: "独立英雄", bm: "pejuang kemerdekaan" },
+            { cn: "爱国活动", bm: "program kenegaraan" },
+            { cn: "责任", bm: "tanggungjawab" },
+            { cn: "自我认同生活营", bm: "kem jati diri" }
+        ];
+
+        const l2Questions = [
+            { phrase: "menyambut sambutan Hari Kebangsaan", cn: "庆祝国庆日庆典", type: "Isi", exp: "这是培养爱国精神的【主要方法 (Isi 1)】。" },
+            { phrase: "menunjukkan penghargaan terhadap jasa pejuang kemerdekaan", cn: "表达对独立英雄功绩的感激", type: "Huraian", exp: "这是解释为什么要庆祝国庆日的【好处/解释 (Huraian 1)】。" },
+            { phrase: "menyertai pertandingan bertemakan kemerdekaan", cn: "参加以独立为主题的比赛", type: "Contoh", exp: "这是庆祝国庆日时可以做的【具体例子 (Contoh 1)】。" },
+            { phrase: "menyertai program kenegaraan", cn: "参加爱国活动/计划", type: "Isi", exp: "这是第二个【主要方法 (Isi 2)】。" },
+            { phrase: "memahami tanggungjawab sendiri terhadap negara", cn: "明白自己对国家的责任", type: "Huraian", exp: "这是参加爱国活动带来的【好处/解释 (Huraian 2)】。" },
+            { phrase: "kem jati diri", cn: "自我认同生活营", type: "Contoh", exp: "这是爱国活动的【具体例子 (Contoh 2)】。" }
+        ];
+
+        const l3Sentences = [
+            {
+                label: "第 1 句：点题 + Isi 1 + Huraian 1",
+                cn: "（依我之见，培养爱国精神的方法是庆祝国庆日庆典，以表达对独立英雄功绩的感激。）",
+                parts: [
+                    "Pada pendapat saya, langkah memupuk semangat patriotik adalah",
+                    "menyambut sambutan Hari Kebangsaan",
+                    "untuk menunjukkan penghargaan terhadap jasa pejuang kemerdekaan."
+                ]
+            },
+            {
+                label: "第 2 句：举例子 Contoh 1",
+                cn: "（例如，我们可以参加以独立为主题的比赛。）",
+                parts: [
+                    "Contohnya,",
+                    "kita boleh menyertai",
+                    "pertandingan bertemakan kemerdekaan."
+                ]
+            },
+            {
+                label: "第 3 句：过渡 + Isi 2 + Huraian 2",
+                cn: "（此外，我们可以参加爱国活动，以便明白自己对国家的责任。）",
+                parts: [
+                    "Selain itu,",
+                    "kita boleh menyertai program kenegaraan",
+                    "bagi memahami tanggungjawab sendiri terhadap negara."
+                ]
+            },
+            {
+                label: "第 4 句：举例子 Contoh 2",
+                cn: "（比如，参加自我认同生活营。）",
+                parts: [
+                    "Misalnya,",
+                    "menyertai",
+                    "kem jati diri."
+                ]
             }
-        }
+        ];
+
+        // ==================== 全局状态 ====================
+        let scoreL1 = 0, scoreL2 = 0, scoreL3 = 0;
+        let idxL1 = 0, idxL2 = 0, idxL3 = 0;
+        let doneL1 = false, doneL2 = false, doneL3 = false;
+        let l3Selected = [], l3Shuffled = [];
 
         function shuffle(arr) {
             return [...arr].sort(() => Math.random() - 0.5);
         }
-
-        function updateHUD() {
-            document.getElementById('hud-score').innerText = totalScore;
+        function updateTotalScore() {
+            document.getElementById('hud-score').innerText = scoreL1 + scoreL2 + scoreL3;
         }
 
-        // ==================== 开始游戏 ====================
-        function startGame(e) {
-            e.preventDefault();
-            const val = document.getElementById('input-name').value.trim();
-            if (!val) return;
-            studentName = val;
-            document.getElementById('hud-name').innerText = studentName;
+        function switchTab(tab) {
+            ['notes', 'l1', 'l2', 'l3'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold btn-pop bg-white text-slate-700 border border-slate-300";
+            });
+            document.getElementById(`panel-${tab}`).classList.remove('hidden');
+            const active = document.getElementById(`tab-${tab}`);
+            active.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold btn-pop bg-myBlue text-white shadow";
 
-            totalScore = 0; scoreS1 = 0; scoreS2 = 0; scoreS3 = 0;
-            idxS1 = 0; idxS2 = 0; idxS3 = 0;
-            listS1 = shuffle(vocabList);
-            listS2 = shuffle(stage2Bank);
-            listS3 = shuffle(stage3Bank);
-
-            updateHUD();
-            document.getElementById('view-login').classList.add('hidden');
-            document.getElementById('game-hud').classList.remove('hidden');
-            renderStage1();
+            if (tab === 'l1' && !doneL1 && idxL1 === 0) renderL1();
+            if (tab === 'l2' && !doneL2 && idxL2 === 0) renderL2();
+            if (tab === 'l3' && !doneL3 && idxL3 === 0) renderL3();
         }
 
         // ==================== 第一关：生词配对 ====================
-        function renderStage1() {
-            document.getElementById('hud-stage-badge').innerText = "第一关：生词配对";
-            document.getElementById('hud-stage-badge').className = "bg-emerald-600 text-white px-3 py-1 rounded-xl font-bold text-xs";
-            document.getElementById('view-stage1').classList.remove('hidden');
-
-            const item = listS1[idxS1];
-            document.getElementById('s1-num').innerText = idxS1 + 1;
-            document.getElementById('s1-bar').style.width = (((idxS1 + 1) / 8) * 100) + "%";
-            document.getElementById('s1-word').innerText = item.cn;
-
-            const fb = document.getElementById('s1-feedback');
+        function renderL1() {
+            const q = l1Questions[idxL1];
+            document.getElementById('l1-num').innerText = idxL1 + 1;
+            document.getElementById('l1-bar').style.width = (((idxL1 + 1) / l1Questions.length) * 100) + '%';
+            document.getElementById('l1-question').innerText = q.cn;
+            const fb = document.getElementById('l1-feedback');
             fb.classList.add('hidden');
 
-            const distractors = shuffle(vocabList.filter(v => v.bm !== item.bm).map(v => v.bm)).slice(0, 3);
-            const options = shuffle([item.bm, ...distractors]);
-
-            const box = document.getElementById('s1-options');
+            const distractors = shuffle(l1Questions.filter(x => x.bm !== q.bm).map(x => x.bm)).slice(0, 3);
+            const opts = shuffle([q.bm, ...distractors]);
+            const box = document.getElementById('l1-options');
             box.innerHTML = '';
-            options.forEach(opt => {
+            opts.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "w-full bg-white hover:bg-emerald-50 border-2 border-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-2xl text-base shadow-sm btn-pop text-center";
+                btn.className = "w-full bg-white hover:bg-blue-50 border-2 border-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-2xl shadow-sm btn-pop text-sm sm:text-base";
                 btn.innerText = opt;
-                btn.onclick = () => checkStage1(opt, item.bm, btn);
+                btn.onclick = () => checkL1(opt, q.bm, btn);
                 box.appendChild(btn);
             });
         }
 
-        function checkStage1(selected, correct, btn) {
-            const allBtns = document.querySelectorAll('#s1-options button');
-            allBtns.forEach(b => b.disabled = true);
-            const fb = document.getElementById('s1-feedback');
+        function checkL1(selected, correct, btn) {
+            const all = document.querySelectorAll('#l1-options button');
+            all.forEach(b => b.disabled = true);
+            const fb = document.getElementById('l1-feedback');
             fb.classList.remove('hidden');
 
             if (selected === correct) {
-                playTone(true);
-                totalScore++; scoreS1++;
-                updateHUD();
-                btn.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-base shadow";
-                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
+                playDing(); scoreL1++; updateTotalScore();
+                btn.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl shadow";
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-emerald-100 text-emerald-800";
                 fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> 答对了！生词记得很牢！';
             } else {
-                playTone(false);
-                btn.className = "w-full bg-rose-500 text-white border-2 border-rose-600 font-bold py-3.5 px-4 rounded-2xl text-base shadow shake-anim";
-                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
-                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 哎呀！正确答案是：<span class="underline">${correct}</span>`;
-                allBtns.forEach(b => {
-                    if (b.innerText === correct) b.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-base";
-                });
+                playBoop();
+                btn.className = "w-full bg-rose-500 text-white border-2 border-rose-600 font-bold py-3.5 px-4 rounded-2xl shadow shake-anim";
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-rose-100 text-rose-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 差一点！正确答案是：<span class="underline">${correct}</span>`;
+                all.forEach(b => { if (b.innerText === correct) b.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl"; });
             }
 
             setTimeout(() => {
-                idxS1++;
-                if (idxS1 < 8) renderStage1();
+                idxL1++;
+                if (idxL1 < l1Questions.length) renderL1();
                 else {
-                    document.getElementById('view-stage1').classList.add('hidden');
-                    renderStage2();
+                    doneL1 = true;
+                    document.getElementById('badge-l1').classList.remove('hidden');
+                    playFanfare();
+                    switchTab('l2');
                 }
             }, 1200);
         }
 
-        // ==================== 第二关：句子填空 ====================
-        function renderStage2() {
-            document.getElementById('hud-stage-badge').innerText = "第二关：句子填空";
-            document.getElementById('hud-stage-badge').className = "bg-amber-500 text-white px-3 py-1 rounded-xl font-bold text-xs";
-            document.getElementById('view-stage2').classList.remove('hidden');
-
-            const q = listS2[idxS2];
-            document.getElementById('s2-num').innerText = idxS2 + 1;
-            document.getElementById('s2-bar').style.width = (((idxS2 + 1) / 8) * 100) + "%";
-            document.getElementById('s2-sentence').innerText = q.sentence;
-            document.getElementById('s2-cn').innerText = q.cn;
-
-            const fb = document.getElementById('s2-feedback');
-            fb.classList.add('hidden');
-
-            const box = document.getElementById('s2-options');
-            box.innerHTML = '';
-            shuffle(q.options).forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = "w-full bg-white hover:bg-amber-50 border-2 border-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-2xl text-base shadow-sm btn-pop text-center";
-                btn.innerText = opt;
-                btn.onclick = () => checkStage2(opt, q.correct, btn);
-                box.appendChild(btn);
-            });
+        // ==================== 第二关：思维图分类 ====================
+        function renderL2() {
+            const q = l2Questions[idxL2];
+            document.getElementById('l2-num').innerText = idxL2 + 1;
+            document.getElementById('l2-bar').style.width = (((idxL2 + 1) / l2Questions.length) * 100) + '%';
+            document.getElementById('l2-phrase').innerText = q.phrase;
+            document.getElementById('l2-cn').innerText = q.cn;
+            document.getElementById('l2-feedback').classList.add('hidden');
+            document.querySelectorAll('#l2-options button').forEach(b => b.disabled = false);
         }
 
-        function checkStage2(selected, correct, btn) {
-            const allBtns = document.querySelectorAll('#s2-options button');
-            allBtns.forEach(b => b.disabled = true);
-            const fb = document.getElementById('s2-feedback');
+        function checkL2(choice) {
+            const q = l2Questions[idxL2];
+            document.querySelectorAll('#l2-options button').forEach(b => b.disabled = true);
+            const fb = document.getElementById('l2-feedback');
             fb.classList.remove('hidden');
 
-            if (selected === correct) {
-                playTone(true);
-                totalScore++; scoreS2++;
-                updateHUD();
-                btn.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-base shadow";
-                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
-                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> 太棒了！句子填得很准确！';
+            if (choice === q.type) {
+                playDing(); scoreL2++; updateTotalScore();
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-emerald-100 text-emerald-800";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> 分类正确！${q.exp}`;
             } else {
-                playTone(false);
-                btn.className = "w-full bg-rose-500 text-white border-2 border-rose-600 font-bold py-3.5 px-4 rounded-2xl text-base shadow shake-anim";
-                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
-                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 差一点！正确答案是：<span class="underline">${correct}</span>`;
-                allBtns.forEach(b => {
-                    if (b.innerText === correct) b.className = "w-full bg-emerald-500 text-white border-2 border-emerald-600 font-bold py-3.5 px-4 rounded-2xl text-base";
-                });
+                playBoop();
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-rose-100 text-rose-800 shake-anim";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 应该属于 <b>${q.type}</b>！${q.exp}`;
             }
 
             setTimeout(() => {
-                idxS2++;
-                if (idxS2 < 8) renderStage2();
+                idxL2++;
+                if (idxL2 < l2Questions.length) renderL2();
                 else {
-                    document.getElementById('view-stage2').classList.add('hidden');
-                    renderStage3();
+                    doneL2 = true;
+                    document.getElementById('badge-l2').classList.remove('hidden');
+                    playFanfare();
+                    switchTab('l3');
                 }
-            }, 1300);
+            }, 1500);
         }
 
-        // ==================== 第三关：Pemahaman 第3题语法划线 ====================
-        function renderStage3() {
-            document.getElementById('hud-stage-badge').innerText = "第三关：语法划线";
-            document.getElementById('hud-stage-badge').className = "bg-sky-600 text-white px-3 py-1 rounded-xl font-bold text-xs";
-            document.getElementById('view-stage3').classList.remove('hidden');
+        // ==================== 第三关：4句拼图写作文 ====================
+        function renderL3() {
+            const q = l3Sentences[idxL3];
+            document.getElementById('l3-num').innerText = idxL3 + 1;
+            document.getElementById('l3-bar').style.width = (((idxL3 + 1) / l3Sentences.length) * 100) + '%';
+            document.getElementById('l3-label').innerText = q.label;
+            document.getElementById('l3-cn-guide').innerText = q.cn;
+            document.getElementById('l3-feedback').classList.add('hidden');
+            document.getElementById('btn-l3-check').disabled = false;
 
-            const q = listS3[idxS3];
-            document.getElementById('s3-num').innerText = idxS3 + 1;
-            document.getElementById('s3-bar').style.width = (((idxS3 + 1) / 6) * 100) + "%";
-            document.getElementById('s3-instruction').innerHTML = `Gariskan satu <span class="text-sky-700 underline">${q.targetType}</span> yang terdapat dalam ayat diberi.`;
-            document.getElementById('s3-cn-instruction').innerText = `（请点击找出句子里的 1 个 ${q.cnType}）`;
+            l3Selected = [];
+            l3Shuffled = shuffle(q.parts.map((text, idx) => ({ text, id: idx })));
+            drawL3Zones();
+        }
 
-            const fb = document.getElementById('s3-feedback');
-            fb.classList.add('hidden');
+        function drawL3Zones() {
+            const ansZone = document.getElementById('l3-answer-zone');
+            const bankZone = document.getElementById('l3-bank-zone');
 
-            const container = document.getElementById('s3-sentence-words');
-            container.innerHTML = '';
-            q.sentence.split(' ').forEach(rawWord => {
-                const cleanWord = rawWord.replace(/[.,!?]/g, '');
+            ansZone.innerHTML = '';
+            if (l3Selected.length === 0) {
+                ansZone.innerHTML = '<span class="text-xs text-slate-400">这里会显示你拼好的句子...</span>';
+            } else {
+                l3Selected.forEach((item, pos) => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = "puzzle-chip bg-myBlue text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow";
+                    chip.innerText = item.text;
+                    chip.onclick = () => {
+                        l3Selected.splice(pos, 1);
+                        l3Shuffled.push(item);
+                        drawL3Zones();
+                    };
+                    ansZone.appendChild(chip);
+                });
+            }
+
+            bankZone.innerHTML = '';
+            l3Shuffled.forEach((item, pos) => {
                 const chip = document.createElement('button');
                 chip.type = 'button';
-                chip.className = "word-chip px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-800 font-bold shadow-sm";
-                chip.innerText = rawWord;
-                chip.dataset.clean = cleanWord;
-                chip.onclick = () => checkStage3(cleanWord, q.answerWord, q.explanation, chip);
-                container.appendChild(chip);
+                chip.className = "puzzle-chip bg-white hover:bg-amber-50 border-2 border-slate-300 text-slate-800 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl shadow-sm";
+                chip.innerText = item.text;
+                chip.onclick = () => {
+                    l3Shuffled.splice(pos, 1);
+                    l3Selected.push(item);
+                    drawL3Zones();
+                };
+                bankZone.appendChild(chip);
             });
         }
 
-        function checkStage3(clickedClean, correctClean, explanation, chipEl) {
-            const allChips = document.querySelectorAll('#s3-sentence-words button');
-            allChips.forEach(c => c.disabled = true);
-            const fb = document.getElementById('s3-feedback');
+        function resetL3Current() {
+            renderL3();
+        }
+
+        function checkL3Sentence() {
+            const q = l3Sentences[idxL3];
+            const fb = document.getElementById('l3-feedback');
             fb.classList.remove('hidden');
 
-            if (clickedClean.toLowerCase() === correctClean.toLowerCase()) {
-                playTone(true);
-                totalScore++; scoreS3++;
-                updateHUD();
-                chipEl.className = "px-3 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-bold underline decoration-2 shadow";
-                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
-                fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> 抓词成功！${explanation}`;
-            } else {
-                playTone(false);
-                chipEl.className = "px-3 py-2 rounded-xl border-2 border-rose-600 bg-rose-500 text-white font-bold shake-anim";
-                fb.className = "p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
-                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> 找错了！应该画线 <span class="underline">${correctClean}</span>（${explanation}）`;
-                allChips.forEach(c => {
-                    if (c.dataset.clean.toLowerCase() === correctClean.toLowerCase()) {
-                        c.className = "px-3 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-bold underline decoration-2";
-                    }
-                });
+            if (l3Selected.length < q.parts.length) {
+                playBoop();
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-amber-100 text-amber-900";
+                fb.innerHTML = '请先把全部积木都放进上面的拼图框里哦！';
+                return;
             }
 
-            setTimeout(() => {
-                idxS3++;
-                if (idxS3 < 6) renderStage3();
-                else {
-                    document.getElementById('view-stage3').classList.add('hidden');
-                    showFinalResult();
-                }
-            }, 1800);
+            const isCorrect = l3Selected.every((item, i) => item.id === i);
+            if (isCorrect) {
+                playDing(); scoreL3++; updateTotalScore();
+                document.getElementById('btn-l3-check').disabled = true;
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-emerald-100 text-emerald-800";
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> 拼句完全正确！真棒！🎉';
+
+                setTimeout(() => {
+                    idxL3++;
+                    if (idxL3 < l3Sentences.length) {
+                        renderL3();
+                    } else {
+                        doneL3 = true;
+                        document.getElementById('badge-l3').classList.remove('hidden');
+                        playFanfare();
+                        showFinalEssay();
+                    }
+                }, 1100);
+            } else {
+                playBoop();
+                fb.className = "p-3.5 rounded-2xl text-center text-sm font-bold bg-rose-100 text-rose-800 shake-anim";
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> 顺序不太对哦！点击积木撤回，对照华语意思再试一次！';
+            }
         }
 
-        // ==================== 结算与电子奖状 ====================
-        function showFinalResult() {
-            document.getElementById('game-hud').classList.add('hidden');
-            document.getElementById('view-result').classList.remove('hidden');
-            document.getElementById('res-total').innerText = totalScore;
-            document.getElementById('res-s1').innerText = `${scoreS1}/8`;
-            document.getElementById('res-s2').innerText = `${scoreS2}/8`;
-            document.getElementById('res-s3').innerText = `${scoreS3}/6`;
-            drawCertificate();
+        function showFinalEssay() {
+            const essay = l3Sentences.map(s => s.parts.join(' ')).join(' ');
+            document.getElementById('l3-final-essay').innerText = essay;
+            document.getElementById('l3-final-essay-box').classList.remove('hidden');
         }
 
-        function drawCertificate() {
-            const canvas = document.getElementById('cert-canvas');
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = '#059669';
-            ctx.lineWidth = 14;
-            ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
-            ctx.strokeStyle = '#F59E0B';
-            ctx.lineWidth = 6;
-            ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
-
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#064E3B';
-            ctx.font = 'bold 34px Fredoka, sans-serif';
-            ctx.fillText("SIJIL PENGHARGAAN / 森林保卫荣誉奖状", canvas.width / 2, 115);
-
-            ctx.fillStyle = '#059669';
-            ctx.font = 'bold 21px Noto Sans SC, sans-serif';
-            ctx.fillText("五年级国语 • 《Sang Singa》生词与语法闯关", canvas.width / 2, 158);
-
-            ctx.beginPath();
-            ctx.moveTo(150, 185);
-            ctx.lineTo(850, 185);
-            ctx.strokeStyle = '#F59E0B';
-            ctx.lineWidth = 3;
-            ctx.stroke();
-
-            ctx.fillStyle = '#475569';
-            ctx.font = '19px Noto Sans SC, sans-serif';
-            ctx.fillText("兹证明以下同学顺利完成全部三大关卡：", canvas.width / 2, 235);
-
-            ctx.fillStyle = '#047857';
-            ctx.font = 'bold 42px Fredoka, sans-serif';
-            ctx.fillText(studentName, canvas.width / 2, 295);
-
-            ctx.fillStyle = '#ECFDF5';
-            ctx.fillRect(300, 340, 400, 115);
-            ctx.strokeStyle = '#059669';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(300, 340, 400, 115);
-
-            ctx.fillStyle = '#065F46';
-            ctx.font = 'bold 16px Noto Sans SC, sans-serif';
-            ctx.fillText("最终总成绩 / JUMLAH MARKAH", canvas.width / 2, 375);
-
-            ctx.fillStyle = '#D97706';
-            ctx.font = 'bold 42px Fredoka, sans-serif';
-            ctx.fillText(`${totalScore} / 22`, canvas.width / 2, 430);
-
-            ctx.fillStyle = '#64748B';
-            ctx.font = '16px Noto Sans SC, sans-serif';
-            ctx.fillText(`第一关：${scoreS1}/8   |   第二关：${scoreS2}/8   |   第三关：${scoreS3}/6`, canvas.width / 2, 495);
-
-            const today = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#334155';
-            ctx.font = '15px Noto Sans SC, sans-serif';
-            ctx.fillText(`日期 / Tarikh: ${today}`, 85, 600);
-
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#F59E0B';
-            ctx.beginPath();
-            ctx.arc(820, 580, 48, 0, 2 * Math.PI);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 14px Fredoka, sans-serif';
-            ctx.fillText("TAHUN 5", 820, 575);
-            ctx.fillText("CEMERLANG", 820, 595);
+        // ==================== 奖状弹窗与导出 ====================
+        function openCertificateModal() {
+            const total = scoreL1 + scoreL2 + scoreL3;
+            document.getElementById('modal-score').innerText = total;
+            document.getElementById('m-s1').innerText = scoreL1;
+            document.getElementById('m-s2').innerText = scoreL2;
+            document.getElementById('m-s3').innerText = scoreL3;
+            document.getElementById('modal-stars').innerText = total >= 14 ? '⭐⭐⭐' : (total >= 10 ? '⭐⭐' : '⭐');
+            document.getElementById('modal-cert').classList.remove('hidden');
         }
 
-        function downloadCert() {
-            const canvas = document.getElementById('cert-canvas');
-            const link = document.createElement('a');
-            link.href = canvas.toDataURL('image/png');
-            link.download = `森林保卫战奖状_${studentName.replace(/\s+/g, '_')}.png`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+        function closeCertModal() {
+            document.getElementById('modal-cert').classList.add('hidden');
         }
 
-        function copyResult() {
-            const text = `老师您好，学生 ${studentName} 已完成【五年级国语：森林保卫战（生词与第3题语法闯关）】！\n\n` +
-                         `🏆 总得分：${totalScore} / 22\n` +
-                         `- 第一关（生词配对）：${scoreS1}/8\n` +
-                         `- 第二关（句子填空）：${scoreS2}/8\n` +
-                         `- 第三关（语法划线）：${scoreS3}/6\n\n` +
-                         `谢谢老师！`;
+        function copyScoreSummary() {
+            const name = document.getElementById('cert-name').value.trim() || '同学';
+            const total = scoreL1 + scoreL2 + scoreL3;
+            const text = `老师您好！${name} 已完成【Penulisan 爱国精神拼图大挑战】！\n` +
+                         `🏆 总得分：${total} / 16\n` +
+                         `- 第一关（生词配对）：${scoreL1}/6\n` +
+                         `- 第二关（思维图分类）：${scoreL2}/6\n` +
+                         `- 第三关（4句拼图作文）：${scoreL3}/4\n` +
+                         `✅ 已掌握 49 字爱国精神单段范文！`;
             const ta = document.createElement('textarea');
             ta.value = text;
             document.body.appendChild(ta);
@@ -841,13 +692,86 @@
 
             const toast = document.getElementById('copy-toast');
             toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3500);
+            setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
-        function restartAll() {
-            document.getElementById('view-result').classList.add('hidden');
-            document.getElementById('view-login').classList.remove('hidden');
-            document.getElementById('input-name').value = '';
+        function downloadCert() {
+            const name = document.getElementById('cert-name').value.trim() || '小爱国作家';
+            const total = scoreL1 + scoreL2 + scoreL3;
+            const canvas = document.getElementById('cert-canvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 国旗红蓝黄边框
+            ctx.strokeStyle = '#010066';
+            ctx.lineWidth = 18;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+            ctx.strokeStyle = '#CC0001';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(38, 38, canvas.width - 76, canvas.height - 76);
+            ctx.strokeStyle = '#FFCC00';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#010066';
+            ctx.font = 'bold 38px Fredoka, Noto Sans SC, sans-serif';
+            ctx.fillText("小爱国作家荣誉奖状", canvas.width / 2, 130);
+
+            ctx.fillStyle = '#CC0001';
+            ctx.font = 'bold 20px Fredoka, Noto Sans SC, sans-serif';
+            ctx.fillText("Penulisan 爱国精神拼图大挑战 (Bahasa Melayu Tahun 5)", canvas.width / 2, 175);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '20px Noto Sans SC, sans-serif';
+            ctx.fillText("兹表扬以下同学顺利完成全部 3 个闯关任务：", canvas.width / 2, 240);
+
+            ctx.fillStyle = '#010066';
+            ctx.font = 'bold 46px Fredoka, Noto Sans SC, sans-serif';
+            ctx.fillText(name, canvas.width / 2, 310);
+
+            ctx.fillStyle = '#FEF3C7';
+            ctx.fillRect(280, 355, 440, 115);
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(280, 355, 440, 115);
+
+            ctx.fillStyle = '#92400E';
+            ctx.font = 'bold 18px Noto Sans SC, sans-serif';
+            ctx.fillText("最终成绩 / JUMLAH MARKAH", canvas.width / 2, 392);
+
+            ctx.fillStyle = '#CC0001';
+            ctx.font = 'bold 44px Fredoka, sans-serif';
+            ctx.fillText(`${total} / 16`, canvas.width / 2, 445);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = '16px Noto Sans SC, sans-serif';
+            ctx.fillText(`生词配对: ${scoreL1}/6   |   思维图分类: ${scoreL2}/6   |   4句拼图: ${scoreL3}/4`, canvas.width / 2, 515);
+
+            const today = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#475569';
+            ctx.font = '16px Noto Sans SC, sans-serif';
+            ctx.fillText(`日期 / Tarikh: ${today}`, 90, 610);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFCC00';
+            ctx.beginPath();
+            ctx.arc(820, 585, 50, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#010066';
+            ctx.font = 'bold 15px Fredoka, sans-serif';
+            ctx.fillText("CEMERLANG", 820, 582);
+            ctx.fillText("49/50 字!", 820, 604);
+
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `小爱国作家奖状_${name.replace(/\s+/g, '_')}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
     </script>
 </body>
